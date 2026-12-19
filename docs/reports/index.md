@@ -8,7 +8,7 @@ description: "Read and check the reports Simplify makes from your books."
 
 Read and check the reports Simplify makes from your books.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 

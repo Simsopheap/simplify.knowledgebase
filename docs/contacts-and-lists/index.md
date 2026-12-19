@@ -8,7 +8,7 @@ description: "Keep your vendors, customers and chart of accounts in order."
 
 Keep your vendors, customers and chart of accounts in order.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 

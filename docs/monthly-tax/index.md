@@ -8,7 +8,7 @@ description: "Enter the month's purchases, sales and salaries, and file the mont
 
 Enter the month's purchases, sales and salaries, and file the monthly return.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 

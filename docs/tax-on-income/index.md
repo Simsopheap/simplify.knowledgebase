@@ -8,7 +8,7 @@ description: "At year end, fill the yearly Tax on Income (TOI) return from the b
 
 At year end, fill the yearly Tax on Income (TOI) return from the books.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 

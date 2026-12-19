@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import tailwindPostcss from '@tailwindcss/postcss';
 
 // Served by GitHub Pages at https://simsopheap.github.io/simplify_knowledge_base/
 // When a custom domain is added: set url to it, baseUrl to '/', and add static/CNAME.
@@ -43,7 +44,7 @@ const config: Config = {
       tagName: 'link',
       attributes: {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Kantumruy+Pro:wght@100..700&display=swap',
       },
     },
   ],
@@ -69,10 +70,21 @@ const config: Config = {
           onUntruncatedBlogPosts: 'ignore',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/sidebar.css'],
         },
       } satisfies Preset.Options,
     ],
+  ],
+
+  plugins: [
+    // Tailwind v4 through PostCSS (classes and theme in src/css/custom.css; no preflight).
+    () => ({
+      name: 'tailwind',
+      configurePostCss(postcssOptions) {
+        postcssOptions.plugins.push(tailwindPostcss());
+        return postcssOptions;
+      },
+    }),
   ],
 
   themes: [
@@ -107,29 +119,6 @@ const config: Config = {
         {to: '/whats-new', label: "What's new", position: 'left'},
         {type: 'localeDropdown', position: 'right'},
       ],
-    },
-    footer: {
-      style: 'light',
-      links: [
-        {
-          title: 'Guide',
-          items: [
-            {label: 'Getting started', to: '/docs/getting-started'},
-            {label: 'Monthly Tax', to: '/docs/monthly-tax'},
-            {label: 'Prepare Posting', to: '/docs/prepare-posting'},
-            {label: 'Tax on Income', to: '/docs/tax-on-income'},
-          ],
-        },
-        {
-          title: 'Help',
-          items: [
-            {label: 'FAQ', to: '/docs/faq'},
-            {label: 'Glossary', to: '/docs/glossary'},
-            {label: "What's new", to: '/whats-new'},
-          ],
-        },
-      ],
-      copyright: `© ${new Date().getFullYear()} Simplify`,
     },
     prism: {
       theme: prismThemes.github,

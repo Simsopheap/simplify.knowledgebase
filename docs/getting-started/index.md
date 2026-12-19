@@ -8,7 +8,7 @@ description: "Start here: what Simplify is and how to set up a new business."
 
 Start here: what Simplify is and how to set up a new business.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 

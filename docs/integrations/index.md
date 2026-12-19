@@ -8,7 +8,7 @@ description: "Connect Simplify with other systems."
 
 Connect Simplify with other systems.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 

@@ -8,7 +8,7 @@ description: "Set up branches, users, closing dates and more."
 
 Set up branches, users, closing dates and more.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 

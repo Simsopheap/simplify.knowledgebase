@@ -2,5 +2,37 @@
   "version.label": {
     "message": "Next",
     "description": "The label for version current"
+  },
+  "sidebar.guideSidebar.category.Getting started": {
+    "message": "ការចាប់ផ្តើម",
+    "description": "The label for category 'Getting started' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Monthly Tax": {
+    "message": "ពន្ធប្រចាំខែ",
+    "description": "The label for category 'Monthly Tax' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Prepare Posting": {
+    "message": "រៀបចំការប្រកាស",
+    "description": "The label for category 'Prepare Posting' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Tax on Income": {
+    "message": "ពន្ធលើប្រាក់ចំណូល",
+    "description": "The label for category 'Tax on Income' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Reports": {
+    "message": "របាយការណ៍",
+    "description": "The label for category 'Reports' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Contacts and lists": {
+    "message": "ទំនាក់ទំនង និងបញ្ជី",
+    "description": "The label for category 'Contacts and lists' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Settings": {
+    "message": "ការកំណត់",
+    "description": "The label for category 'Settings' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.Integrations": {
+    "message": "ការភ្ជាប់ប្រព័ន្ធ",
+    "description": "The label for category 'Integrations' in sidebar 'guideSidebar'"
   }
 }

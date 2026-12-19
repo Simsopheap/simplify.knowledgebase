@@ -8,7 +8,7 @@ description: "Post the month into the books, clear AR/AP and VAT, check the repo
 
 Post the month into the books, clear AR/AP and VAT, check the reports and lock the month.
 
-:::info Coming soon
+:::info[Coming soon]
 
 This section is being written. It will cover:
 
