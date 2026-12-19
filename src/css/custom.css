@@ -1,0 +1,40 @@
+/* Simplify brand: green #7cc50b, deep #65a30d. Fonts: Inter (Latin), Kantumruy Pro (Khmer). */
+:root {
+  --ifm-color-primary: #65a30d;
+  --ifm-color-primary-dark: #5b930c;
+  --ifm-color-primary-darker: #568a0b;
+  --ifm-color-primary-darkest: #47720a;
+  --ifm-color-primary-light: #6fb30e;
+  --ifm-color-primary-lighter: #74bc0f;
+  --ifm-color-primary-lightest: #7cc50b;
+  --simplify-brand: #7cc50b;
+  --simplify-light: #f8ffea;
+  --simplify-highlight: #d9f4a2;
+
+  --ifm-font-family-base: Inter, 'Kantumruy Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.7;
+  --ifm-code-font-size: 95%;
+  --ifm-navbar-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #8fd61e;
+  --ifm-color-primary-dark: #81c11b;
+  --ifm-color-primary-darker: #7ab619;
+  --ifm-color-primary-darkest: #649615;
+  --ifm-color-primary-light: #9cdc37;
+  --ifm-color-primary-lighter: #a3df44;
+  --ifm-color-primary-lightest: #b6e66b;
+  --simplify-light: #1b2410;
+  --simplify-highlight: #2f4214;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Khmer script needs more line height and Kantumruy Pro first. */
+html[lang='km'] {
+  --ifm-font-family-base: 'Kantumruy Pro', Inter, system-ui, sans-serif;
+  --ifm-line-height-base: 1.9;
+}

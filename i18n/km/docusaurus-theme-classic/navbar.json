@@ -1,0 +1,18 @@
+{
+  "title": {
+    "message": "ជំនួយ Simplify",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Simplify",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Guide": {
+    "message": "ការណែនាំ",
+    "description": "Navbar item with label Guide"
+  },
+  "item.label.What's new": {
+    "message": "អ្វីដែលថ្មី",
+    "description": "Navbar item with label What's new"
+  }
+}

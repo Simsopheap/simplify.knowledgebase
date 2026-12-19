@@ -1,0 +1,42 @@
+{
+  "link.title.Guide": {
+    "message": "ការណែនាំ",
+    "description": "The title of the footer links column with title=Guide in the footer"
+  },
+  "link.title.Help": {
+    "message": "ជំនួយ",
+    "description": "The title of the footer links column with title=Help in the footer"
+  },
+  "link.item.label.Getting started": {
+    "message": "ការចាប់ផ្តើម",
+    "description": "The label of footer link with label=Getting started linking to /docs/getting-started"
+  },
+  "link.item.label.Monthly Tax": {
+    "message": "ពន្ធប្រចាំខែ",
+    "description": "The label of footer link with label=Monthly Tax linking to /docs/monthly-tax"
+  },
+  "link.item.label.Prepare Posting": {
+    "message": "រៀបចំការប្រកាស",
+    "description": "The label of footer link with label=Prepare Posting linking to /docs/prepare-posting"
+  },
+  "link.item.label.Tax on Income": {
+    "message": "ពន្ធលើប្រាក់ចំណូល",
+    "description": "The label of footer link with label=Tax on Income linking to /docs/tax-on-income"
+  },
+  "link.item.label.FAQ": {
+    "message": "សំណួរញឹកញាប់",
+    "description": "The label of footer link with label=FAQ linking to /docs/faq"
+  },
+  "link.item.label.Glossary": {
+    "message": "វាក្យសព្ទ",
+    "description": "The label of footer link with label=Glossary linking to /docs/glossary"
+  },
+  "link.item.label.What's new": {
+    "message": "អ្វីដែលថ្មី",
+    "description": "The label of footer link with label=What's new linking to /whats-new"
+  },
+  "copyright": {
+    "message": "© 2026 Simplify",
+    "description": "The footer copyright"
+  }
+}
