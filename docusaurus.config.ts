@@ -21,6 +21,12 @@ const config: Config = {
   organizationName: 'Simsopheap',
   projectName: 'simplify_knowledge_base',
 
+  // One name for saved settings (light/dark theme...) in both languages. By default (future.v4) the name comes from
+  // the site address, and the Khmer site (/km/) has its own address, so switching language lost the theme.
+  storage: {
+    namespace: 'simplify-help',
+  },
+
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {
