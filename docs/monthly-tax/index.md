@@ -1,22 +1,20 @@
 ---
 sidebar_position: 2
 title: "Monthly Tax"
-description: "Enter the month's purchases, sales and salaries, and file the monthly return."
+description: "Open the month, enter its purchases, sales and salaries, then file the monthly return."
 ---
 
 # Monthly Tax
 
-Enter the month's purchases, sales and salaries, and file the monthly return.
+Every month you do the same five steps. They live in **Business > Monthly Tax**, where each month is one row (a
+**period**).
 
-:::info[Coming soon]
+1. [Open the month (Period)](./period.md): the month and its exchange rate.
+2. [Purchases](./purchases.md): bills from vendors, with VAT input and withholding tax.
+3. [Sales](./sales.md): invoices to customers, with VAT output. *Optional:* only if you sell.
+4. [Salaries](./salaries.md): tax on salary and fringe benefits. *Optional:* only if you pay staff.
+5. [Summary and E-Filing](./summary-and-e-filing.md): check the tax to pay, then make the file for the GDT.
 
-This section is being written. It will cover:
+Have a lot of data in Excel? See [Import from Excel](./import-from-excel.md).
 
-:::
-
-- Purchases
-- Sales
-- Salaries
-- Importing from Excel
-- Withholding tax (WHT)
-- The monthly return and the GDT summary report
+When the month is filed, go on to [Prepare Posting](../prepare-posting/index.md).

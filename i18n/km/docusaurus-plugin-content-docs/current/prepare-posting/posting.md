@@ -1,9 +1,9 @@
 ---
-sidebar_position: 1
-title: "ការប្រកាសប្រតិបត្តិការប្រចាំខែ"
+sidebar_position: 2
+title: "ប្រកាសប្រតិបត្តិការ (Posting Transaction)"
 ---
 
-# ការប្រកាសប្រតិបត្តិការប្រចាំខែ
+# ប្រកាសប្រតិបត្តិការ (Posting Transaction)
 
 :::info[ឆាប់ៗនេះ]
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 7
 title: "ប្រតិបត្តិការបិទបញ្ជី (Closing Transactions)"
 ---
 

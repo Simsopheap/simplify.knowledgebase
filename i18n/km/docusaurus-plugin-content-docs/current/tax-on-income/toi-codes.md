@@ -1,9 +1,9 @@
 ---
 sidebar_position: 2
-title: "ការជម្រះ AR និង AP"
+title: "កំណត់កូដ TOI"
 ---
 
-# ការជម្រះ AR និង AP
+# កំណត់កូដ TOI
 
 :::info[ឆាប់ៗនេះ]
 
