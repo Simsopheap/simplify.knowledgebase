@@ -1,52 +1,46 @@
 {
   "name": "simplify-knowledge-base",
   "version": "0.0.0",
-  "private": true,
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "content": "node scripts/build-content.mjs",
+    "prestart": "npm run content",
+    "start": "ng serve",
+    "prebuild": "npm run content",
+    "build": "ng build",
+    "postbuild": "node scripts/postbuild.mjs",
+    "serve": "node scripts/serve.mjs",
+    "typecheck": "npm run content && tsc -p tsconfig.app.json --noEmit"
   },
+  "private": true,
+  "packageManager": "npm@10.9.8",
   "dependencies": {
-    "@docusaurus/core": "3.10.2",
-    "@docusaurus/faster": "3.10.2",
-    "@docusaurus/preset-classic": "3.10.2",
-    "@easyops-cn/docusaurus-search-local": "^0.55.3",
-    "@mdx-js/react": "^3.0.0",
-    "clsx": "^2.0.0",
-    "prism-react-renderer": "^2.3.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "@angular/cdk": "^21.2.0",
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/platform-server": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "@angular/ssr": "^21.2.0",
+    "@primeuix/themes": "^2.0.3",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.2",
+    "minisearch": "^7.2.0",
+    "primeicons": "^8.1.0",
+    "primeng": "21.1.10",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "3.10.2",
-    "@docusaurus/tsconfig": "3.10.2",
-    "@docusaurus/types": "3.10.2",
+    "@angular/build": "^21.2.0",
+    "@angular/cli": "^21.2.0",
+    "@angular/compiler-cli": "^21.2.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/react": "^19.0.0",
+    "@types/node": "^22.12.0",
+    "prettier": "^3.8.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.2"
-  },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 3 chrome version",
-      "last 3 firefox version",
-      "last 5 safari version"
-    ]
-  },
-  "engines": {
-    "node": ">=20.0"
+    "tailwindcss-primeui": "^0.6.1",
+    "typescript": "~5.9.3"
   }
 }

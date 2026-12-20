@@ -1,0 +1,90 @@
+import { Component, computed, inject, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ContentService } from '../core/content.service';
+import { LangService } from '../core/lang.service';
+import { NavSection } from '../content/types';
+import { SearchBox } from '../search/search-box';
+
+/**
+ * GUIDE MENU, like a modern app menu: search at the top, a line icon per section, the open page on a grey pill,
+ * the arrow on the left, sub-pages on thin tree lines (the last one with a small curve). The section of the open page
+ * is open; the arrow opens and closes any section.
+ */
+@Component({
+  selector: 'app-side-nav',
+  imports: [RouterLink, SearchBox],
+  template: `
+    <div class="px-3 pt-3 pb-2"><app-search-box /></div>
+    <nav class="px-2 pb-6 text-[0.9rem]" [attr.aria-label]="lang.t('guide')">
+      <ul class="m-0 list-none p-0">
+        @for (s of sections(); track s.key) {
+          <li class="mt-0.5">
+            <div class="flex items-center">
+              @if (s.items.length) {
+                <button
+                  type="button"
+                  class="flex size-6 shrink-0 items-center justify-center rounded text-muted-color hover:bg-surface-100 dark:hover:bg-surface-800"
+                  [attr.aria-expanded]="isOpen(s)"
+                  (click)="toggle(s)"
+                >
+                  <i class="pi pi-caret-right text-[0.7rem] transition-transform duration-150" [class.rotate-90]="isOpen(s)"></i>
+                </button>
+              } @else {
+                <span class="w-6 shrink-0"></span>
+              }
+              <a
+                [routerLink]="'/' + s.route"
+                (click)="open(s); picked.emit()"
+                [class]="itemClass(s.route) + ' flex flex-1 items-center gap-2.5 py-1.5 pr-2 pl-2'"
+              >
+                <span [class]="'kb-icon kb-icon-' + s.icon"></span>
+                <span>{{ s.title }}</span>
+              </a>
+            </div>
+            @if (s.items.length && isOpen(s)) {
+              <ul class="tree m-0 mt-0.5 mb-1 ml-[1.95rem] list-none p-0">
+                @for (item of s.items; track item.route) {
+                  <li class="tree-item">
+                    <a [routerLink]="'/' + item.route" (click)="picked.emit()" [class]="itemClass(item.route, true) + ' block py-1 pr-2 pl-2.5'">{{ item.title }}</a>
+                  </li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  `,
+})
+export class SideNav {
+  protected readonly lang = inject(LangService);
+  private readonly content = inject(ContentService);
+  /** A link was clicked (the phone drawer closes). */
+  readonly picked = output<void>();
+
+  protected readonly sections = computed(() => this.content.nav(this.lang.lang()));
+  private readonly toggled = signal<Record<string, boolean>>({});
+  private readonly current = computed(() => (this.lang.lang() === 'km' ? 'km/' : '') + this.lang.path());
+
+  protected isOpen(s: NavSection): boolean {
+    const t = this.toggled()[s.key];
+    if (t !== undefined) return t;
+    const cur = this.current();
+    return cur === s.route || s.items.some((i) => i.route === cur);
+  }
+
+  protected toggle(s: NavSection): void {
+    this.toggled.update((t) => ({ ...t, [s.key]: !this.isOpen(s) }));
+  }
+
+  protected open(s: NavSection): void {
+    this.toggled.update((t) => ({ ...t, [s.key]: true }));
+  }
+
+  protected itemClass(route: string | null, sub = false): string {
+    const active = route === this.current();
+    const base = 'rounded-lg no-underline transition-colors leading-snug ';
+    if (active) return base + 'bg-surface-100 font-semibold text-color dark:bg-surface-800';
+    return base + (sub ? 'text-muted-color hover:text-color ' : 'font-medium text-color ') + 'hover:bg-surface-50 dark:hover:bg-surface-800/60';
+  }
+}

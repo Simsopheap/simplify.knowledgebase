@@ -1,0 +1,121 @@
+import { Component, ElementRef, PLATFORM_ID, computed, effect, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { DomSanitizer, Meta, Title } from '@angular/platform-browser';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { LangService } from '../core/lang.service';
+import type { PageData } from '../content/types';
+
+/**
+ * A GUIDE PAGE or a WHAT'S NEW POST: breadcrumb, the page (html from the Markdown), "On this page" on the right,
+ * Previous / Next. A click on a link inside the page stays in the app (no full reload).
+ */
+@Component({
+  selector: 'app-doc-page',
+  imports: [RouterLink],
+  host: { '(click)': 'onClick($event)' },
+  template: `
+    @if (page(); as p) {
+      <div class="mx-auto flex max-w-6xl gap-10 px-4 py-6 sm:px-8 lg:py-8">
+        <article class="min-w-0 max-w-3xl flex-1 animate-fade-in">
+          @if (p.kind === 'doc') {
+            <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted-color" aria-label="Breadcrumb">
+              <a [routerLink]="lang.link('')" class="flex items-center text-muted-color no-underline hover:text-color" [attr.aria-label]="lang.t('home')"><i class="pi pi-home text-sm"></i></a>
+              @if (p.section; as s) {
+                <i class="pi pi-angle-right text-xs"></i>
+                @if (s.route) {
+                  <a [routerLink]="'/' + s.route" class="text-muted-color no-underline hover:text-color">{{ s.title }}</a>
+                } @else {
+                  <span>{{ s.title }}</span>
+                }
+              }
+              <i class="pi pi-angle-right text-xs"></i>
+              <span class="rounded-full bg-primary-50 px-2.5 py-0.5 font-medium text-primary dark:bg-primary-950">{{ p.title }}</span>
+            </nav>
+          } @else {
+            <a [routerLink]="lang.link('whats-new')" class="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-color no-underline hover:text-color">
+              <i class="pi pi-arrow-left text-xs"></i>{{ lang.t('whatsNew') }}</a
+            >
+            <p class="m-0 text-sm text-muted-color">{{ p.date }}</p>
+          }
+          <h1 class="mt-1 mb-6 text-4xl leading-tight font-bold tracking-tight">{{ p.title }}</h1>
+          @if (p.fallback && lang.lang() === 'km') {
+            <div class="note note-info"><p class="m-0">{{ lang.t('notTranslated') }}</p></div>
+          }
+          <div class="doc-content" [innerHTML]="html()"></div>
+          @if (p.prev || p.next) {
+            <nav class="mt-12 grid gap-4 sm:grid-cols-2">
+              @if (p.prev; as prev) {
+                <a [routerLink]="'/' + prev.route" class="pager">
+                  <span class="text-sm text-muted-color">{{ lang.t('previous') }}</span>
+                  <span class="font-semibold text-primary">« {{ prev.title }}</span>
+                </a>
+              } @else {
+                <span></span>
+              }
+              @if (p.next; as next) {
+                <a [routerLink]="'/' + next.route" class="pager items-end text-right">
+                  <span class="text-sm text-muted-color">{{ lang.t('next') }}</span>
+                  <span class="font-semibold text-primary">{{ next.title }} »</span>
+                </a>
+              }
+            </nav>
+          }
+        </article>
+        @if (p.toc.length > 1) {
+          <aside class="sticky top-22 hidden max-h-[calc(100vh-7rem)] w-56 shrink-0 self-start overflow-y-auto xl:block">
+            <p class="mt-0 mb-2 text-xs font-semibold tracking-wide text-muted-color uppercase">{{ lang.t('onThisPage') }}</p>
+            <ul class="m-0 list-none border-l border-surface-200 p-0 dark:border-surface-700">
+              @for (h of p.toc; track h.id) {
+                <li>
+                  <a
+                    [href]="p.route + '#' + h.id"
+                    class="block border-l-2 border-transparent py-1 text-[0.82rem] text-muted-color no-underline -ml-px hover:text-color"
+                    [class.pl-3]="h.level === 2"
+                    [class.pl-6]="h.level === 3"
+                    >{{ h.text }}</a
+                  >
+                </li>
+              }
+            </ul>
+          </aside>
+        }
+      </div>
+    }
+  `,
+})
+export class DocPage {
+  protected readonly lang = inject(LangService);
+  private readonly router = inject(Router);
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  protected readonly page = toSignal(inject(ActivatedRoute).data.pipe(map((d) => d['page'] as PageData)));
+  // Our own html, made at build time from our Markdown
+  protected readonly html = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.page()?.html ?? ''));
+
+  constructor() {
+    const title = inject(Title);
+    const meta = inject(Meta);
+    effect(() => {
+      const p = this.page();
+      if (!p) return;
+      title.setTitle(`${p.title} | ${this.lang.t('siteTitle')}`);
+      meta.updateTag({ name: 'description', content: p.description || this.lang.t('description') });
+    });
+  }
+
+  /** Links inside the page: addresses relative to <base>, opened by the router; a #heading scrolls. */
+  protected onClick(e: MouseEvent): void {
+    if (!this.browser || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a || !this.el.nativeElement.contains(a) || a.target === '_blank') return;
+    // routerLink links have an absolute href (/simplify_knowledge_base/...): the router already handles them
+    const href = a.getAttribute('href');
+    if (!href || /^(https?:|mailto:|\/|#)/.test(href)) return;
+    e.preventDefault();
+    void this.router.navigateByUrl('/' + href);
+  }
+}
