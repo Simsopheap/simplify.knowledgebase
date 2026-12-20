@@ -6,7 +6,7 @@ import { NavSection } from '../content/types';
 import { SearchBox } from '../search/search-box';
 
 /**
- * GUIDE MENU, like a modern app menu: search at the top, a line icon per section, the open page on a grey pill,
+ * GUIDE MENU, like a modern app menu: search at the top, a line icon per section, the open page on a light green pill with a bar on its left,
  * the arrow on the left, sub-pages on thin tree lines (the last one with a small curve). The section of the open page
  * is open; the arrow opens and closes any section.
  */
@@ -15,10 +15,10 @@ import { SearchBox } from '../search/search-box';
   imports: [RouterLink, SearchBox],
   template: `
     <div class="px-3 pt-3 pb-2"><app-search-box /></div>
-    <nav class="px-2 pb-6 text-[0.9rem]" [attr.aria-label]="lang.t('guide')">
+    <nav class="px-3 pb-6 text-[0.9rem]" [attr.aria-label]="lang.t('guide')">
       <ul class="m-0 list-none p-0">
         @for (s of sections(); track s.key) {
-          <li class="mt-0.5">
+          <li class="mt-1">
             <div class="flex items-center">
               @if (s.items.length) {
                 <button
@@ -35,17 +35,17 @@ import { SearchBox } from '../search/search-box';
               <a
                 [routerLink]="'/' + s.route"
                 (click)="open(s); picked.emit()"
-                [class]="itemClass(s.route) + ' flex flex-1 items-center gap-2.5 py-1.5 pr-2 pl-2'"
+                [class]="itemClass(s.route) + ' flex flex-1 items-center gap-2.5 py-2 pr-3 pl-3'"
               >
                 <span [class]="'kb-icon kb-icon-' + s.icon"></span>
                 <span>{{ s.title }}</span>
               </a>
             </div>
             @if (s.items.length && isOpen(s)) {
-              <ul class="tree m-0 mt-0.5 mb-1 ml-[1.95rem] list-none p-0">
+              <ul class="tree m-0 mt-1 mb-1.5 ml-[2.05rem] list-none p-0">
                 @for (item of s.items; track item.route) {
                   <li class="tree-item">
-                    <a [routerLink]="'/' + item.route" (click)="picked.emit()" [class]="itemClass(item.route, true) + ' block py-1 pr-2 pl-2.5'">{{ item.title }}</a>
+                    <a [routerLink]="'/' + item.route" (click)="picked.emit()" [class]="itemClass(item.route, true) + ' block py-[0.4375rem] pr-3 pl-3'">{{ item.title }}</a>
                   </li>
                 }
               </ul>
@@ -83,8 +83,9 @@ export class SideNav {
 
   protected itemClass(route: string | null, sub = false): string {
     const active = route === this.current();
-    const base = 'rounded-lg no-underline transition-colors leading-snug ';
-    if (active) return base + 'bg-surface-100 font-semibold text-color dark:bg-surface-800';
+    const base = 'relative rounded-lg no-underline transition-colors leading-snug ';
+    // the open page: a light green fill and a green bar on the left, 80% of the row's height (.nav-active)
+    if (active) return base + 'nav-active font-semibold';
     return base + (sub ? 'text-muted-color hover:text-color ' : 'font-medium text-color ') + 'hover:bg-surface-50 dark:hover:bg-surface-800/60';
   }
 }

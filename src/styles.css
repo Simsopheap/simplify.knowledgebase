@@ -180,6 +180,26 @@
     transform: translateY(-2px);
   }
 
+  /* Guide menu: the open page. A light green fill, and a green bar on the left at 80% of the row's height */
+  .nav-active {
+    background: var(--p-primary-50);
+    color: var(--p-primary-700);
+  }
+  .nav-active::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 0;
+    width: 3px;
+    height: 80%;
+    border-radius: 3px;
+    background: var(--p-primary-color);
+  }
+  .app-dark .nav-active {
+    background: color-mix(in srgb, var(--p-primary-400) 14%, transparent);
+    color: var(--p-primary-300);
+  }
+
   /* Guide menu: sub-pages on tree lines, the last one turns with a small curve */
   .tree-item {
     position: relative;

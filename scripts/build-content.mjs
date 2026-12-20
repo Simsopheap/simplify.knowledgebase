@@ -182,7 +182,8 @@ function loadBlog(lang) {
     const m = f.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/);
     const slug = data.slug || m?.[2] || f.replace(/\.md$/, '');
     const route = withLang(lang, `whats-new/${slug}`);
-    const r = render(content, { file, docsDir: path.join(CONTENT, lang, 'docs'), lang, route, where: posix(path.relative(ROOT, file)) });
+    // a post shown from English: its links are relative to the English docs (the route keeps the language)
+    const r = render(content, { file, docsDir: path.join(CONTENT, exists(own) ? lang : DEFAULT_LANG, 'docs'), lang, route, where: posix(path.relative(ROOT, file)) });
     posts.push({ slug, route, date: m?.[1] || '', title: data.title || slug, description: data.description || '', fallback: !exists(own), ...r });
   }
   posts.sort((a, b) => b.date.localeCompare(a.date));

@@ -1,18 +1,13 @@
 ---
 sidebar_position: 8
 title: "Integrations"
-description: "Connect Simplify with other systems."
+description: "Connect Simplify to LocalizeBook and sync purchases and sales."
 ---
 
 # Integrations
 
-Connect Simplify with other systems.
+If you keep your books in **LocalizeBook**, connect it to Simplify: the month's purchases and sales come in with one
+click instead of being typed again.
 
-:::info[Coming soon]
-
-This section is being written. It will cover:
-
-:::
-
-- Sync with LocalizeBook
-- LocalizeBook sync errors
+- [Sync with LocalizeBook](./localizebook-sync.md): connect, sync a month, disconnect.
+- [Sync errors](./sync-errors.md): what each error means and how to fix it.

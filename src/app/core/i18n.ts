@@ -9,7 +9,7 @@ const T = {
   whatsNewText: { en: 'New features and fixes in each Simplify release.', km: 'មុខងារថ្មី និងការកែកំហុស ក្នុងការចេញផ្សាយនីមួយៗរបស់ Simplify។' },
   readMore: { en: 'Read more', km: 'អានបន្ថែម' },
   otherLang: { en: 'ខ្មែរ', km: 'English' },
-  otherLangLabel: { en: 'Read this page in Khmer', km: 'Read this page in English' },
+  language: { en: 'Language', km: 'ភាសា' },
   darkMode: { en: 'Dark mode', km: 'ផ្ទៃងងឹត' },
   lightMode: { en: 'Light mode', km: 'ផ្ទៃភ្លឺ' },
   menu: { en: 'Menu', km: 'ម៉ឺនុយ' },
