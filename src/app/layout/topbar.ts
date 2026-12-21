@@ -12,8 +12,10 @@ import { SearchTrigger } from '../search/search-trigger';
   host: { '(document:click)': 'langOpen.set(false)', '(document:keydown.escape)': 'langOpen.set(false)' },
   imports: [RouterLink, Button, SearchTrigger],
   template: `
-    <header class="relative z-40 border-b border-surface-200 bg-[var(--p-content-background)] dark:border-surface-800">
-      <div class="flex h-15 items-center gap-2 px-3 sm:px-4">
+    <!-- h-15 includes the bottom border: the bar is exactly 3.75rem at every zoom (a 1px border is drawn rounded to
+         whole screen pixels, so outside the height it would change the bar's height and the menu's fit) -->
+    <header class="relative z-40 h-15 border-b border-surface-200 bg-[var(--p-content-background)] dark:border-surface-800">
+      <div class="flex h-full items-center gap-2 px-3 sm:px-4">
         @if (isDocs()) {
           <!-- buttonProps: PrimeNG 21 writes autofocus="true" when autofocus is unset; a real false stops it -->
           <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-bars" [text]="true" severity="secondary" class="lg:hidden" [ariaLabel]="lang.t('menu')" (onClick)="menu.emit()" />
