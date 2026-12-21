@@ -46,7 +46,7 @@ const EXAMPLES: Record<Lang, string[]> = {
   host: { '(document:keydown)': 'onShortcut($event)' },
   template: `
     @if (qs.visible()) {
-      <div class="qs-mask fixed inset-0 z-[1000] flex items-start justify-center bg-slate-900/35 px-4 pt-[8vh] backdrop-blur-[2px]" (mousedown)="onMask($event)">
+      <div class="qs-mask fixed inset-0 z-[1000] flex items-start justify-center bg-slate-900/35 px-4 pt-[8vh]" (mousedown)="onMask($event)">
         <div
           class="qs-panel flex max-h-[min(70vh,calc(100dvh-10vh-1rem))] w-full max-w-[40rem] flex-col overflow-hidden rounded-xl border border-surface-200 bg-surface-0 shadow-[0_24px_48px_-12px_rgb(15_23_42/0.35)] dark:border-surface-700 dark:bg-surface-900"
           role="dialog"
