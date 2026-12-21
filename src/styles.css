@@ -697,21 +697,172 @@
   }
 
   /* Previous / Next */
+  /* A round arrow leads the way; on hover the card lifts, the arrow fills and nudges, and a big faint
+     watermark word (NEXT / PREV) slides in the same direction. */
   .pager {
+    --dir: 1;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
+    align-items: center;
+    gap: 0.9rem;
     padding: 0.9rem 1.1rem;
     border: 1px solid var(--p-content-border-color);
     border-radius: 0.75rem;
     text-decoration: none;
     transition:
-      border-color 200ms ease,
-      background-color 200ms ease;
+      border-color 250ms ease,
+      background-color 250ms ease,
+      box-shadow 300ms ease,
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .pager:hover {
+  .pager-prev {
+    --dir: -1;
+  }
+  .pager-next {
+    justify-content: flex-end;
+  }
+  /* One big word (NEXT / PREV, in the page's language) fills the empty half of the card: the left half of Next,
+     the right half of Previous, fading out toward the title. Faint at rest; on hover it darkens and slides the way
+     the card leads. Its size follows the card's width (container units), so it stays about half the card. */
+  .pager {
+    container-type: inline-size;
+  }
+  .pager-pattern {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: -1;
+    width: 55%;
+    padding-left: 1rem;
+    overflow: hidden;
+    color: var(--p-primary-500);
+    font-size: min(19cqw, 4.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.07;
+    transform: translate(calc(var(--dir) * -14px), -50%);
+    -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 50%, transparent 100%);
+    transition:
+      opacity 400ms ease,
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pager-prev .pager-pattern {
+    left: auto;
+    right: 0;
+    padding-left: 0;
+    padding-right: 1rem;
+    text-align: right;
+    -webkit-mask-image: linear-gradient(to left, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 50%, transparent 100%);
+  }
+  /* Khmer: no letter spacing (it breaks the joined letters apart), and a smaller size for the longer word */
+  .pager-pattern:lang(km) {
+    letter-spacing: 0;
+    font-size: min(13cqw, 3.4rem);
+    font-weight: 700;
+  }
+  .app-dark .pager-pattern {
+    color: var(--p-primary-400);
+  }
+  .pager-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .pager-title {
+    font-weight: 600;
+    color: var(--p-primary-color);
+  }
+  .pager-arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--p-primary-500) 35%, transparent);
+    color: var(--p-primary-600);
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease,
+      color 250ms ease,
+      transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .app-dark .pager-arrow {
+    color: var(--p-primary-400);
+  }
+  .pager-arrow svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pager:hover,
+  .pager:focus-visible {
     border-color: color-mix(in srgb, var(--p-primary-500) 45%, transparent);
-    background: color-mix(in srgb, var(--p-primary-500) 6%, transparent);
+    background: color-mix(in srgb, var(--p-primary-500) 5%, transparent);
+    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--p-primary-600) 55%, transparent);
+    transform: translateY(-2px);
+  }
+  .pager:hover .pager-pattern,
+  .pager:focus-visible .pager-pattern {
+    opacity: 0.15;
+    transform: translate(0, -50%);
+  }
+  .pager:hover .pager-arrow,
+  .pager:focus-visible .pager-arrow {
+    background: var(--p-primary-500);
+    border-color: var(--p-primary-500);
+    color: #fff;
+    transform: translateX(calc(var(--dir) * 3px)) scale(1.06);
+  }
+  .pager:hover .pager-arrow svg,
+  .pager:focus-visible .pager-arrow svg {
+    animation: pager-nudge 0.9s ease-in-out infinite;
+  }
+  .pager:active {
+    transform: translateY(0) scale(0.985);
+    transition-duration: 100ms;
+  }
+  @keyframes pager-nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(calc(var(--dir) * 3px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pager,
+    .pager-arrow {
+      transition: none;
+    }
+    .pager:hover,
+    .pager:focus-visible,
+    .pager:hover .pager-arrow,
+    .pager:focus-visible .pager-arrow {
+      transform: none;
+    }
+    .pager-pattern,
+    .pager:hover .pager-pattern,
+    .pager:focus-visible .pager-pattern {
+      transform: translate(0, -50%);
+      transition: none;
+    }
+    .pager:hover .pager-arrow svg,
+    .pager:focus-visible .pager-arrow svg {
+      animation: none;
+    }
   }
 
   /* Guide menu: the open page. A soft green pill with green text and icon (no side bar) */
@@ -1011,6 +1162,68 @@
 @media (prefers-reduced-motion: no-preference) {
   #main {
     scroll-behavior: smooth;
+  }
+}
+
+/* QUICK SEARCH BUTTON in the top bar: a green light runs round its border at one steady size and speed. The ring
+   (.qs-ring) shows only the 1px border; the light (.qs-ring-light) is a soft streak moved along the rounded edge by
+   offset-path, so it is the same length on the long sides and the round ends. Brighter on hover; still with less
+   motion. */
+@layer components {
+  .qs-ring {
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.8;
+    transition: opacity 300ms var(--ease-out-soft);
+  }
+  .qs-ring-light {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4.5rem;
+    height: 1.25rem;
+    /* along the path only (a tail fading in, a bright head): across the border it is solid, so the light is
+       exactly as thick as the border everywhere */
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--p-primary-color) 70%,
+      color-mix(in srgb, var(--p-primary-color) 55%, white) 92%,
+      transparent
+    );
+    offset-path: inset(0 round 9999px);
+    offset-rotate: auto;
+    animation: qs-ring-run 4.5s linear infinite;
+  }
+  .qs-trigger:hover .qs-ring,
+  .qs-trigger:focus-visible .qs-ring {
+    opacity: 1;
+  }
+  @keyframes qs-ring-run {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qs-ring-light {
+      animation: none;
+      offset-distance: 12%;
+    }
   }
 }
 

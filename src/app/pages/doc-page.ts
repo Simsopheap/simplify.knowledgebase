@@ -60,17 +60,29 @@ import { DateChip } from './date-chip';
           @if (p.prev || p.next) {
             <nav class="mt-12 grid gap-4 sm:grid-cols-2">
               @if (p.prev; as prev) {
-                <a [routerLink]="'/' + prev.route" class="pager">
-                  <span class="text-sm text-muted-color">{{ lang.t('previous') }}</span>
-                  <span class="font-semibold text-primary">« {{ prev.title }}</span>
+                <a [routerLink]="'/' + prev.route" class="pager pager-prev">
+                  <span class="pager-pattern" aria-hidden="true">{{ lang.t('patternPrev') }}</span>
+                  <span class="pager-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                  </span>
+                  <span class="pager-text">
+                    <span class="text-sm text-muted-color">{{ lang.t('previous') }}</span>
+                    <span class="pager-title">{{ prev.title }}</span>
+                  </span>
                 </a>
               } @else {
                 <span></span>
               }
               @if (p.next; as next) {
-                <a [routerLink]="'/' + next.route" class="pager items-end text-right">
-                  <span class="text-sm text-muted-color">{{ lang.t('next') }}</span>
-                  <span class="font-semibold text-primary">{{ next.title }} »</span>
+                <a [routerLink]="'/' + next.route" class="pager pager-next">
+                  <span class="pager-pattern" aria-hidden="true">{{ lang.t('patternNext') }}</span>
+                  <span class="pager-text items-end text-right">
+                    <span class="text-sm text-muted-color">{{ lang.t('next') }}</span>
+                    <span class="pager-title">{{ next.title }}</span>
+                  </span>
+                  <span class="pager-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
                 </a>
               }
             </nav>

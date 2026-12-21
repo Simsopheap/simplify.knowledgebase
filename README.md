@@ -33,9 +33,9 @@ Angular + PrimeNG + Tailwind. The pages are Markdown files in `content/`, in Eng
 
 ```bash
 npm install
-npm start          # http://localhost:4200/  (live reload while you write)
+npm start          # http://localhost:4200/simplify_knowledge_base/  (live reload while you write)
 npm run build      # the site as it is published, in dist/simplify-help/browser
-npm run serve      # http://localhost:3200/simplify_knowledge_base/  (the built site)
+npm run serve      # http://localhost:4200/simplify_knowledge_base/  (the built site; stop npm start first)
 ```
 
 `npm start` and `npm run build` first run `scripts/build-content.mjs`, which turns `content/` into the pages, the menu and the search index (`src/generated/`, `public/search/`; not in git).

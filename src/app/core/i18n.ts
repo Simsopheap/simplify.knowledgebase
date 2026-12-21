@@ -36,6 +36,8 @@ const T = {
   onThisPage: { en: 'On this page', km: 'នៅលើទំព័រនេះ' },
   previous: { en: 'Previous', km: 'មុន' },
   next: { en: 'Next', km: 'បន្ទាប់' },
+  patternPrev: { en: 'PREV', km: 'មុន' },
+  patternNext: { en: 'NEXT', km: 'បន្ទាប់' },
   notTranslated: { en: 'This page is not translated yet.', km: 'ទំព័រនេះមិនទាន់បកប្រែនៅឡើយ ដូច្នេះបង្ហាញជាភាសាអង់គ្លេស។' },
   notFoundTitle: { en: 'Page not found', km: 'រកមិនឃើញទំព័រ' },
   notFoundText: { en: 'We could not find what you were looking for.', km: 'យើងរកមិនឃើញអ្វីដែលអ្នកកំពុងស្វែងរកទេ។' },

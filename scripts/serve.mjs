@@ -1,4 +1,4 @@
-// LOOK AT THE BUILT SITE as GitHub Pages serves it: http://localhost:3200/simplify_knowledge_base/
+// LOOK AT THE BUILT SITE as GitHub Pages serves it: http://localhost:4200/simplify_knowledge_base/
 // (a folder answers with its index.html, an unknown address with 404.html). Run npm run build first.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const BASE = '/simplify_knowledge_base';
 const ROOT = path.resolve(import.meta.dirname, '..', 'dist', 'simplify-help', 'browser');
-const PORT = Number(process.env.PORT || 3200);
+const PORT = Number(process.env.PORT || 4200);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain' };
 
 http
