@@ -15,6 +15,7 @@ and **what to do** is below the list. The correct transactions still load: fix o
 
 ## The errors
 
+:::errors
 | Error | Why | What to do |
 |---|---|---|
 | VAT type is not valid | The VAT type of the transaction, or of one of its lines, is NA. | In LocalizeBook, change NA to the correct VAT type (VAT 10%, VAT 0% or NON-VAT) on every line, then sync again. |
@@ -32,5 +33,6 @@ and **what to do** is below the list. The correct transactions still load: fix o
 | Value not accepted | A column is missing a value, or it does not fit the rest of the row. | Correct the column on the row, or in LocalizeBook and sync again. |
 | Currency is not KHR or USD | Only KHR and USD sync, so these lines were left out. | If they belong to the month, add them by hand on the **Manual** tab. |
 | Invoice No. already used | The invoice number from LocalizeBook is already used. | Correct it in LocalizeBook, then sync again. |
+:::
 
 If the sync stops with *an unexpected error*, sync again. Contact support if it happens again.

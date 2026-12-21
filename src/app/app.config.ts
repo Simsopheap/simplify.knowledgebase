@@ -9,6 +9,8 @@ import { routes } from './app.routes';
 /** PrimeNG Aura in Simplify green (#7cc50b, deep #65a30d). Dark mode: the class app-dark on <html>. */
 const Simplify = definePreset(Aura, {
   semantic: {
+    // no focus ring on buttons, inputs and menus (user, 2026-12-21)
+    focusRing: { width: '0', style: 'none', color: 'transparent', offset: '0', shadow: 'none' },
     primary: {
       50: '#f8ffea',
       100: '#eefcd0',

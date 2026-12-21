@@ -34,7 +34,6 @@ export class SearchTrigger {
   private readonly base =
     'qs-trigger relative flex items-center gap-2 border text-sm text-muted-color transition-colors cursor-pointer ' +
     'border-surface-200 bg-surface-50 hover:border-surface-300 hover:bg-surface-100 hover:text-color ' +
-    'dark:border-surface-700 dark:bg-surface-900 dark:hover:border-surface-600 dark:hover:bg-surface-800 ' +
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ';
+    'dark:border-surface-700 dark:bg-surface-900 dark:hover:border-surface-600 dark:hover:bg-surface-800 ';
   protected readonly pill = this.base + 'h-9 rounded-full px-2.5 md:w-60 md:pr-1.5 md:pl-3.5';
 }

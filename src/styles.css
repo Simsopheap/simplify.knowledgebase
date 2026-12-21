@@ -9,6 +9,12 @@
 @import 'primeicons/primeicons.css';
 @import './icons.css';
 
+/* No focus ring or outline anywhere (user, 2026-12-21): keyboard and arrow keys leave no border on buttons, links or cards */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+}
+
 /* dark: follows the app-dark class on <html> (the theme switch), like PrimeNG */
 @custom-variant dark (&:where(.app-dark, .app-dark *));
 
@@ -125,10 +131,6 @@
   .card-link:active {
     background: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-content-background));
   }
-  .card-link:focus-visible {
-    outline: 2px solid var(--p-primary-color);
-    outline-offset: 3px;
-  }
   /* A card with a soft dotted pattern in its top-right corner, fading out; stronger and green on hover */
   .card-pattern {
     isolation: isolate; /* the pattern sits above the card's fill, under its text */
@@ -177,8 +179,7 @@
       opacity: 0;
       transform: translateX(-6px);
     }
-    .card-link:hover .card-arrow,
-    .card-link:focus-visible .card-arrow {
+    .card-link:hover .card-arrow {
       opacity: 1;
       transform: none;
     }
@@ -268,7 +269,7 @@
   /* the pattern: the stage colour seen through the pattern, faded out towards the text on the left */
   .flow-pattern {
     background: var(--st-accent-2);
-    opacity: 0.17;
+    opacity: 0.09;
     -webkit-mask-image: var(--st-pattern), linear-gradient(100deg, transparent 20%, #000 90%);
     mask-image: var(--st-pattern), linear-gradient(100deg, transparent 20%, #000 90%);
     -webkit-mask-size: var(--st-tile), 100% 100%;
@@ -298,20 +299,11 @@
     background-size: 45% 3px, 50% 100%;
     background-position: -80% 100%, -200% 0;
   }
-  .flow-stage:hover::before,
-  .flow-stage:focus-visible::before {
+  .flow-stage:hover::before {
     filter: saturate(1.6) brightness(0.98);
   }
-  .flow-stage:hover .flow-pattern,
-  .flow-stage:focus-visible .flow-pattern {
-    opacity: 0.32;
-  }
-  .flow-stage:focus-visible {
-    outline: none;
-  }
-  .flow-stage:focus-visible .flow-title {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .flow-stage:hover .flow-pattern {
+    opacity: 0.18;
   }
   .flow-body {
     position: relative;
@@ -349,10 +341,10 @@
     margin-top: 0.3rem;
     max-width: 22rem;
     overflow: hidden;
-    font-size: 0.8125rem;
+    font-size: 1rem;
     line-height: 1.6;
     color: var(--p-text-muted-color);
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
   }
   /* THE NUMBER CHEVRON: the stage gradient, "01" over "STEP"; it glints just after the light passes */
@@ -411,8 +403,7 @@
     text-transform: uppercase;
     opacity: 0.9;
   }
-  .flow-stage:hover .flow-num,
-  .flow-stage:focus-visible .flow-num {
+  .flow-stage:hover .flow-num {
     transform: translateX(3px) scale(1.06);
   }
   /* Phones and tablets: stacked rounded cards, the number chevron still on the right */
@@ -612,8 +603,7 @@
       opacity 200ms var(--ease-out-soft),
       transform 200ms var(--ease-out-soft);
   }
-  .help-card:hover .stage-arrow,
-  .help-card:focus-visible .stage-arrow {
+  .help-card:hover .stage-arrow {
     opacity: 1;
     transform: none;
   }
@@ -645,10 +635,6 @@
   .help-card:hover {
     border-color: color-mix(in srgb, var(--p-primary-500) 45%, transparent);
     background: color-mix(in srgb, var(--p-primary-500) 4%, var(--p-content-background));
-  }
-  .help-card:focus-visible {
-    outline: 2px solid var(--p-primary-color);
-    outline-offset: 3px;
   }
   .help-icon {
     display: inline-flex;
@@ -694,6 +680,196 @@
   }
   .app-dark .hero-glow {
     background: radial-gradient(closest-side, var(--p-primary-900), transparent 70%);
+  }
+
+  /* Hero: the title on a clean background, then the app itself in a browser window below it: crisp, tilted back a
+     little, fading into the page at the bottom. Every tax is a card floating over the window's left and right edges. */
+  .hero-showcase {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 880px) 1fr;
+    align-items: start;
+    max-width: 1320px;
+    margin: 3.5rem auto 0;
+    padding: 0 1.5rem;
+    text-align: left;
+    perspective: 2000px;
+  }
+  .hero-cards {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding-top: 2.5rem;
+  }
+  .hero-cards-left { align-items: flex-end; margin-right: -3rem; padding-top: 4rem; }
+  .hero-cards-right { align-items: flex-start; margin-left: -3rem; padding-top: 6rem; }
+  .hero-cards-left .hero-card:nth-child(even) { margin-right: 1.5rem; }
+  .hero-cards-right .hero-card:nth-child(odd) { margin-left: 1.5rem; }
+  .hero-window {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid var(--p-surface-200);
+    border-radius: 0.9rem;
+    background: var(--p-surface-0);
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--p-primary-500) 6%, transparent),
+      0 30px 60px -20px rgb(15 23 42 / 0.25),
+      0 60px 120px -40px color-mix(in srgb, var(--p-primary-600) 30%, transparent);
+    transform: rotateX(8deg);
+    transform-origin: 50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    animation: hero-window-in 900ms var(--ease-out-soft, ease-out) 150ms both;
+  }
+  @keyframes hero-window-in {
+    from { opacity: 0; transform: rotateX(22deg) translateY(30px); }
+    to { opacity: 1; transform: rotateX(8deg); }
+  }
+  .hero-window-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 2.1rem;
+    padding: 0 0.9rem;
+    border-bottom: 1px solid var(--p-surface-200);
+    background: var(--p-surface-50);
+  }
+  .hero-window-bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--p-surface-300);
+  }
+  .hero-window-bar span {
+    margin: 0 auto;
+    padding: 0.15rem 1.5rem;
+    border-radius: 999px;
+    background: var(--p-surface-0);
+    border: 1px solid var(--p-surface-200);
+    color: var(--p-text-muted-color);
+    font-size: 0.7rem;
+    transform: translateX(-17px);
+  }
+  .hero-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .app-dark .hero-window {
+    border-color: var(--p-surface-700);
+    background: var(--p-surface-900);
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--p-primary-400) 8%, transparent),
+      0 30px 60px -20px rgb(0 0 0 / 0.6);
+  }
+  .app-dark .hero-window-bar {
+    border-color: var(--p-surface-700);
+    background: var(--p-surface-800);
+  }
+  .app-dark .hero-window-bar i { background: var(--p-surface-600); }
+  .app-dark .hero-window-bar span {
+    border-color: var(--p-surface-700);
+    background: var(--p-surface-900);
+  }
+  .app-dark .hero-window img { opacity: 0.92; }
+
+  /* Tax cards: in from the side, then each floats on its own beat; a highlight passes through them 1 to 9 */
+  .hero-card {
+    --tone: var(--p-primary-500);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 15.5rem;
+    max-width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--p-surface-200);
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, var(--p-surface-0) 88%, transparent);
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.25);
+    backdrop-filter: blur(6px);
+    animation:
+      hero-card-in 600ms var(--ease-out-soft, ease-out) both,
+      hero-card-float 5s ease-in-out infinite alternate,
+      hero-card-lit 13.5s ease-in-out infinite;
+    animation-delay:
+      calc(300ms + var(--i) * 90ms),
+      calc(var(--i) * -0.7s),
+      calc(1.5s + var(--i) * 1.5s);
+  }
+  .hero-cards-right .hero-card { --from: 24px; }
+  .hero-cards-left .hero-card { --from: -24px; }
+  @keyframes hero-card-in {
+    from { opacity: 0; translate: var(--from) 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes hero-card-float {
+    from { transform: translateY(-4px); }
+    to { transform: translateY(4px); }
+  }
+  @keyframes hero-card-lit {
+    0%, 14%, 100% { border-color: var(--p-surface-200); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.25); }
+    5%, 9% {
+      border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 15%, transparent), 0 14px 30px -14px color-mix(in srgb, var(--tone) 60%, transparent);
+    }
+  }
+  .hero-card-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    color: var(--tone);
+  }
+  .hero-card-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .hero-card-text b {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .hero-card-text small {
+    color: var(--p-text-muted-color);
+    font-size: 0.72rem;
+  }
+  .hero-card.tone-green { --tone: #65a30d; }
+  .hero-card.tone-blue { --tone: #2563eb; }
+  .hero-card.tone-violet { --tone: #7c3aed; }
+  .hero-card.tone-pink { --tone: #db2777; }
+  .hero-card.tone-orange { --tone: #ea580c; }
+  .hero-card.tone-red { --tone: #dc2626; }
+  .hero-card.tone-amber { --tone: #d97706; }
+  .hero-card.tone-cyan { --tone: #0891b2; }
+  .hero-card.tone-teal { --tone: #0d9488; }
+  .app-dark .hero-card {
+    border-color: var(--p-surface-700);
+    background: color-mix(in srgb, var(--p-surface-900) 85%, transparent);
+  }
+  .app-dark .hero-card-icon {
+    background: color-mix(in srgb, var(--tone) 22%, transparent);
+  }
+
+  /* Narrower screens: the window full width, the cards as a wrapping grid below it */
+  @media (max-width: 1100px) {
+    .hero-showcase {
+      grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .hero-window { order: -1; grid-column: 1 / -1; margin-bottom: 0.5rem; }
+    .hero-cards { display: contents; }
+    .hero-showcase .hero-cards .hero-card:nth-child(n) { margin: 0; width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-window { animation: none; }
   }
 
   /* Previous / Next */
@@ -806,27 +982,23 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .pager:hover,
-  .pager:focus-visible {
+  .pager:hover {
     border-color: color-mix(in srgb, var(--p-primary-500) 45%, transparent);
     background: color-mix(in srgb, var(--p-primary-500) 5%, transparent);
     box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--p-primary-600) 55%, transparent);
     transform: translateY(-2px);
   }
-  .pager:hover .pager-pattern,
-  .pager:focus-visible .pager-pattern {
+  .pager:hover .pager-pattern {
     opacity: 0.15;
     transform: translate(0, -50%);
   }
-  .pager:hover .pager-arrow,
-  .pager:focus-visible .pager-arrow {
+  .pager:hover .pager-arrow {
     background: var(--p-primary-500);
     border-color: var(--p-primary-500);
     color: #fff;
     transform: translateX(calc(var(--dir) * 3px)) scale(1.06);
   }
-  .pager:hover .pager-arrow svg,
-  .pager:focus-visible .pager-arrow svg {
+  .pager:hover .pager-arrow svg {
     animation: pager-nudge 0.9s ease-in-out infinite;
   }
   .pager:active {
@@ -848,19 +1020,15 @@
       transition: none;
     }
     .pager:hover,
-    .pager:focus-visible,
-    .pager:hover .pager-arrow,
-    .pager:focus-visible .pager-arrow {
+    .pager:hover .pager-arrow {
       transform: none;
     }
     .pager-pattern,
-    .pager:hover .pager-pattern,
-    .pager:focus-visible .pager-pattern {
+    .pager:hover .pager-pattern {
       transform: translate(0, -50%);
       transition: none;
     }
-    .pager:hover .pager-arrow svg,
-    .pager:focus-visible .pager-arrow svg {
+    .pager:hover .pager-arrow svg {
       animation: none;
     }
   }
@@ -971,7 +1139,7 @@
     padding: 0.1rem 0.35rem;
     border-radius: 0.35rem;
     background: var(--p-surface-100);
-    font-size: 0.9em;
+    font-size: 1em;
   }
   .app-dark .doc-content code {
     background: var(--p-surface-800);
@@ -985,7 +1153,7 @@
   .doc-content table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.93rem;
+    font-size: 1rem;
   }
   .doc-content th {
     background: var(--p-surface-50);
@@ -1003,6 +1171,81 @@
   }
   .doc-content tr:last-child td {
     border-bottom: 0;
+  }
+
+  /* Error tables (:::errors in the Markdown): a red frame and header, each error in red with a warning icon,
+     and the "What to do" column in the brand green, so the reader sees the problem and the fix at a glance. */
+  .error-table {
+    --err: #dc2626;
+  }
+  /* Behind the table: a slow-moving tech pattern (a scan light sweeping across, over a drifting dot grid and fine
+     grid lines), faint so the text stays easy to read. Still for readers who ask for less motion. */
+  .error-table .table-wrap {
+    --dot: color-mix(in srgb, var(--err) 16%, transparent);
+    --line: color-mix(in srgb, var(--err) 6%, transparent);
+    --scan: color-mix(in srgb, var(--err) 7%, transparent);
+    border-color: color-mix(in srgb, var(--err) 28%, transparent);
+    background-color: var(--p-content-background);
+    background-image:
+      linear-gradient(100deg, transparent 35%, var(--scan) 50%, transparent 65%),
+      radial-gradient(circle, var(--dot) 1px, transparent 1.5px),
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 250% 100%, 18px 18px, 72px 72px, 72px 72px;
+    animation: error-table-drift 14s linear infinite;
+  }
+  @keyframes error-table-drift {
+    from { background-position: 150% 0, 0 0, 0 0, 0 0; }
+    to { background-position: -150% 0, 36px 36px, 72px 72px, 72px 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .error-table .table-wrap { animation: none; }
+  }
+  .app-dark .error-table .table-wrap {
+    --dot: color-mix(in srgb, var(--err) 28%, transparent);
+    --line: color-mix(in srgb, var(--err) 10%, transparent);
+    --scan: color-mix(in srgb, var(--err) 12%, transparent);
+  }
+  .error-table th {
+    background: color-mix(in srgb, var(--err) 6%, transparent);
+  }
+  .error-table td:first-child {
+    position: relative;
+    padding-left: 2.6rem;
+    color: color-mix(in srgb, var(--err) 88%, #0f172a);
+    font-weight: 600;
+  }
+  .error-table td:first-child::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    left: 0.85rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--err);
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3%22%2F%3E%3Cpath%20d%3D%22M12%209v4%22%2F%3E%3Cpath%20d%3D%22M12%2017h.01%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3%22%2F%3E%3Cpath%20d%3D%22M12%209v4%22%2F%3E%3Cpath%20d%3D%22M12%2017h.01%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  }
+  .error-table th:last-child {
+    color: var(--p-primary-700);
+  }
+  .error-table td:last-child {
+    background: color-mix(in srgb, var(--p-primary-500) 4%, transparent);
+  }
+  .app-dark .error-table th {
+    background: color-mix(in srgb, var(--err) 12%, transparent);
+  }
+  .app-dark .error-table td:first-child {
+    color: color-mix(in srgb, var(--err) 55%, #fff);
+  }
+  .app-dark .error-table td:first-child::before {
+    background: color-mix(in srgb, var(--err) 60%, #fff);
+  }
+  .app-dark .error-table th:last-child {
+    color: var(--p-primary-300);
+  }
+  .app-dark .error-table td:last-child {
+    background: color-mix(in srgb, var(--p-primary-400) 7%, transparent);
   }
 
   /* Notes (:::info[Title] in the Markdown): a callout card. An icon on a tinted tile on the left, the title in bold
@@ -1207,8 +1450,7 @@
     offset-rotate: auto;
     animation: qs-ring-run 4.5s linear infinite;
   }
-  .qs-trigger:hover .qs-ring,
-  .qs-trigger:focus-visible .qs-ring {
+  .qs-trigger:hover .qs-ring {
     opacity: 1;
   }
   @keyframes qs-ring-run {

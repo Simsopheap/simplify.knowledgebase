@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { LangService } from '../core/lang.service';
@@ -36,17 +37,45 @@ const MORE: Card[] = [
  */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Button],
+  imports: [RouterLink, Button, NgTemplateOutlet],
   template: `
-    <header class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-transparent pt-16 pb-12 text-center dark:from-primary-950/60">
+    <header class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-transparent pt-14 pb-4 text-center dark:from-primary-950/60">
       <div aria-hidden="true" class="hero-glow"></div>
-      <div class="relative mx-auto max-w-3xl px-4">
+      <!-- The title on a clean background -->
+      <div class="hero-text relative px-4 text-center">
         <h1 class="mt-0 mb-3 animate-fade-up text-4xl font-bold tracking-tight lg:text-5xl">{{ lang.t('heroTitle') }}</h1>
         <p class="mx-auto mt-0 mb-7 max-w-xl animate-fade-up text-lg text-muted-color [animation-delay:80ms]">{{ lang.t('heroText') }}</p>
         <div class="animate-fade-up [animation-delay:160ms]">
           <p-button [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" [routerLink]="lang.link('docs/getting-started')" />
         </div>
       </div>
+      <!-- Below it, the app itself in a browser window, crisp and tilted, fading into the page; every tax Simplify
+           handles as a card over its left and right edges (styles.css: .hero-showcase) -->
+      <div class="hero-showcase">
+        <div aria-hidden="true" class="hero-cards hero-cards-left">
+          @for (t of taxes.slice(0, 5); track t.name.en; let i = $index) {
+            <ng-container *ngTemplateOutlet="taxCard; context: { $implicit: t, i: i }" />
+          }
+        </div>
+        <div aria-hidden="true" class="hero-window">
+          <div class="hero-window-bar"><i></i><i></i><i></i><span>Simplify</span></div>
+          <img src="img/hero-dashboard.png" alt="" decoding="async" width="1918" height="860" />
+        </div>
+        <div aria-hidden="true" class="hero-cards hero-cards-right">
+          @for (t of taxes.slice(5); track t.name.en; let i = $index) {
+            <ng-container *ngTemplateOutlet="taxCard; context: { $implicit: t, i: i + 5 }" />
+          }
+        </div>
+      </div>
+      <ng-template #taxCard let-t let-i="i">
+        <div class="hero-card" [class]="'hero-card tone-' + t.tone" [style.--i]="i">
+          <span class="hero-card-icon"><i [class]="'pi ' + t.icon"></i></span>
+          <span class="hero-card-text">
+            <b>{{ t.name[lang.lang()] }}</b>
+            <small>{{ t.code ? t.code + ' · ' : '' }}{{ t.yearly ? lang.t('taxYearly') : lang.t('taxMonthly') }}</small>
+          </span>
+        </div>
+      </ng-template>
     </header>
     <main class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
       <h2 class="mt-10 mb-4 text-xl font-bold">{{ lang.t('stagesTitle') }}</h2>
@@ -153,7 +182,7 @@ const MORE: Card[] = [
               <h3 class="m-0 text-base font-semibold">{{ lang.t(c.title) }}</h3>
               <span class="pi pi-arrow-right stage-arrow ml-auto"></span>
             </div>
-            <p class="relative m-0 max-w-[72%] text-sm leading-relaxed text-muted-color">{{ lang.t(c.text) }}</p>
+            <p class="relative m-0 max-w-[72%] text-base leading-relaxed text-muted-color">{{ lang.t(c.text) }}</p>
           </a>
         }
       </div>
@@ -161,6 +190,19 @@ const MORE: Card[] = [
   `,
 })
 export class Home {
+  /** Every tax Simplify handles, shown as cards around the hero laptop (5 on the left, 4 on the right). */
+  protected readonly taxes = [
+    { code: 'VAT', icon: 'pi-percentage', tone: 'green', name: { en: 'Value Added Tax', km: 'អាករលើតម្លៃបន្ថែម' } },
+    { code: 'WHT', icon: 'pi-receipt', tone: 'blue', name: { en: 'Withholding Tax', km: 'ពន្ធកាត់ទុក' } },
+    { code: 'ToS', icon: 'pi-users', tone: 'violet', name: { en: 'Tax on Salary', km: 'ពន្ធលើប្រាក់បៀវត្ស' } },
+    { code: 'FBT', icon: 'pi-gift', tone: 'pink', name: { en: 'Fringe Benefit Tax', km: 'ពន្ធលើអត្ថប្រយោជន៍បន្ថែម' } },
+    { code: '', icon: 'pi-calendar', tone: 'orange', name: { en: 'Prepayment of Profit Tax', km: 'ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល' } },
+    { code: '', icon: 'pi-tag', tone: 'red', name: { en: 'Specific Tax', km: 'អាករពិសេស' } },
+    { code: '', icon: 'pi-lightbulb', tone: 'amber', name: { en: 'Public Lighting Tax', km: 'អាករបំភ្លឺសាធារណៈ' } },
+    { code: '', icon: 'pi-building', tone: 'cyan', name: { en: 'Accommodation Tax', km: 'អាករស្នាក់នៅ' } },
+    { code: 'TOI', icon: 'pi-briefcase', tone: 'teal', yearly: true, name: { en: 'Tax on Income', km: 'ពន្ធលើប្រាក់ចំណូល' } },
+  ] as const;
+
   protected readonly lang = inject(LangService);
   protected readonly stages = STAGES;
   protected readonly more = MORE;

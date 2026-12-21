@@ -43,7 +43,9 @@ const T = {
   notFoundText: { en: 'We could not find what you were looking for.', km: 'យើងរកមិនឃើញអ្វីដែលអ្នកកំពុងស្វែងរកទេ។' },
   backHome: { en: 'Back to the Help home', km: 'ត្រឡប់ទៅទំព័រដើមជំនួយ' },
   // Home page
-  heroTitle: { en: 'How can we help?', km: 'តើយើងអាចជួយអ្វីបាន?' },
+  taxMonthly: { en: 'Monthly', km: 'ប្រចាំខែ' },
+  taxYearly: { en: 'Yearly', km: 'ប្រចាំឆ្នាំ' },
+  heroTitle: { en: 'How can we help?', km: 'តើខ្ញុំអាចជួយអ្វីបាន?' },
   heroText: { en: 'Learn Simplify step by step, from the first setup to the yearly Tax on Income return.', km: 'រៀន Simplify មួយជំហានម្តងៗ ចាប់ពីការរៀបចំដំបូង រហូតដល់ការប្រកាសពន្ធលើប្រាក់ចំណូលប្រចាំឆ្នាំ។' },
   start: { en: 'Getting started', km: 'ចាប់ផ្តើម' },
   // How Simplify works: the app's Home page wording (en.json / kh.json WFG_*, STEP)

@@ -71,8 +71,10 @@ const htmlToText = (html) =>
 // ---------- Markdown ----------
 
 // Notes:  :::info[Title]  ...  :::   ->  a note box (the app styles .note-<type>)
+// Error tables:  :::errors  <a table>  :::   ->  the table with a red warning icon on each error (.error-table)
 function notes(md) {
-  return md.replace(/^:::(info|note|tip|caution|warning|danger)(?:\[([^\]]*)\])?[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (_, type, title, body) => {
+  return md.replace(/^:::(info|note|tip|caution|warning|danger|errors)(?:\[([^\]]*)\])?[ \t]*\n([\s\S]*?)\n:::[ \t]*$/gm, (_, type, title, body) => {
+    if (type === 'errors') return `<div class="error-table">\n\n${body.trim()}\n\n</div>`;
     const t = title ? `<p class="note-title">${title}</p>\n` : '';
     return `<div class="note note-${type}">\n${t}\n${body.trim()}\n\n</div>`;
   });
