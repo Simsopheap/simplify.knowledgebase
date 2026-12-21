@@ -19,7 +19,7 @@ import { SearchBox } from '../search/search-box';
           <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-bars" [text]="true" severity="secondary" class="lg:hidden" [ariaLabel]="lang.t('menu')" (onClick)="menu.emit()" />
         }
         <a [routerLink]="lang.link('')" class="mr-3 flex items-center gap-2 font-bold text-color no-underline">
-          <img src="img/logo-192.png" alt="Simplify" width="32" height="32" class="size-8" />
+          <img src="img/logo-help.svg" alt="Simplify Help" width="32" height="32" class="size-8" />
           <span class="text-[1.05rem]">{{ lang.t('siteTitle') }}</span>
         </a>
         <!-- the open one is green, with a line on the header's bottom edge that slides to it when you change -->
