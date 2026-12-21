@@ -42,5 +42,5 @@ npm run serve      # http://localhost:4200/simplify.knowledgebase/  (the built s
 
 ## Publish
 
-A push to `main` builds the site and publishes it with GitHub Actions
+Work goes on `dev`. A push to `release` builds the site and publishes it with GitHub Actions
 (Settings → Pages → Source: **GitHub Actions**).
