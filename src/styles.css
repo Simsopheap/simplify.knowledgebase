@@ -426,7 +426,7 @@
       --shape: inset(0 round 0.9rem);
       min-height: 0;
       margin-left: 0;
-      padding: 1rem 0.75rem 1rem 1.1rem;
+      padding: 1rem 1.1rem 1rem 1.1rem;
     }
     .flow-body {
       align-items: flex-start;
