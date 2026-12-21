@@ -93,39 +93,69 @@
 
   :target,
   .doc-content [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 1.5rem; /* from the top of #main, under the top bar */
   }
 }
 
 @layer components {
-  /* Cards: home page and What's new */
+  /* Cards: home page and What's new. Flat: a thin border, no shadow. On hover the border and the fill turn soft green,
+     the number or icon grows a little and the arrow slides in. */
   .card-link {
     position: relative;
     display: block;
     padding: 1.25rem 1.4rem;
+    border: 1px solid var(--p-content-border-color);
     border-radius: 0.875rem;
-    background: var(--p-surface-100);
+    background: var(--p-content-background);
     color: inherit;
     text-decoration: none;
     transition:
-      background-color 200ms var(--ease-out-soft),
-      transform 200ms var(--ease-out-soft),
-      box-shadow 200ms var(--ease-out-soft);
-  }
-  .app-dark .card-link {
-    background: var(--p-surface-900);
+      background-color 220ms var(--ease-out-soft),
+      border-color 220ms var(--ease-out-soft);
   }
   .card-link:hover {
-    background: var(--p-primary-100);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px -14px rgb(60 90 10 / 0.45);
+    border-color: color-mix(in srgb, var(--p-primary-500) 45%, transparent);
+    background: color-mix(in srgb, var(--p-primary-500) 6%, var(--p-content-background));
   }
-  .app-dark .card-link:hover {
-    background: color-mix(in srgb, var(--p-primary-900) 60%, var(--p-surface-900));
+  .card-link:active {
+    background: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-content-background));
   }
   .card-link:focus-visible {
     outline: 2px solid var(--p-primary-color);
     outline-offset: 3px;
+  }
+  /* A card with a soft dotted pattern in its top-right corner, fading out; stronger and green on hover */
+  .card-pattern {
+    isolation: isolate; /* the pattern sits above the card's fill, under its text */
+    overflow: hidden;
+  }
+  .card-pattern::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100%;
+    background-image: radial-gradient(var(--p-surface-300) 1.1px, transparent 1.5px);
+    background-size: 14px 14px;
+    -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%);
+    mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%);
+    opacity: 0.9;
+    pointer-events: none;
+    transition:
+      opacity 300ms var(--ease-out-soft),
+      transform 600ms var(--ease-out-soft);
+  }
+  .card-pattern:hover::before {
+    background-image: radial-gradient(color-mix(in srgb, var(--p-primary-500) 55%, transparent) 1.1px, transparent 1.5px);
+    transform: translate(-4px, 4px);
+  }
+  .app-dark .card-pattern::before {
+    background-image: radial-gradient(var(--p-surface-700) 1.1px, transparent 1.5px);
+  }
+  .app-dark .card-pattern:hover::before {
+    background-image: radial-gradient(color-mix(in srgb, var(--p-primary-400) 45%, transparent) 1.1px, transparent 1.5px);
   }
   .card-arrow {
     position: absolute;
@@ -144,6 +174,138 @@
     }
     .card-link:hover .card-arrow,
     .card-link:focus-visible .card-arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Home: the three stages in one panel. A fine grid fades in from the top-right corner; the steps sit side by side
+     (stacked on phones), split by thin lines, and a dashed line runs from each step's number to the next step. */
+  .stage-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 1rem;
+    background: var(--p-content-background);
+  }
+  .stage-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--p-surface-200) 1px, transparent 1px),
+      linear-gradient(90deg, var(--p-surface-200) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 90% at 100% 0%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 90% at 100% 0%, #000 0%, transparent 75%);
+    pointer-events: none;
+  }
+  .app-dark .stage-panel::before {
+    background-image:
+      linear-gradient(var(--p-surface-800) 1px, transparent 1px),
+      linear-gradient(90deg, var(--p-surface-800) 1px, transparent 1px);
+  }
+  .stage {
+    position: relative;
+    display: block;
+    padding: 1.1rem 1.25rem 1.2rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 220ms var(--ease-out-soft);
+  }
+  .stage + .stage {
+    border-top: 1px solid var(--p-content-border-color);
+  }
+  @media (width >= 64rem) {
+    .stage + .stage {
+      border-top: 0;
+      border-left: 1px solid var(--p-content-border-color);
+    }
+  }
+  /* a thin green bar along the top of the step on hover */
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--p-primary-500), var(--p-primary-300));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 320ms var(--ease-out-soft);
+  }
+  .stage:hover {
+    background: color-mix(in srgb, var(--p-primary-500) 5%, transparent);
+  }
+  .stage:hover::after,
+  .stage:focus-visible::after {
+    transform: none;
+  }
+  .stage:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: -2px;
+  }
+  .stage-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    border: 1px solid color-mix(in srgb, var(--p-primary-500) 25%, transparent);
+    background: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-content-background));
+    color: var(--p-primary-color);
+    transition: transform 220ms var(--ease-out-soft);
+  }
+  .stage:hover .stage-icon {
+    transform: translateY(-2px);
+  }
+  .stage-num {
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--p-text-muted-color);
+  }
+  .stage:hover .stage-num {
+    color: var(--p-primary-color);
+  }
+  .stage-line {
+    flex: 1;
+    height: 1px;
+    background-image: linear-gradient(90deg, var(--p-surface-300) 50%, transparent 50%);
+    background-size: 8px 1px;
+    transition: background-image 220ms;
+  }
+  .app-dark .stage-line {
+    background-image: linear-gradient(90deg, var(--p-surface-600) 50%, transparent 50%);
+  }
+  .stage:hover .stage-line {
+    background-image: linear-gradient(90deg, var(--p-primary-400) 50%, transparent 50%);
+    animation: stage-flow 700ms linear infinite;
+  }
+  @keyframes stage-flow {
+    to {
+      background-position: 8px 0;
+    }
+  }
+  .stage-arrow {
+    font-size: 0.8rem;
+    color: var(--p-primary-color);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 200ms var(--ease-out-soft),
+      transform 200ms var(--ease-out-soft);
+  }
+  .stage:hover .stage-arrow,
+  .stage:focus-visible .stage-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: none) {
+    .stage-arrow {
       opacity: 1;
       transform: none;
     }
@@ -172,31 +334,27 @@
     border-radius: 0.75rem;
     text-decoration: none;
     transition:
-      border-color 150ms ease,
-      transform 150ms ease;
+      border-color 200ms ease,
+      background-color 200ms ease;
   }
   .pager:hover {
-    border-color: var(--p-primary-color);
-    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--p-primary-500) 45%, transparent);
+    background: color-mix(in srgb, var(--p-primary-500) 6%, transparent);
   }
 
-  /* Guide menu: the open page. A light green fill, and a green bar on the left at 80% of the row's height */
+  /* Guide menu: the open page. A soft green pill with green text and icon (no side bar) */
   .nav-active {
-    background: var(--p-primary-50);
+    background: color-mix(in srgb, var(--p-primary-500) 12%, transparent);
     color: var(--p-primary-700);
   }
-  .nav-active::before {
-    content: '';
-    position: absolute;
-    top: 10%;
-    left: 0;
-    width: 3px;
-    height: 80%;
-    border-radius: 3px;
-    background: var(--p-primary-color);
+  .nav-active .kb-icon {
+    color: var(--p-primary-600);
   }
   .app-dark .nav-active {
-    background: color-mix(in srgb, var(--p-primary-400) 14%, transparent);
+    background: color-mix(in srgb, var(--p-primary-400) 16%, transparent);
+    color: var(--p-primary-300);
+  }
+  .app-dark .nav-active .kb-icon {
     color: var(--p-primary-300);
   }
 
@@ -324,52 +482,145 @@
     border-bottom: 0;
   }
 
-  /* Notes (:::info[Title] in the Markdown) */
+  /* Notes (:::info[Title] in the Markdown): a callout card. An icon on a tinted tile on the left, the title in bold
+     in the note's colour, the text below; a thin border, no side bar. --note is the colour, --note-icon the icon
+     (Lucide line icons, drawn as a mask in the colour). */
   .note {
+    --note: #2563eb;
+    --note-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%2016v-4%22%2F%3E%3Cpath%20d%3D%22M12%208h.01%22%2F%3E%3C%2Fsvg%3E");
+    position: relative;
     margin: 0 0 1.25rem;
-    padding: 0.85rem 1.1rem;
-    border-left: 4px solid;
-    border-radius: 0.6rem;
+    padding: 0.95rem 1.15rem 1rem 3.65rem;
+    border: 1px solid color-mix(in srgb, var(--note) 22%, transparent);
+    border-radius: 0.875rem;
+    background: color-mix(in srgb, var(--note) 3.5%, var(--p-content-background));
+  }
+  .note::before {
+    content: '';
+    position: absolute;
+    top: 0.95rem;
+    left: 1rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--note) 12%, var(--p-content-background));
+  }
+  .note::after {
+    content: '';
+    position: absolute;
+    top: calc(0.95rem + 0.45rem);
+    left: calc(1rem + 0.45rem);
+    width: 1rem;
+    height: 1rem;
+    background: var(--note);
+    mask: var(--note-icon) center / contain no-repeat;
+    -webkit-mask: var(--note-icon) center / contain no-repeat;
   }
   .note > :last-child {
     margin-bottom: 0;
   }
+  .note > p:first-of-type {
+    margin-top: 0.2rem; /* the first line sits level with the icon */
+  }
   .note-title {
-    margin: 0 0 0.35rem !important;
-    font-weight: 700;
+    margin: 0.2rem 0 0.25rem !important;
+    color: color-mix(in srgb, var(--note) 85%, #0f172a);
+    font-weight: 650;
+  }
+  .note-title + p {
+    margin-top: 0 !important;
   }
   .note-info,
   .note-note {
-    border-color: #3b82f6;
-    background: #eff6ff;
+    --note: #2563eb;
+    --note-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%2016v-4%22%2F%3E%3Cpath%20d%3D%22M12%208h.01%22%2F%3E%3C%2Fsvg%3E");
   }
   .note-tip {
-    border-color: var(--p-primary-500);
-    background: var(--p-primary-50);
+    --note: var(--p-primary-600);
+    --note-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5%22%2F%3E%3Cpath%20d%3D%22M9%2018h6%22%2F%3E%3Cpath%20d%3D%22M10%2022h4%22%2F%3E%3C%2Fsvg%3E");
   }
   .note-caution,
   .note-warning {
-    border-color: #f59e0b;
-    background: #fffbeb;
+    --note: #d97706;
+    --note-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3%22%2F%3E%3Cpath%20d%3D%22M12%209v4%22%2F%3E%3Cpath%20d%3D%22M12%2017h.01%22%2F%3E%3C%2Fsvg%3E");
   }
   .note-danger {
-    border-color: #ef4444;
-    background: #fef2f2;
+    --note: #dc2626;
+    --note-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2016h.01%22%2F%3E%3Cpath%20d%3D%22M12%208v4%22%2F%3E%3Cpath%20d%3D%22M15.312%202a2%202%200%200%201%201.414.586l4.688%204.688A2%202%200%200%201%2022%208.688v6.624a2%202%200%200%201-.586%201.414l-4.688%204.688a2%202%200%200%201-1.414.586H8.688a2%202%200%200%201-1.414-.586l-4.688-4.688A2%202%200%200%201%202%2015.312V8.688a2%202%200%200%201%20.586-1.414l4.688-4.688A2%202%200%200%201%208.688%202z%22%2F%3E%3C%2Fsvg%3E");
   }
-  .app-dark .note-info,
-  .app-dark .note-note {
-    background: rgb(59 130 246 / 0.12);
+  .app-dark .note {
+    border-color: color-mix(in srgb, var(--note) 32%, transparent);
+    background: color-mix(in srgb, var(--note) 7%, var(--p-content-background));
   }
-  .app-dark .note-tip {
-    background: rgb(124 197 11 / 0.12);
+  .app-dark .note::before {
+    background: color-mix(in srgb, var(--note) 20%, var(--p-content-background));
   }
-  .app-dark .note-caution,
-  .app-dark .note-warning {
-    background: rgb(245 158 11 / 0.12);
+  .app-dark .note::after {
+    background: color-mix(in srgb, var(--note) 60%, #fff);
   }
-  .app-dark .note-danger {
-    background: rgb(239 68 68 / 0.12);
+  .app-dark .note-title {
+    color: color-mix(in srgb, var(--note) 55%, #fff);
   }
+}
+
+/* SCROLLBARS: slim, rounded, in the page's grey; darker on hover. Chrome, Edge, Safari use the ::-webkit-scrollbar parts
+   (more control: a thumb with space around it); Firefox, which has no such parts, uses scrollbar-width / -color. */
+:root {
+  --sb-thumb: color-mix(in srgb, var(--p-surface-500) 45%, transparent);
+  --sb-thumb-hover: color-mix(in srgb, var(--p-surface-500) 75%, transparent);
+}
+.app-dark {
+  --sb-thumb: color-mix(in srgb, var(--p-surface-400) 35%, transparent);
+  --sb-thumb-hover: color-mix(in srgb, var(--p-surface-400) 65%, transparent);
+}
+/* One size everywhere: page, menu, "On this page", wide tables */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent; /* the space around the thumb: a 6px thumb */
+  border-radius: 999px;
+  background: var(--sb-thumb) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover) padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb) transparent;
+  }
+}
+
+/* The guide menu and other side panels: the thumb shows only while the pointer is over them */
+.scroll-on-hover::-webkit-scrollbar-thumb {
+  background: transparent padding-box;
+}
+.scroll-on-hover:hover::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb) padding-box;
+}
+.scroll-on-hover:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover) padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-on-hover {
+    scrollbar-color: transparent transparent;
+  }
+  .scroll-on-hover:hover {
+    scrollbar-color: var(--sb-thumb) transparent;
+  }
+}
+
+/* Phone menu (drawer): the guide menu fills it and scrolls its own list, so the search box stays put */
+.p-drawer-content:has(> app-side-nav) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* Less motion when the device asks for it */
@@ -386,7 +637,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  #main {
     scroll-behavior: smooth;
   }
 }

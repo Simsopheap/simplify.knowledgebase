@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { LangService } from '../core/lang.service';
 import type { PageData } from '../content/types';
+import { DateChip } from './date-chip';
 
 /**
  * A GUIDE PAGE or a WHAT'S NEW POST: breadcrumb, the page (html from the Markdown), "On this page" on the right,
@@ -13,12 +14,13 @@ import type { PageData } from '../content/types';
  */
 @Component({
   selector: 'app-doc-page',
-  imports: [RouterLink],
+  imports: [RouterLink, DateChip],
   host: { '(click)': 'onClick($event)' },
   template: `
     @if (page(); as p) {
-      <div class="mx-auto flex max-w-6xl gap-10 px-4 py-6 sm:px-8 lg:py-8">
-        <article class="min-w-0 max-w-3xl flex-1 animate-fade-in">
+      <!-- a guide page: the text and "On this page"; a release note: the same centred width as the What's new list -->
+      <div [class]="p.kind === 'post' ? 'mx-auto max-w-4xl px-4 py-10 sm:px-8' : 'mx-auto flex max-w-6xl gap-10 px-4 py-6 sm:px-8 lg:py-8'">
+        <article [class]="(p.kind === 'post' ? 'min-w-0' : 'min-w-0 max-w-3xl flex-1') + ' animate-fade-in'">
           @if (p.kind === 'doc') {
             <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted-color" aria-label="Breadcrumb">
               <a [routerLink]="lang.link('')" class="flex items-center text-muted-color no-underline hover:text-color" [attr.aria-label]="lang.t('home')"><i class="pi pi-home text-sm"></i></a>
@@ -37,9 +39,9 @@ import type { PageData } from '../content/types';
             <a [routerLink]="lang.link('whats-new')" class="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-color no-underline hover:text-color">
               <i class="pi pi-arrow-left text-xs"></i>{{ lang.t('whatsNew') }}</a
             >
-            <p class="m-0 text-sm text-muted-color">{{ p.date }}</p>
+            <div><app-date-chip [date]="p.date ?? ''" /></div>
           }
-          <h1 class="mt-1 mb-6 text-4xl leading-tight font-bold tracking-tight">{{ p.title }}</h1>
+          <h1 class="mt-3 mb-6 text-4xl leading-tight font-bold tracking-tight">{{ p.title }}</h1>
           @if (p.fallback && lang.lang() === 'km') {
             <div class="note note-info"><p class="m-0">{{ lang.t('notTranslated') }}</p></div>
           }
@@ -63,8 +65,8 @@ import type { PageData } from '../content/types';
             </nav>
           }
         </article>
-        @if (p.toc.length > 1) {
-          <aside class="sticky top-22 hidden max-h-[calc(100vh-7rem)] w-56 shrink-0 self-start overflow-y-auto xl:block">
+        @if (p.kind === 'doc' && p.toc.length > 1) {
+          <aside class="sticky top-7 hidden max-h-[calc(100dvh-7rem)] w-56 shrink-0 self-start scroll-on-hover overflow-y-auto xl:block">
             <p class="mt-0 mb-2 text-xs font-semibold tracking-wide text-muted-color uppercase">{{ lang.t('onThisPage') }}</p>
             <ul class="m-0 list-none border-l border-surface-200 p-0 dark:border-surface-700">
               @for (h of p.toc; track h.id) {

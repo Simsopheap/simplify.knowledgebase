@@ -41,19 +41,28 @@ const MORE: Card[] = [
         <h1 class="mt-0 mb-3 animate-fade-up text-4xl font-bold tracking-tight lg:text-5xl">{{ lang.t('heroTitle') }}</h1>
         <p class="mx-auto mt-0 mb-7 max-w-xl animate-fade-up text-lg text-muted-color [animation-delay:80ms]">{{ lang.t('heroText') }}</p>
         <div class="animate-fade-up [animation-delay:160ms]">
-          <p-button [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" size="large" [routerLink]="lang.link('docs/getting-started')" />
+          <p-button [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" [routerLink]="lang.link('docs/getting-started')" />
         </div>
       </div>
     </header>
     <main class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-      <h2 class="mt-10 mb-4 text-2xl font-bold">{{ lang.t('stagesTitle') }}</h2>
-      <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        @for (c of stages; track c.path; let i = $index) {
-          <a [routerLink]="lang.link(c.path)" class="card-link group animate-fade-up stagger" [style.--i]="i">
-            <span class="card-arrow pi pi-arrow-right"></span>
-            <span class="mb-3 inline-flex size-8 items-center justify-center rounded-full bg-primary font-bold text-primary-contrast transition-transform duration-200 group-hover:scale-110">{{ c.step }}</span>
-            <h3 class="mt-0 mb-1.5 pr-6 text-lg font-semibold">{{ lang.t(c.title) }}</h3>
-            <p class="m-0 text-muted-color">{{ lang.t(c.text) }}</p>
+      <h2 class="mt-10 mb-4 text-xl font-bold">{{ lang.t('stagesTitle') }}</h2>
+      <!-- One panel on a faint tech grid; the steps are joined by a pipeline line (lit on hover) -->
+      <div class="stage-panel grid grid-cols-1 lg:grid-cols-3">
+        @for (c of stages; track c.path; let i = $index; let last = $last) {
+          <a [routerLink]="lang.link(c.path)" class="stage group animate-fade-up stagger" [style.--i]="i">
+            <div class="mb-3 flex items-center gap-3">
+              <span class="stage-icon"><span [class]="'kb-icon kb-icon-' + c.icon + ' !size-[18px]'"></span></span>
+              <span class="stage-num">0{{ c.step }}</span>
+              @if (!last) {
+                <span aria-hidden="true" class="stage-line"></span>
+              } @else {
+                <span class="flex-1"></span>
+              }
+              <span class="pi pi-arrow-right stage-arrow"></span>
+            </div>
+            <h3 class="mt-0 mb-1 text-base font-semibold">{{ lang.t(c.title) }}</h3>
+            <p class="m-0 text-sm leading-relaxed text-muted-color">{{ lang.t(c.text) }}</p>
           </a>
         }
       </div>
@@ -62,7 +71,7 @@ const MORE: Card[] = [
         @for (c of more; track c.path; let i = $index) {
           <a [routerLink]="lang.link(c.path)" class="card-link group reveal-on-scroll">
             <span class="card-arrow pi pi-arrow-right"></span>
-            <span [class]="'kb-icon kb-icon-' + c.icon + ' mb-3 !size-5 text-primary'"></span>
+            <span [class]="'kb-icon kb-icon-' + c.icon + ' mb-3 !size-5 text-primary transition-transform duration-200 group-hover:scale-115'"></span>
             <h3 class="mt-0 mb-1.5 pr-6 text-lg font-semibold">{{ lang.t(c.title) }}</h3>
             <p class="m-0 text-muted-color">{{ lang.t(c.text) }}</p>
           </a>

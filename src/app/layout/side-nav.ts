@@ -6,16 +6,18 @@ import { NavSection } from '../content/types';
 import { SearchBox } from '../search/search-box';
 
 /**
- * GUIDE MENU, like a modern app menu: search at the top, a line icon per section, the open page on a light green pill with a bar on its left,
+ * GUIDE MENU, like a modern app menu: search at the top (fixed; only the list scrolls), a line icon per section, the open page on a soft green pill,
  * the arrow on the left, sub-pages on thin tree lines (the last one with a small curve). The section of the open page
  * is open; the arrow opens and closes any section.
  */
 @Component({
   selector: 'app-side-nav',
+  host: { class: 'flex h-full min-h-0 flex-1 flex-col' },
   imports: [RouterLink, SearchBox],
   template: `
-    <div class="px-3 pt-3 pb-2"><app-search-box /></div>
-    <nav class="px-3 pb-6 text-[0.9rem]" [attr.aria-label]="lang.t('guide')">
+    <!-- the search box stays put; only the list below it scrolls, with its own scrollbar -->
+    <div class="shrink-0 px-3 pt-3 pb-2"><app-search-box /></div>
+    <nav class="scroll-on-hover min-h-0 flex-1 overflow-y-auto px-3 pb-6 text-[0.9rem]" [attr.aria-label]="lang.t('guide')">
       <ul class="m-0 list-none p-0">
         @for (s of sections(); track s.key) {
           <li class="mt-1">
@@ -84,7 +86,7 @@ export class SideNav {
   protected itemClass(route: string | null, sub = false): string {
     const active = route === this.current();
     const base = 'relative rounded-lg no-underline transition-colors leading-snug ';
-    // the open page: a light green fill and a green bar on the left, 80% of the row's height (.nav-active)
+    // the open page: a soft green pill, green text and icon (.nav-active)
     if (active) return base + 'nav-active font-semibold';
     return base + (sub ? 'text-muted-color hover:text-color ' : 'font-medium text-color ') + 'hover:bg-surface-50 dark:hover:bg-surface-800/60';
   }

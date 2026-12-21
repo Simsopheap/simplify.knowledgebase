@@ -8,7 +8,7 @@ import { SideNav } from './side-nav';
   imports: [RouterOutlet, SideNav],
   template: `
     <div class="flex">
-      <aside class="sticky top-15 hidden h-[calc(100vh-3.75rem)] w-72 shrink-0 overflow-y-auto border-r border-surface-200 lg:block dark:border-surface-800">
+      <aside class="sticky top-0 hidden h-[calc(100dvh-3.75rem)] w-72 shrink-0 flex-col border-r border-surface-200 lg:flex dark:border-surface-800">
         <app-side-nav />
       </aside>
       <div class="min-w-0 flex-1"><router-outlet /></div>

@@ -1,5 +1,5 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, ElementRef, afterRenderEffect, computed, inject, output, signal, viewChildren } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { Lang } from '../core/i18n';
 import { LangService } from '../core/lang.service';
@@ -10,9 +10,9 @@ import { SearchBox } from '../search/search-box';
 @Component({
   selector: 'app-topbar',
   host: { '(document:click)': 'langOpen.set(false)', '(document:keydown.escape)': 'langOpen.set(false)' },
-  imports: [RouterLink, RouterLinkActive, Button, SearchBox],
+  imports: [RouterLink, Button, SearchBox],
   template: `
-    <header class="sticky top-0 z-40 border-b border-surface-200 bg-surface-0/85 backdrop-blur dark:border-surface-800 dark:bg-surface-950/85">
+    <header class="relative z-40 border-b border-surface-200 bg-[var(--p-content-background)] dark:border-surface-800">
       <div class="flex h-15 items-center gap-2 px-3 sm:px-4">
         @if (isDocs()) {
           <!-- buttonProps: PrimeNG 21 writes autofocus="true" when autofocus is unset; a real false stops it -->
@@ -22,20 +22,31 @@ import { SearchBox } from '../search/search-box';
           <img src="img/logo-192.png" alt="Simplify" width="32" height="32" class="size-8" />
           <span class="text-[1.05rem]">{{ lang.t('siteTitle') }}</span>
         </a>
-        <nav class="hidden items-center gap-1 sm:flex">
+        <!-- the open one is green, with a line on the header's bottom edge that slides to it when you change -->
+        <nav class="relative hidden items-center gap-1 self-stretch sm:flex">
           <a
+            #navLink
             [routerLink]="lang.link('docs/getting-started')"
-            routerLinkActive="!text-primary"
-            [routerLinkActiveOptions]="{ exact: false }"
-            class="rounded-lg px-3 py-1.5 font-medium text-color no-underline transition-colors hover:bg-surface-100 dark:hover:bg-surface-800"
+            [class]="navClass(0)"
+            [attr.aria-current]="active() === 0 ? 'page' : null"
             >{{ lang.t('guide') }}</a
           >
           <a
+            #navLink
             [routerLink]="lang.link('whats-new')"
-            routerLinkActive="!text-primary"
-            class="rounded-lg px-3 py-1.5 font-medium text-color no-underline transition-colors hover:bg-surface-100 dark:hover:bg-surface-800"
+            [class]="navClass(1)"
+            [attr.aria-current]="active() === 1 ? 'page' : null"
             >{{ lang.t('whatsNew') }}</a
           >
+          <span
+            class="pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-primary"
+            [class.transition-[left,width,opacity]]="barReady()"
+            [class.duration-300]="barReady()"
+            [class.ease-out]="barReady()"
+            [style.left.px]="bar().left"
+            [style.width.px]="bar().width"
+            [style.opacity]="bar().width ? 1 : 0"
+          ></span>
         </nav>
         <div class="flex-1"></div>
         <div class="hidden w-64 md:block" [class.lg:hidden]="isDocs()">
@@ -97,4 +108,39 @@ export class Topbar {
   protected readonly names: Record<Lang, string> = { en: 'English', km: 'ខ្មែរ' };
   /** Guide pages: the menu (and its search box) is on the left; on a phone it opens from the menu button. */
   protected readonly isDocs = computed(() => this.lang.path().startsWith('docs'));
+
+  /** The open top menu: 0 Guide, 1 What's new, -1 none (home page). */
+  protected readonly active = computed(() => {
+    const p = this.lang.path();
+    return p.startsWith('docs') ? 0 : p.startsWith('whats-new') ? 1 : -1;
+  });
+  private readonly links = viewChildren<ElementRef<HTMLElement>>('navLink');
+  /** The underline: under the text of the open menu (its padding left out). */
+  protected readonly bar = signal({ left: 0, width: 0 });
+  /** No slide the first time it is placed, only when the menu changes. */
+  protected readonly barReady = signal(false);
+
+  constructor() {
+    afterRenderEffect(() => {
+      const i = this.active();
+      const el = this.links()[i]?.nativeElement;
+      const place = () => {
+        const pad = 12;
+        this.bar.set(el ? { left: el.offsetLeft + pad, width: el.offsetWidth - 2 * pad } : { left: this.bar().left, width: 0 });
+      };
+      place();
+      if (!this.barReady()) {
+        // the fonts change the width of the words: place it again once they are in, then let it slide
+        document.fonts?.ready.then(() => {
+          place();
+          requestAnimationFrame(() => this.barReady.set(true));
+        });
+      }
+    });
+  }
+
+  protected navClass(i: number): string {
+    const base = 'rounded-lg px-3 py-1.5 font-medium no-underline transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 ';
+    return base + (this.active() === i ? 'text-primary' : 'text-color');
+  }
 }

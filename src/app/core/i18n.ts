@@ -52,3 +52,14 @@ const T = {
 
 export type TextKey = keyof typeof T;
 export const text = (key: TextKey, lang: Lang): string => T[key][lang];
+
+const MONTHS: Record<Lang, string[]> = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  km: ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'],
+};
+
+/** A post date for people: 2026-12-19 -> "19 Dec 2026" / "19 ធ្នូ 2026" (the same on the server and in the browser). */
+export const formatDate = (iso: string, lang: Lang): string => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${Number(m[3])} ${MONTHS[lang][Number(m[2]) - 1]} ${m[1]}` : iso;
+};
