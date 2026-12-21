@@ -121,7 +121,9 @@ function render(md, ctx) {
       },
     },
   });
-  const html = marked.parse(notes(md));
+  // keyboard shortcuts (Alt + 4, Ctrl + K, Ctrl + Shift + F) stay on one line: wrapped in text only, never in tags
+  const html = marked.parse(notes(md)).replace(/>([^<]+)</g, (_, t) =>
+    '>' + t.replace(/\b(?:Alt|Ctrl|Cmd|Shift)(?: \+ (?:Alt|Ctrl|Cmd|Shift|Enter|Esc|[A-Za-z0-9/]))+(?![A-Za-z0-9])/g, '<span class="keys">$&</span>') + '<');
   // section text for search: split the html at each h2
   const parts = html.split(/<h2 id="[^"]*">/);
   sections[0].text = htmlToText(parts[0] || '');
