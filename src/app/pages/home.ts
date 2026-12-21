@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { LangService } from '../core/lang.service';
 import { TextKey } from '../core/i18n';
+import { SearchTrigger } from '../search/search-trigger';
 
 interface Card {
   step?: number;
@@ -37,7 +38,7 @@ const MORE: Card[] = [
  */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Button, NgTemplateOutlet],
+  imports: [RouterLink, Button, NgTemplateOutlet, SearchTrigger],
   template: `
     <header class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-transparent pt-12 pb-6 text-center dark:from-primary-950/60">
       <div aria-hidden="true" class="hero-glow"></div>
@@ -89,6 +90,8 @@ const MORE: Card[] = [
         <div class="hero-text px-4 text-center">
           <h1 class="mt-0 mb-3 animate-fade-up text-4xl font-bold tracking-tight lg:text-5xl">{{ lang.t('heroTitle') }}</h1>
           <p class="mx-auto mt-0 mb-7 max-w-xl animate-fade-up text-lg text-muted-color [animation-delay:80ms]">{{ lang.t('heroText') }}</p>
+          <!-- Quick Search, big, under the title: the same panel as the top bar's button -->
+          <app-search-trigger [big]="true" class="mx-auto mb-6 block max-w-md animate-fade-up [animation-delay:120ms]" />
           <div class="animate-fade-up [animation-delay:160ms]">
             <p-button size="small" [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" [routerLink]="lang.link('docs/getting-started')" />
           </div>

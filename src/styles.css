@@ -681,6 +681,7 @@
     background: radial-gradient(closest-side, var(--p-primary-200), transparent 70%);
     opacity: 0.55;
     pointer-events: none;
+    will-change: transform;
     animation: var(--animate-glow-drift);
   }
   .app-dark .hero-glow {
@@ -868,7 +869,7 @@
     stroke-linecap: round;
     stroke-dasharray: 10 90;
     stroke-dashoffset: 100;
-    filter: drop-shadow(0 0 4px currentColor);
+    /* No drop-shadow glow: a filter on a moving stroke repainted the whole hero each frame */
     animation: hero-tech-pulse 4.5s linear infinite;
   }
   .hero-tech-pulses path:nth-child(2) { animation-delay: -1.2s; animation-duration: 5.5s; }
@@ -912,9 +913,10 @@
     padding: 0.6rem 0.8rem;
     border: 1px solid var(--card-border);
     border-radius: 0.85rem;
-    background: color-mix(in srgb, var(--p-surface-0) 88%, transparent);
+    /* Near-solid, no backdrop blur: a blur behind 9 floating cards was redone every frame and made scrolling stutter */
+    background: color-mix(in srgb, var(--p-surface-0) 95%, transparent);
     box-shadow: var(--card-shadow);
-    backdrop-filter: blur(6px);
+    will-change: transform;
     animation:
       hero-card-in 600ms var(--ease-out-soft, ease-out) both,
       hero-card-float 5s ease-in-out infinite alternate,
@@ -977,7 +979,7 @@
   .app-dark .hero-card {
     --card-border: var(--p-surface-800);
     --card-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
-    background: color-mix(in srgb, var(--p-surface-900) 85%, transparent);
+    background: color-mix(in srgb, var(--p-surface-900) 94%, transparent);
   }
   .app-dark .hero-card-icon {
     background: color-mix(in srgb, var(--tone) 22%, transparent);

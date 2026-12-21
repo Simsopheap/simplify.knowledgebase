@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterRenderEffect, computed, inject, output, signal, viewChildren } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, inject, output, signal, untracked, viewChildren } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { Lang } from '../core/i18n';
@@ -126,7 +126,11 @@ export class Topbar {
       const el = this.links()[i]?.nativeElement;
       const place = () => {
         const pad = 12;
-        this.bar.set(el ? { left: el.offsetLeft + pad, width: el.offsetWidth - 2 * pad } : { left: this.bar().left, width: 0 });
+        // untracked: reading the bar here must not make the effect depend on it (on the home page that set it again
+        // on every render: Angular's infinite change detection error, NG0103); and only set it when it moved
+        const cur = untracked(this.bar);
+        const next = el ? { left: el.offsetLeft + pad, width: el.offsetWidth - 2 * pad } : { left: cur.left, width: 0 };
+        if (next.left !== cur.left || next.width !== cur.width) this.bar.set(next);
       };
       place();
       if (!this.barReady()) {
