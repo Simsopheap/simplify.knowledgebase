@@ -9,6 +9,8 @@ description: "At year end, fill the yearly Tax on Income (TOI) return from the b
 Once a year you file the Tax on Income (TOI) return. Simplify fills most of it from the year's books, then takes you
 through the return step by step. It is in **Business > Tax On Income (TOI)**.
 
+![Business > Tax On Income (TOI): one row per year](shot:toi)
+
 1. [Open the tax year](./year-period.md), with its TOI exchange rate.
 2. [Set the TOI codes](./toi-codes.md): link each account to its line on the return.
 3. [Fill the steps](./fill-the-steps.md): business information, capital, employees, depreciation and more.

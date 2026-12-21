@@ -9,6 +9,8 @@ description: "Change many vendors, customers, employees or accounts at once from
 Fix hundreds of records at once instead of one by one: download the list, change it in Excel, upload it back, and
 check every change before it is saved.
 
+![Bulk Update: download the list, edit it, upload it back](shot:vendor-bulk-update)
+
 It works on **Vendors**, **Customers**, **Employees** and the **Chart of Accounts**.
 
 ## Steps

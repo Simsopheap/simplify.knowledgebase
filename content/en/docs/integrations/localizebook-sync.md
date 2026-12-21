@@ -6,6 +6,8 @@ description: "Connect your LocalizeBook business and bring its purchases and sal
 
 # Sync with LocalizeBook
 
+![Settings > Integrations > LocalizeBook](shot:integrations)
+
 ## Before you start
 
 - You need the **Admin** role to connect.

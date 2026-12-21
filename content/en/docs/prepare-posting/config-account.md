@@ -10,6 +10,8 @@ Config Account tells Simplify which account of your chart of accounts each kind 
 output, withholding tax, tax on salary, accounts receivable and payable, and so on. Set it once, before your first
 posting.
 
+![Accounting > Config Account](shot:config-account)
+
 ## Before you start
 
 Your [chart of accounts](../contacts-and-lists/chart-of-accounts.md) must have the accounts you want to use.

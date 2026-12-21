@@ -9,12 +9,16 @@ description: "Post the month's purchases, sales and salaries into the general le
 
 Posting turns the month's purchases, sales and salaries into journal entries in your general ledger.
 
+![Accounting > Posting Transaction](shot:posting)
+
 ## Before you start
 
 - [Config Account](./config-account.md) is set.
 - The month's transactions are entered in [Monthly Tax](../monthly-tax/index.md).
 
 ## Steps
+
+![Add Posting: each purchase line gets its account](shot:posting-dialog)
 
 1. Open **Accounting > Posting Transaction** (shortcut **Alt + X**).
 2. Click **Add Posting**.

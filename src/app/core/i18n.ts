@@ -33,6 +33,13 @@ const T = {
   qsGoWhatsNew: { en: "Open What's new", km: 'បើកអ្វីដែលថ្មី' },
   qsSwitchLang: { en: 'ភាសាខ្មែរ (Khmer)', km: 'English (ភាសាអង់គ្លេស)' },
   noResults: { en: 'No results', km: 'គ្មានលទ្ធផល' },
+  // the screenshot viewer
+  screenshot: { en: 'Screenshot', km: 'រូបថតអេក្រង់' },
+  svClose: { en: 'Close', km: 'បិទ' },
+  svZoomIn: { en: 'Zoom in', km: 'ពង្រីក' },
+  svZoomOut: { en: 'Zoom out', km: 'បង្រួម' },
+  svFit: { en: 'Fit to screen', km: 'សមនឹងអេក្រង់' },
+  svOpen: { en: 'Open in a new tab', km: 'បើកក្នុងផ្ទាំងថ្មី' },
   onThisPage: { en: 'On this page', km: 'នៅលើទំព័រនេះ' },
   previous: { en: 'Previous', km: 'មុន' },
   next: { en: 'Next', km: 'បន្ទាប់' },

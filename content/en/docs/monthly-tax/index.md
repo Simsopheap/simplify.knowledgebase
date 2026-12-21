@@ -9,6 +9,8 @@ description: "Open the month, enter its purchases, sales and salaries, then file
 Every month you do the same five steps. They live in **Business > Monthly Tax**, where each month is one row (a
 **period**).
 
+![Business > Monthly Tax: one row per month](shot:monthly-tax)
+
 1. [Open the month (Period)](./period.md): the month and its exchange rate.
 2. [Purchases](./purchases.md): bills from vendors, with VAT input and withholding tax.
 3. [Sales](./sales.md): invoices to customers, with VAT output. *Optional:* only if you sell.

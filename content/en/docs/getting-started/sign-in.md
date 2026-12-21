@@ -7,6 +7,8 @@ description: "Sign in, pick the business you work on, and fill in a new business
 
 # Sign in and choose your business
 
+![My Account: pick the business to work on](shot:business-switch)
+
 ## Sign in
 
 1. Open Simplify in your browser.

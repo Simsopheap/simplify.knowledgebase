@@ -9,6 +9,8 @@ description: "Income less expenses for a period: standard, detail, by month, by 
 
 The Profit and Loss report shows your income, your expenses and the profit (or loss) for a period.
 
+![Profit/Loss Standard for December](shot:report-pl)
+
 ## Steps
 
 1. Open **Report > Financial Report > Profit/Loss Standard** (shortcut **Alt + 4**).

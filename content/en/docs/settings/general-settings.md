@@ -11,6 +11,8 @@ description: "Your business details, tax options and preferences."
 
 *Settings > Business Info* (shortcut **Alt + B**). These details print on your tax forms.
 
+![Business Info](shot:business-info)
+
 - **Identity and contact:** **Tin Number**, **Business Name** and **Business Name (EN)**, **Tax Branch**, **Business
   Activity** (Khmer and English), **Phone**, **Email**.
 - **Address:** **Address (EN)**, and the Khmer address by part: **HouseNo**, **Group**, **Street**, **Village**,
@@ -27,6 +29,8 @@ The top of the page shows how many required fields are still empty. Click **Save
 ## Preference
 
 *Settings > Preference*. Change what you need, then click **Save**.
+
+![Preference](shot:preference)
 
 | Tab | Setting | What it does |
 |---|---|---|
@@ -52,6 +56,8 @@ The top of the page shows how many required fields are still empty. Click **Save
 
 *Settings > Exchange Rate (NBC)*. The rates come from the National Bank of Cambodia by themselves: the **Daily Exchange
 Rate** and the **Monthly Exchange Rate**. **Export Excel** gives you a copy. You do not need to type them.
+
+![Exchange Rate (NBC): the daily rate](shot:exchange-rate)
 
 ## Template Import
 

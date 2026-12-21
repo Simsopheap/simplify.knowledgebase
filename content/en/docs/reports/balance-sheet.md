@@ -8,6 +8,8 @@ description: "What the business owns and owes on a date."
 
 The Balance Sheet shows what the business owns (assets), what it owes (liabilities) and the owners' equity, on one date.
 
+![Balance Sheet as at 31 December](shot:report-bs)
+
 ## Steps
 
 1. Open **Report > Financial Report > Balance Sheet** (shortcut **Alt + 5**).

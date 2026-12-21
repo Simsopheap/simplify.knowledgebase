@@ -30,8 +30,8 @@ import { DateChip } from './date-chip';
   template: `
     @if (page(); as p) {
       <!-- a guide page: the text and "On this page"; a release note: the same centred width as the What's new list -->
-      <div [class]="p.kind === 'post' ? 'mx-auto max-w-4xl px-4 py-10 sm:px-8' : 'mx-auto flex max-w-6xl gap-10 px-4 py-6 sm:px-8 lg:py-8'">
-        <article [class]="(p.kind === 'post' ? 'min-w-0' : 'min-w-0 max-w-3xl flex-1') + ' animate-fade-in'">
+      <div [class]="p.kind === 'post' ? 'mx-auto max-w-4xl px-4 py-10 sm:px-8' : 'mx-auto flex max-w-[88rem] gap-10 px-4 py-6 sm:px-8 lg:py-8'">
+        <article [class]="(p.kind === 'post' ? 'min-w-0' : 'min-w-0 max-w-5xl flex-1') + ' animate-fade-in'">
           @if (p.kind === 'doc') {
             <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted-color" aria-label="Breadcrumb">
               <a [routerLink]="lang.link('')" class="flex items-center text-muted-color no-underline hover:text-color" [attr.aria-label]="lang.t('home')"><i class="pi pi-home text-sm"></i></a>
@@ -52,7 +52,7 @@ import { DateChip } from './date-chip';
             >
             <div><app-date-chip [date]="p.date ?? ''" /></div>
           }
-          <h1 class="mt-3 mb-6 text-4xl leading-tight font-bold tracking-tight">{{ p.title }}</h1>
+          <h1 class="mt-3 mb-6 text-3xl leading-tight sm:text-4xl font-bold tracking-tight">{{ p.title }}</h1>
           @if (p.fallback && lang.lang() === 'km') {
             <div class="note note-info"><p class="m-0">{{ lang.t('notTranslated') }}</p></div>
           }

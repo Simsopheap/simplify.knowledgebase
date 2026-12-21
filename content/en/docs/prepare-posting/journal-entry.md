@@ -8,9 +8,13 @@ description: "Record adjustments such as depreciation, accruals and corrections.
 
 A journal entry records what is not a purchase, sale or salary: depreciation, accruals, corrections, opening balances.
 
+![Accounting > Journal Entry](shot:journal-entry)
+
 *Optional:* only when you have adjustments.
 
 ## Steps
+
+![Add Journal Entry: debit and credit must be equal](shot:journal-entry-dialog)
 
 1. Open **Accounting > Journal Entry** (shortcut **Alt + J**).
 2. Click **Add New**.

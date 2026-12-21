@@ -115,6 +115,18 @@ function render(md, ctx) {
         const route = withLang(ctx.lang, docRoute(relToDocs));
         return `<a href="${route}${hash ? '#' + hash : ''}"${t}>${inner}</a>`;
       },
+      // screenshots: ![What it shows](shot:purchases) -> public/img/shots/<lang>/purchases.webp, the English one when the
+      // page's language has none yet; a missing picture fails the build like a broken link
+      image({ href, text }) {
+        if (!href.startsWith('shot:')) return `<img src="${href}" alt="${text}" />`;
+        const name = href.slice(5);
+        const has = (l) => exists(path.join(ROOT, 'public', 'img', 'shots', l, `${name}.webp`));
+        const l = has(ctx.lang) ? ctx.lang : has(DEFAULT_LANG) ? DEFAULT_LANG : null;
+        if (!l) { errors.push(`${ctx.where}: missing screenshot "${name}"`); return ''; }
+        const src = `img/shots/${l}/${name}.webp`;
+        // a click opens the picture full size
+        return `<a class="shot-link" href="${src}" target="_blank" rel="noopener" title="${text}"><img class="shot" src="${src}" alt="${text}" width="1600" height="1000" loading="lazy" decoding="async" /></a>`;
+      },
       // wide tables scroll on phones
       table(token) {
         return `<div class="table-wrap">${this.constructor.prototype.table.call(this, token)}</div>`;

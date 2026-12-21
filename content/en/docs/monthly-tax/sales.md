@@ -9,6 +9,8 @@ description: "Enter your invoices to customers: VAT output and the other taxes o
 Sales are the invoices you give your customers. Simplify uses them for your **VAT output** and, if your business has
 them, for **specific tax**, **public lighting tax** and **accommodation tax**.
 
+![The sales of a month](shot:sales)
+
 *Optional:* skip this step in a month with no sales.
 
 ## Before you start

@@ -11,7 +11,7 @@ import { DateChip } from './date-chip';
   imports: [RouterLink, DateChip],
   template: `
     <div class="mx-auto max-w-4xl px-4 py-10 sm:px-8">
-      <h1 class="mt-0 mb-2 text-4xl font-bold tracking-tight">{{ lang.t('whatsNewTitle') }}</h1>
+      <h1 class="mt-0 mb-2 text-3xl font-bold sm:text-4xl tracking-tight">{{ lang.t('whatsNewTitle') }}</h1>
       <p class="mt-0 mb-8 text-lg text-muted-color">{{ lang.t('whatsNewText') }}</p>
       <!-- a changelog: the date on the left, a timeline with a dot per release, the card on the right
            (phones: the date above its card, no line) -->

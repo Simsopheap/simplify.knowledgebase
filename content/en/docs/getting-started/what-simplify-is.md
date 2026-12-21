@@ -10,6 +10,8 @@ description: "Simplify does your monthly tax, your books and your yearly Tax on 
 Simplify is an online app for businesses in Cambodia and their accountants. It keeps your tax and your books together:
 what you enter once for the monthly tax return is used again for your books and for the yearly return.
 
+![The Dashboard: totals of the month and the Purchase, Sale and VAT chart](shot:dashboard)
+
 ## The three stages of the work
 
 | Stage | When | What you do |

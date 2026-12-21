@@ -9,6 +9,8 @@ description: "What to set up before you enter your first month."
 Set these up once, before your first month. The **First time? Set up:** links on the
 [Home page](./home-page-and-workflow-guide.md) open each of them.
 
+![Settings > Business Info](shot:business-info)
+
 ## Before you start
 
 You need the **Admin** role, or a role that may change settings.

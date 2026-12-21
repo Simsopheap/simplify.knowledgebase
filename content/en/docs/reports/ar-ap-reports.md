@@ -7,6 +7,8 @@ description: "What customers still owe you, and what you still owe vendors."
 
 # AR and AP reports
 
+![Outstanding A/R By Customer](shot:report-ar)
+
 - **A/R Report:** what your customers still owe you (accounts receivable).
 - **A/P Report:** what you still owe your vendors (accounts payable).
 
@@ -23,6 +25,8 @@ description: "What customers still owe you, and what you still owe vendors."
 The **OpenDays** column shows how many days each invoice has been unpaid.
 
 ## Check it
+
+![Outstanding A/P By Vendor](shot:report-ap)
 
 - The total must match the receivable or payable account on the [Balance Sheet](./balance-sheet.md) for the same
   date.

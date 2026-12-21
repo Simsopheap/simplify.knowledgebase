@@ -7,6 +7,8 @@ description: "ភ្ជាប់អាជីវកម្ម LocalizeBook រប�
 
 # សមកាលកម្មជាមួយ LocalizeBook
 
+![ការកំណត់ > ការភ្ជាប់ទិន្នន័យ > LocalizeBook](shot:integrations)
+
 ## មុនពេលចាប់ផ្តើម
 
 - អ្នកត្រូវមានតួនាទី **Admin** ដើម្បីភ្ជាប់។

@@ -8,6 +8,8 @@ description: "Bring purchases, sales and salaries in from Excel instead of typin
 
 If your data is already in Excel, import it instead of typing it.
 
+![Settings > Template Import: every import template](shot:template-import)
+
 ## Before you start
 
 - Get the right template: every template is in *Settings > Template Import*. Search, download one, or export them all.

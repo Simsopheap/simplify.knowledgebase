@@ -9,7 +9,11 @@ description: "Add, change and import the people you buy from and sell to."
 Vendors are who you buy from; customers are who you sell to. Their TIN and type print on your tax returns, so keep them
 correct.
 
+![The Vendor list](shot:vendors)
+
 ## Add one
+
+![The Customer list](shot:customers)
 
 1. Open **Vendor** or **Customer** from the menu, then click **Add New** (or press **Alt + V** / **Alt + C** anywhere).
 2. Fill in:

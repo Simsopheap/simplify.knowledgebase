@@ -10,6 +10,8 @@ description: "Where the cash came from and where it went."
 The Statement of Cash Flow shows how the cash of the business changed over a period: what came in, what went out, and
 why.
 
+![Statement of Cash Flow for December](shot:report-cf)
+
 ## Steps
 
 1. Open **Report > Financial Report > Statement of Cash Flow** (shortcut **Alt + 6**).

@@ -11,6 +11,8 @@ The accountant's reports are in one place: **Report > Accountant** (shortcut **A
 
 ## The report types
 
+![General Ledger: the entries of each account](shot:report-gl)
+
 | Report Type | Shows |
 |---|---|
 | Journal Report | Every journal, line by line: debit and credit. |
@@ -31,6 +33,8 @@ The accountant's reports are in one place: **Report > Accountant** (shortcut **A
 **Adjusted Only** shows only the adjusting entries. **Show Zero** also lists accounts with nothing in them.
 
 ## Use it to check the month
+
+![Trial Balance: total debit equals total credit](shot:report-tb)
 
 - **Trial Balance:** debits equal credits, and no account has a balance on the wrong side (for example, cash below
   zero).

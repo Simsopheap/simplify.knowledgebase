@@ -9,6 +9,8 @@ description: "Enter the bills from your vendors: VAT input and withholding tax."
 Purchases are the bills you receive from vendors. Simplify uses them for your **VAT input** and your **withholding tax
 (WHT)**, and later for your books.
 
+![The purchases of a month](shot:purchases)
+
 ## Before you start
 
 Open the month first: [Open the month (Period)](./period.md).

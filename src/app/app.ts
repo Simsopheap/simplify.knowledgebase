@@ -6,6 +6,7 @@ import { LangService } from './core/lang.service';
 import { SideNav } from './layout/side-nav';
 import { Topbar } from './layout/topbar';
 import { QuickSearch } from './search/quick-search';
+import { ShotViewer } from './layout/shot-viewer';
 
 /**
  * APP SHELL: the top bar stays put and only the area under it scrolls (#main), with its own scrollbar.
@@ -14,17 +15,18 @@ import { QuickSearch } from './search/quick-search';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Topbar, Drawer, SideNav, QuickSearch],
+  imports: [RouterOutlet, Topbar, Drawer, SideNav, QuickSearch, ShotViewer],
   host: { class: 'flex h-dvh flex-col overflow-hidden' },
   template: `
     <app-topbar class="shrink-0" (menu)="drawer.set(true)" />
-    <p-drawer [visible]="drawer()" (visibleChange)="drawer.set($event)" [header]="lang.t('guide')" styleClass="!w-80">
+    <p-drawer [visible]="drawer()" (visibleChange)="drawer.set($event)" [header]="lang.t('guide')" styleClass="!w-80 !max-w-[85vw]">
       <app-side-nav (picked)="drawer.set(false)" />
     </p-drawer>
     <main #main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-y-auto outline-none">
       <router-outlet />
     </main>
     <app-quick-search />
+    <app-shot-viewer />
   `,
 })
 export class App {

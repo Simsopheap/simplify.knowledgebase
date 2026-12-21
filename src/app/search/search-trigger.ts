@@ -19,8 +19,9 @@ import { QuickSearchService } from './quick-search.service';
     >
       <span class="qs-ring" aria-hidden="true"><span class="qs-ring-light"></span></span>
       <i class="pi pi-search text-[0.875rem] text-muted-color"></i>
-      <span [class]="big() ? '' : 'hidden md:inline'">{{ lang.t('quickSearch') }}</span>
-      <span class="ml-auto hidden gap-1 text-[0.68rem] font-semibold text-muted-color md:flex [@media(hover:none)]:hidden">
+      <!-- the top bar's pill shows its words from lg: on a tablet the bar has no room for them -->
+      <span [class]="big() ? '' : 'hidden whitespace-nowrap lg:inline'">{{ lang.t('quickSearch') }}</span>
+      <span [class]="'ml-auto hidden gap-1 text-[0.68rem] font-semibold text-muted-color [@media(hover:none)]:hidden ' + (big() ? 'md:flex' : 'lg:flex')">
         <kbd class="rounded border border-surface-300 px-1.5 leading-5 dark:border-surface-600">Ctrl</kbd>
         <kbd class="rounded border border-surface-300 px-1.5 leading-5 dark:border-surface-600">K</kbd>
       </span>
@@ -41,6 +42,6 @@ export class SearchTrigger {
     (this.big() ? this.base.replace('bg-surface-50', 'bg-surface-0') : this.base) +
     (this.big()
       ? 'h-12 w-full rounded-full pr-2.5 pl-5 text-base shadow-sm'
-      : 'h-9 rounded-full px-2.5 md:w-60 md:pr-1.5 md:pl-3.5'),
+      : 'h-9 shrink-0 rounded-full px-2.5 lg:w-60 lg:pr-1.5 lg:pl-3.5'),
   );
 }

@@ -9,6 +9,8 @@ description: "Run several branches in one business, each with its own transactio
 With Multi-Branch, each branch has its own sales, purchases, salaries, journals, postings and month periods. The
 company files one tax return for all branches.
 
+![Settings > Branches, before Multi-Branch is turned on](shot:branches)
+
 :::danger[It cannot be turned off]
 Once Multi-Branch is set up, you cannot go back to "no branch". Read this page before you turn it on.
 :::

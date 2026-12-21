@@ -12,17 +12,17 @@ The words Simplify uses, with the Khmer word you see when Simplify is in Khmer.
 
 | English | Khmer | Meaning |
 |---|---|---|
-| GDT | អគ្គនាយកដ្ឋានពន្ធដារ | The General Department of Taxation, where you file your returns. |
-| TIN | លេខអត្តសញ្ញណកម្ម (អតប) | Taxpayer Identification Number of a business. |
-| VAT | អាករលើតម្លៃបន្ថែម | Value Added Tax, on sales (output) and purchases (input). |
-| VAT CFW | VAT CFW | VAT credit carried forward: input VAT left over, carried into the next month. |
+| GDT (General Department of Taxation) | អគ្គនាយកដ្ឋានពន្ធដារ | The General Department of Taxation, where you file your returns. |
+| TIN (Taxpayer Identification Number) | លេខអត្តសញ្ញាណកម្ម (អតប) | Taxpayer Identification Number of a business. |
+| VAT (Value Added Tax) | អាករលើតម្លៃបន្ថែម | Value Added Tax, on sales (output) and purchases (input). |
+| VAT CFW (VAT Credit Carried Forward) | VAT CFW | VAT credit carried forward: input VAT left over, carried into the next month. |
 | WHT (Withholding Tax) | ពន្ធកាត់ទុក | Tax you keep from a payment and pay to the GDT for the person you pay. |
-| WHT Type | ប្រភេទពន្ធកាត់ទុក | The kind and rate of withholding tax on a payment. |
+| WHT Type (Withholding Tax Type) | ប្រភេទពន្ធកាត់ទុក | The kind and rate of withholding tax on a payment. |
 | ToS (Tax on Salary) | ពន្ធលើប្រាក់បៀវត្ស | The tax on employees' salaries. **ToS Payable** is the amount to pay. |
 | Prepayment Tax | ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល | The monthly prepayment of profit tax, set by the **Prepayment Tax Rate**. |
 | TOI (Tax on Income) | ការប្រកាសពន្ធលើប្រាក់ចំណូល | The yearly profit tax return. |
-| TOI code | | The code that places an account in the TOI return. |
-| E-Filing | | Filing your return online with the GDT. |
+| TOI code (Tax on Income code) | | The code that places an account in the TOI return. |
+| E-Filing (Electronic Filing) | | Filing your return online with the GDT. |
 | Reverse Charge | | VAT on a service bought from abroad, declared by the buyer. |
 
 ## Monthly work

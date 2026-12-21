@@ -10,6 +10,8 @@ description: "A period is one month: open it first, then add its purchases, sale
 A **period** is one month of your business. Open it first: purchases, sales and salaries are always entered into a
 period.
 
+![Add New: the month, its dates and exchange rates](shot:period-new)
+
 ## Before you start
 
 The month's exchange rates come from the National Bank of Cambodia. Check them in *Settings > Exchange Rate* if you
@@ -40,6 +42,8 @@ Admin can change it, with a reason (**Reason of edit VAT CFW**) and the GDT refe
 
 To enter several months in one go, use **Business > Batch Periods** (shortcut **Alt + A**). See
 [Import from Excel](./import-from-excel.md).
+
+![Batch Periods: many months in one file](shot:batch-periods)
 
 ## What happens next
 

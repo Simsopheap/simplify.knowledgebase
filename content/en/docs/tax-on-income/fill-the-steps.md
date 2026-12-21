@@ -9,6 +9,8 @@ description: "Go through the return step by step: Simplify fills what it can fro
 Click **Tax On Income (TOI)** on the year to open the return. It has the **Balance Sheet** and **Profit/Loss Standard**,
 then 17 steps:
 
+![Step 1: Business Information](shot:toi-return)
+
 | Step | |
 |---|---|
 | 1 | Business Information |
@@ -30,6 +32,8 @@ then 17 steps:
 | 17 | Declaration |
 
 ## Steps
+
+![Step 5: Income Statement, with Sync Data](shot:toi-income)
 
 1. Go through the steps with **Next** and **Back**, or the **←** and **→** keys.
 2. On a step with **Sync Data** (steps 3 to 8), click it to fill the step from the books (shortcut **S**). It replaces

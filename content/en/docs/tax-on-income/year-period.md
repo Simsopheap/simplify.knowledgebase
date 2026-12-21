@@ -9,6 +9,8 @@ description: "Each tax year has one year period, with the TOI exchange rate."
 
 ## Steps
 
+![Add New: the year and its TOI exchange rate](shot:toi-year)
+
 1. Open **Business > Tax On Income (TOI)**.
 2. Click **Add New** (shortcut **Alt + T**).
 3. Fill in:

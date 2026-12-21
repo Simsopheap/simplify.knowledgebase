@@ -9,6 +9,8 @@ description: "Check the tax, then print or export the return."
 
 Step 17, **Declaration**, is the last step of the return.
 
+![Step 17: Declaration](shot:toi-declaration)
+
 ## Steps
 
 1. Open the year's return and go to step 17.

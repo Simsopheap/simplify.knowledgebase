@@ -8,9 +8,13 @@ description: "Clear VAT at the end of the month, and post the prepayment of prof
 
 Two journals are made for you every month. Both are in **Accounting > Posting Transaction > Special Journal**.
 
+![Special Journal > Clear VAT (End of Month): one row per month](shot:clear-vat)
+
 ## Clear VAT (End of Month)
 
 At month end, VAT output and VAT input are set against each other:
+
+![Prepare Clear VAT: VAT output and input set against each other](shot:clear-vat-prepare)
 
 - **VAT output more than VAT input:** the difference goes to **VAT Payable**, the VAT you pay this month.
 - **VAT input more than VAT output:** the difference goes to **VAT Carried Forward**, a credit for next month.
@@ -30,6 +34,8 @@ posted** when one is missing. While a month is still open, its amount can still 
 
 The monthly prepayment of profit tax is journaled the same way: open **Prepayment Profit Tax**, click **Prepare
 Prepayment Profit Tax**, tick the months, and **Post Selected**. Only months with a prepayment amount are listed.
+
+![Special Journal > Prepayment Profit Tax](shot:prepayment)
 
 With Multi-Branch, a prepayment journal belongs to the whole company, so it is posted to the default branch.
 

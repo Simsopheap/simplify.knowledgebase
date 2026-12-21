@@ -8,6 +8,8 @@ description: "Open any page, report, setting or action in a few keys."
 
 Quick Search finds any place in Simplify: a page, a report, a setting, or an action like **Add Purchase**.
 
+![Quick Search finds pages and actions as you type](shot:quick-search)
+
 ## Open it
 
 - Press **Ctrl + K** (on a Mac **Cmd + K**), or **Alt + Q**, or **/**.

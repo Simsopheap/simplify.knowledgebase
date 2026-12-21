@@ -9,6 +9,8 @@ description: "The accounts your books use, and their Tax on Income codes."
 The chart of accounts is the list of accounts your books use. Every posted transaction lands on these accounts, and the
 reports add them up.
 
+![Accounting > Chart of Account](shot:chart-of-accounts)
+
 Open **Accounting > Chart of Account** (shortcut **Alt + H** adds one). It needs the Accounting part of your plan.
 
 ## Add an account

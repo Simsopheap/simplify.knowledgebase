@@ -10,6 +10,8 @@ description: "Simplify opens on the Home page: your day at a glance and a guide 
 Simplify opens on the **Home page**. Come back to it any time: click the logo, search **Home** in
 [Quick Search](./quick-search.md), or click **Home** at the top of the Dashboard.
 
+![The Home page with the Workflow Guide](shot:home)
+
 ## What is on it
 
 - **A greeting** with today's date and time, your business and your role. Its colours follow the time of day.

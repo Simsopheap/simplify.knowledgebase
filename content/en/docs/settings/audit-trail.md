@@ -8,6 +8,8 @@ description: "See who added, changed or deleted what, and when."
 
 The Audit Trail lists every change made in the business: who did it, when, and what changed.
 
+![Report > Audit Trail](shot:audit-trail)
+
 ## Steps
 
 1. Open **Report > Audit Trail** (shortcut **Alt + 7**).

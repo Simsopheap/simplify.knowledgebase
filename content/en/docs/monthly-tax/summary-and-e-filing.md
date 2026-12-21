@@ -21,6 +21,10 @@ only.
 
 ## Make the file for the GDT
 
+![Desktop App: the file for the GDT application](shot:desktop-app)
+
+![E-Filing: the month, one tab per part of the return](shot:e-filing)
+
 - **E-Filing** (shortcut **Alt + I**): the E-Filing report of the month. **Export Excel** gives you the file to file
   online with the GDT.
 - **Desktop App** (shortcut **Alt + W**): the same month in the layout of the GDT Desktop Application. **Export All**

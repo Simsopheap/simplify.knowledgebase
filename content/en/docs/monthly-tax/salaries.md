@@ -8,6 +8,8 @@ description: "Enter the month's salaries: tax on salary and fringe benefit tax."
 
 Salaries give your **tax on salary (ToS)** and **fringe benefit tax (FBT)** for the month.
 
+![The salaries of a month](shot:salaries)
+
 *Optional:* skip this step if you have no staff.
 
 ## Before you start

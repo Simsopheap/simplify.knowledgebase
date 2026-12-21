@@ -12,6 +12,8 @@ to.
 
 ## Steps
 
+![Set Code (TOI): the year's lines from the general ledger](shot:toi-codes)
+
 1. Open **Business > Tax On Income (TOI)** and click **Set Code (TOI)** on the year.
 2. Click **Get from GL**. The year's general-ledger lines load, with their account, date, description, debit and
    credit.

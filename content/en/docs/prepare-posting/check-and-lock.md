@@ -12,6 +12,8 @@ The last step of the month: check the books, then lock the month.
 
 Open the reports from the **Report** menu:
 
+![Trial Balance: total debit equals total credit](shot:report-tb)
+
 - **Trial Balance (TB):** total debit equals total credit.
 - **General Ledger (GL):** the entries of each account.
 - **Profit/Loss Standard** (**Alt + 4**) and **Balance Sheet** (**Alt + 5**).

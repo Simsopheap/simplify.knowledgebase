@@ -9,6 +9,8 @@ description: "Invite people to the business, choose what they may do and which b
 
 Open *Settings > User & Role*. You need the **Admin** role, or a role that may change users.
 
+![Settings > User & Role](shot:user-role)
+
 ## Invite a user
 
 1. On the **User** tab, click **Invite User**.

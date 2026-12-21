@@ -20,9 +20,10 @@ import { SearchTrigger } from '../search/search-trigger';
           <!-- buttonProps: PrimeNG 21 writes autofocus="true" when autofocus is unset; a real false stops it -->
           <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-bars" [text]="true" severity="secondary" class="lg:hidden" [ariaLabel]="lang.t('menu')" (onClick)="menu.emit()" />
         }
-        <a [routerLink]="lang.link('')" class="mr-3 flex items-center gap-2 font-bold text-color no-underline">
+        <!-- one line at every width; the smallest phones show the logo only -->
+        <a [routerLink]="lang.link('')" class="mr-1 flex shrink-0 items-center gap-2 font-bold whitespace-nowrap text-color no-underline sm:mr-3">
           <img src="img/logo-help.svg" alt="Simplify Help" width="32" height="32" class="size-8" />
-          <span class="text-[1.05rem]">{{ lang.t('siteTitle') }}</span>
+          <span class="text-[1.05rem] max-[359px]:hidden">{{ lang.t('siteTitle') }}</span>
         </a>
         <!-- the open one is green, with a line on the header's bottom edge that slides to it when you change -->
         <nav class="relative hidden items-center gap-1 self-stretch sm:flex">
@@ -144,7 +145,7 @@ export class Topbar {
   }
 
   protected navClass(i: number): string {
-    const base = 'rounded-lg px-3 py-1.5 font-medium no-underline transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 ';
+    const base = 'rounded-lg px-3 py-1.5 font-medium whitespace-nowrap no-underline transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 ';
     return base + (this.active() === i ? 'text-primary' : 'text-color');
   }
 }

@@ -12,6 +12,8 @@ has salaries.
 
 ## Employees
 
+![The Employee list](shot:employees)
+
 1. Open **Employee > Employee**, then **Add New** (or press **Alt + O** anywhere).
 2. Fill in the employee's details and save.
 
@@ -22,6 +24,8 @@ will be automatically created by system*.
 ## Positions
 
 **Employee > Position** lists the job titles. An employee has one position.
+
+![Employee > Position](shot:positions)
 
 If you post salaries by position (each position to its own expense account), an Admin sets it in
 *Settings > Preference > Salary*. See [Business Info and Preference](../settings/general-settings.md).

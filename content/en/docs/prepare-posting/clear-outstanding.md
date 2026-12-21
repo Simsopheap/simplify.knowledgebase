@@ -10,11 +10,15 @@ description: "Mark the bills you paid and the invoices your customers paid."
 A purchase you have not paid yet is **outstanding** in Accounts Payable (AP). A sale your customer has not paid yet is
 outstanding in Accounts Receivable (AR). Clear them when the money moves.
 
+![Accounting > Clear Outstanding (AR/AP)](shot:clear-outstanding)
+
 ## Before you start
 
 The month is [posted](./posting.md).
 
 ## Steps
+
+![Load Outstanding: tick the invoices paid and pick the payment account](shot:clear-outstanding-dialog)
 
 1. Open **Accounting > Clear Outstanding (AR/AP)** (shortcut **Alt + L**).
 2. Click **Add Clearing**.
