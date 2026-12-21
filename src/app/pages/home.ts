@@ -39,27 +39,59 @@ const MORE: Card[] = [
   selector: 'app-home',
   imports: [RouterLink, Button, NgTemplateOutlet],
   template: `
-    <header class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-transparent pt-14 pb-4 text-center dark:from-primary-950/60">
+    <header class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-transparent pt-12 pb-6 text-center dark:from-primary-950/60">
       <div aria-hidden="true" class="hero-glow"></div>
-      <!-- The title on a clean background -->
-      <div class="hero-text relative px-4 text-center">
-        <h1 class="mt-0 mb-3 animate-fade-up text-4xl font-bold tracking-tight lg:text-5xl">{{ lang.t('heroTitle') }}</h1>
-        <p class="mx-auto mt-0 mb-7 max-w-xl animate-fade-up text-lg text-muted-color [animation-delay:80ms]">{{ lang.t('heroText') }}</p>
-        <div class="animate-fade-up [animation-delay:160ms]">
-          <p-button [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" [routerLink]="lang.link('docs/getting-started')" />
-        </div>
+      <!-- Tech pattern behind the title: a fine grid, circuit traces with nodes and data pulses running along them,
+           mirrored left and right, fading out towards the middle and the edges (styles.css: .hero-tech) -->
+      <div aria-hidden="true" class="hero-tech">
+        <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice">
+          <g id="hero-traces">
+            <g class="hero-tech-lines">
+              <path d="M0 110 H170 L210 150 H360" />
+              <path d="M0 290 H110 L150 250 H290 L330 290 H430" />
+              <path d="M0 450 H190 L230 410 H340" />
+              <path d="M70 0 V60 L110 100 H250" />
+              <path d="M150 560 V500 L190 460 H260" />
+              <path d="M260 200 H400 L440 160 H500" />
+              <path d="M220 350 H380 L420 390 H470" />
+            </g>
+            <g class="hero-tech-pulses">
+              <path pathLength="100" d="M0 110 H170 L210 150 H360" />
+              <path pathLength="100" d="M0 290 H110 L150 250 H290 L330 290 H430" />
+              <path pathLength="100" d="M0 450 H190 L230 410 H340" />
+              <path pathLength="100" d="M70 0 V60 L110 100 H250" />
+            </g>
+            <g class="hero-tech-nodes">
+              <circle cx="360" cy="150" r="4" /><circle cx="430" cy="290" r="4" /><circle cx="340" cy="410" r="4" />
+              <circle cx="250" cy="100" r="4" /><circle cx="260" cy="460" r="4" /><circle cx="500" cy="160" r="4" />
+              <circle cx="470" cy="390" r="4" /><circle cx="260" cy="200" r="3" /><circle cx="220" cy="350" r="3" />
+              <rect x="276" y="236" width="28" height="28" rx="5" /><rect x="96" y="436" width="28" height="28" rx="5" />
+            </g>
+          </g>
+          <use href="#hero-traces" transform="translate(1440 0) scale(-1 1)" />
+        </svg>
       </div>
-      <!-- Below it, the app itself in a browser window, crisp and tilted, fading into the page; every tax Simplify
-           handles as a card over its left and right edges (styles.css: .hero-showcase) -->
+      <!-- The app on a laptop as the title's background (soft, fading out, a wash of the page colour behind the
+           words); the title in the middle; every tax Simplify handles as a card on each side (styles.css:
+           .hero-showcase, .hero-laptop) -->
       <div class="hero-showcase">
+        <div aria-hidden="true" class="hero-laptop">
+          <div class="hero-laptop-screen">
+            <img src="img/hero-dashboard.png" alt="" decoding="async" width="1918" height="860" />
+          </div>
+          <div class="hero-laptop-base"></div>
+        </div>
         <div aria-hidden="true" class="hero-cards hero-cards-left">
           @for (t of taxes.slice(0, 5); track t.name.en; let i = $index) {
             <ng-container *ngTemplateOutlet="taxCard; context: { $implicit: t, i: i }" />
           }
         </div>
-        <div aria-hidden="true" class="hero-window">
-          <div class="hero-window-bar"><i></i><i></i><i></i><span>Simplify</span></div>
-          <img src="img/hero-dashboard.png" alt="" decoding="async" width="1918" height="860" />
+        <div class="hero-text px-4 text-center">
+          <h1 class="mt-0 mb-3 animate-fade-up text-4xl font-bold tracking-tight lg:text-5xl">{{ lang.t('heroTitle') }}</h1>
+          <p class="mx-auto mt-0 mb-7 max-w-xl animate-fade-up text-lg text-muted-color [animation-delay:80ms]">{{ lang.t('heroText') }}</p>
+          <div class="animate-fade-up [animation-delay:160ms]">
+            <p-button size="small" [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" [routerLink]="lang.link('docs/getting-started')" />
+          </div>
         </div>
         <div aria-hidden="true" class="hero-cards hero-cards-right">
           @for (t of taxes.slice(5); track t.name.en; let i = $index) {

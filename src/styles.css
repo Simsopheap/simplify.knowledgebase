@@ -86,6 +86,10 @@
     --font-sans: 'Kantumruy Pro', Inter, system-ui, sans-serif;
     line-height: 1.9;
   }
+  /* Khmer words on an English page (the language menu's "ខ្មែរ") are tagged lang="km": Kantumruy Pro first there too */
+  body [lang='km'] {
+    font-family: 'Kantumruy Pro', Inter, system-ui, sans-serif;
+  }
   /* components keep the English size when the language changes: the tall Khmer lines are for reading text only */
   html[lang='km'] :is(button, input, select, textarea, kbd, .p-component) {
     line-height: 1.7;
@@ -337,15 +341,11 @@
     transform: rotate(-8deg) scale(1.15);
   }
   .flow-text {
-    display: -webkit-box;
     margin-top: 0.3rem;
     max-width: 22rem;
-    overflow: hidden;
     font-size: 1rem;
     line-height: 1.6;
     color: var(--p-text-muted-color);
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
   }
   /* THE NUMBER CHEVRON: the stage gradient, "01" over "STEP"; it glints just after the light passes */
   .flow-num {
@@ -682,18 +682,42 @@
     background: radial-gradient(closest-side, var(--p-primary-900), transparent 70%);
   }
 
-  /* Hero: the title on a clean background, then the app itself in a browser window below it: crisp, tilted back a
-     little, fading into the page at the bottom. Every tax is a card floating over the window's left and right edges. */
+  /* Hero: the app in a browser window as the title's background: tilted back a little, soft, fading out at the
+     bottom, with a wash of the page colour behind the words so they read clearly. The title sits in the middle and
+     every tax is a card on each side, over the window's edges. */
   .hero-showcase {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr minmax(0, 880px) 1fr;
-    align-items: start;
+    grid-template-columns: 1fr minmax(0, 640px) 1fr;
+    align-items: center;
+    gap: 2rem;
     max-width: 1320px;
-    margin: 3.5rem auto 0;
+    min-height: 30rem;
+    margin: 0 auto;
     padding: 0 1.5rem;
     text-align: left;
-    perspective: 2000px;
+    perspective: 1400px;
+  }
+  .hero-text {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-text::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3.5rem -5rem;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-content-background) 92%, transparent) 55%, transparent);
+    pointer-events: none;
+  }
+  .app-dark .hero-text::before {
+    /* No dark wash (it read as a black blob): a frosted blur of the laptop behind the words, with a faint green glow,
+       fading out softly at its edges */
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-primary-500) 10%, transparent), transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent);
   }
   .hero-cards {
     position: relative;
@@ -701,94 +725,190 @@
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
-    padding-top: 2.5rem;
   }
-  .hero-cards-left { align-items: flex-end; margin-right: -3rem; padding-top: 4rem; }
-  .hero-cards-right { align-items: flex-start; margin-left: -3rem; padding-top: 6rem; }
+  .hero-cards-left { align-items: flex-end; }
+  .hero-cards-right { align-items: flex-start; }
   .hero-cards-left .hero-card:nth-child(even) { margin-right: 1.5rem; }
   .hero-cards-right .hero-card:nth-child(odd) { margin-left: 1.5rem; }
-  .hero-window {
+  /* The app on a laptop as the title's background: a dark bezel with a camera dot, the dashboard on the screen
+     with a soft glare, a thin aluminium base with a notch. Soft (55%), centred behind the title and the cards'
+     inner edges, fading out at the bottom. Rises into place on load. */
+  .hero-laptop {
+    /* Mockup tilt: the screen turned to the right, leaning back a little */
+    --laptop-tilt: rotateY(-16deg) rotateX(7deg) rotateZ(1deg);
+    --laptop-opacity: 0.35;
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: min(880px, 66%);
+    translate: -50% -50%;
+    opacity: var(--laptop-opacity);
+    transform: var(--laptop-tilt);
+    transform-style: preserve-3d;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, rgb(0 0 0 / 0.35) 100%);
+    mask-image: linear-gradient(to bottom, #000 75%, rgb(0 0 0 / 0.35) 100%);
+    animation: hero-laptop-in 900ms var(--ease-out-soft, ease-out) 150ms both;
+  }
+  @keyframes hero-laptop-in {
+    from { opacity: 0; transform: var(--laptop-tilt) translateY(36px) scale(0.97); }
+    to { opacity: var(--laptop-opacity); transform: var(--laptop-tilt); }
+  }
+  .hero-laptop::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 8% -1.5rem;
+    height: 3rem;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-primary-700) 30%, transparent), transparent);
+    filter: blur(6px);
+  }
+  .hero-laptop-screen {
     position: relative;
-    z-index: 1;
-    overflow: hidden;
-    border: 1px solid var(--p-surface-200);
-    border-radius: 0.9rem;
-    background: var(--p-surface-0);
-    box-shadow:
-      0 0 0 6px color-mix(in srgb, var(--p-primary-500) 6%, transparent),
-      0 30px 60px -20px rgb(15 23 42 / 0.25),
-      0 60px 120px -40px color-mix(in srgb, var(--p-primary-600) 30%, transparent);
-    transform: rotateX(8deg);
-    transform-origin: 50% 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    animation: hero-window-in 900ms var(--ease-out-soft, ease-out) 150ms both;
+    margin: 0 7%;
+    padding: 2.2% 2.2% 2.8%;
+    border-radius: 1.1rem 1.1rem 0.35rem 0.35rem;
+    background: linear-gradient(#2b2f36, #16181c);
+    box-shadow: 0 0 0 1px #3a3f47 inset, 0 30px 60px -28px color-mix(in srgb, var(--p-primary-700) 55%, transparent);
   }
-  @keyframes hero-window-in {
-    from { opacity: 0; transform: rotateX(22deg) translateY(30px); }
-    to { opacity: 1; transform: rotateX(8deg); }
-  }
-  .hero-window-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    height: 2.1rem;
-    padding: 0 0.9rem;
-    border-bottom: 1px solid var(--p-surface-200);
-    background: var(--p-surface-50);
-  }
-  .hero-window-bar i {
-    width: 10px;
-    height: 10px;
+  .hero-laptop-screen::before {
+    content: '';
+    position: absolute;
+    top: 0.95%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
     border-radius: 50%;
-    background: var(--p-surface-300);
+    background: #3d434c;
   }
-  .hero-window-bar span {
-    margin: 0 auto;
-    padding: 0.15rem 1.5rem;
-    border-radius: 999px;
-    background: var(--p-surface-0);
-    border: 1px solid var(--p-surface-200);
-    color: var(--p-text-muted-color);
-    font-size: 0.7rem;
-    transform: translateX(-17px);
+  .hero-laptop-screen::after {
+    content: '';
+    position: absolute;
+    inset: 2.2% 2.2% 2.8%;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.14), transparent 38%);
+    pointer-events: none;
   }
-  .hero-window img {
+  .hero-laptop-screen img {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 16 / 9.4;
+    object-fit: cover;
+    object-position: left top;
+    border-radius: 0.2rem;
+    background: var(--p-surface-0);
   }
-  .app-dark .hero-window {
-    border-color: var(--p-surface-700);
-    background: var(--p-surface-900);
-    box-shadow:
-      0 0 0 6px color-mix(in srgb, var(--p-primary-400) 8%, transparent),
-      0 30px 60px -20px rgb(0 0 0 / 0.6);
+  .hero-laptop-base {
+    position: relative;
+    height: 1rem;
+    border-radius: 0.15rem 0.15rem 1rem 1rem;
+    background: linear-gradient(#e7e9ec, #c4c8ce 60%, #9ca1a8);
+    box-shadow: 0 1px 0 #f6f7f8 inset;
   }
-  .app-dark .hero-window-bar {
-    border-color: var(--p-surface-700);
-    background: var(--p-surface-800);
+  .hero-laptop-base::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16%;
+    height: 0.4rem;
+    translate: -50% 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: linear-gradient(#b4b9c0, #d1d5da);
   }
-  .app-dark .hero-window-bar i { background: var(--p-surface-600); }
-  .app-dark .hero-window-bar span {
-    border-color: var(--p-surface-700);
-    background: var(--p-surface-900);
+  .app-dark .hero-laptop-base { background: linear-gradient(#5b6068, #3f434a 60%, #2c2f34); box-shadow: 0 1px 0 #6d727a inset; }
+  .app-dark .hero-laptop-base::before { background: linear-gradient(#2f3237, #474b52); }
+  .app-dark .hero-laptop { --laptop-opacity: 0.22; }
+  .app-dark .hero-laptop-screen img { filter: brightness(0.7) saturate(0.85); }
+
+  /* Tech pattern behind the title: a fine grid plus circuit traces, nodes and data pulses (home.ts: .hero-tech).
+     Fades out towards the middle (where the words are) and the edges. */
+  .hero-tech {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--p-primary-500);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--p-primary-500) 9%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--p-primary-500) 9%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 22%, #000 55%, transparent 92%);
+    mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 22%, #000 55%, transparent 92%);
+    animation: hero-tech-in 1s var(--ease-out-soft, ease-out) both;
   }
-  .app-dark .hero-window img { opacity: 0.92; }
+  @keyframes hero-tech-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .hero-tech svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-tech-lines path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-opacity: 0.28;
+    stroke-linejoin: round;
+  }
+  .hero-tech-pulses path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 10 90;
+    stroke-dashoffset: 100;
+    filter: drop-shadow(0 0 4px currentColor);
+    animation: hero-tech-pulse 4.5s linear infinite;
+  }
+  .hero-tech-pulses path:nth-child(2) { animation-delay: -1.2s; animation-duration: 5.5s; }
+  .hero-tech-pulses path:nth-child(3) { animation-delay: -2.6s; animation-duration: 5s; }
+  .hero-tech-pulses path:nth-child(4) { animation-delay: -3.4s; animation-duration: 6s; }
+  @keyframes hero-tech-pulse {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: -10; }
+  }
+  .hero-tech-nodes circle,
+  .hero-tech-nodes rect {
+    fill: var(--p-content-background);
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-opacity: 0.5;
+  }
+  .hero-tech-nodes rect { fill: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-content-background)); }
+  .app-dark .hero-tech-lines path { stroke-opacity: 0.16; }
+  .app-dark .hero-tech-pulses path { opacity: 0.55; filter: none; }
+  .app-dark .hero-tech-nodes circle,
+  .app-dark .hero-tech-nodes rect { stroke-opacity: 0.3; }
+  .app-dark .hero-tech {
+    color: var(--p-primary-500);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--p-primary-400) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--p-primary-400) 7%, transparent) 1px, transparent 1px);
+  }
+  .app-dark .hero-tech-nodes circle,
+  .app-dark .hero-tech-nodes rect { fill: var(--p-surface-950); }
 
   /* Tax cards: in from the side, then each floats on its own beat; a highlight passes through them 1 to 9 */
   .hero-card {
     --tone: var(--p-primary-500);
+    --card-border: var(--p-surface-200);
+    --card-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.25);
     display: flex;
     align-items: center;
     gap: 0.7rem;
     width: 15.5rem;
     max-width: 100%;
     padding: 0.6rem 0.8rem;
-    border: 1px solid var(--p-surface-200);
+    border: 1px solid var(--card-border);
     border-radius: 0.85rem;
     background: color-mix(in srgb, var(--p-surface-0) 88%, transparent);
-    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.25);
+    box-shadow: var(--card-shadow);
     backdrop-filter: blur(6px);
     animation:
       hero-card-in 600ms var(--ease-out-soft, ease-out) both,
@@ -810,7 +930,7 @@
     to { transform: translateY(4px); }
   }
   @keyframes hero-card-lit {
-    0%, 14%, 100% { border-color: var(--p-surface-200); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.25); }
+    0%, 14%, 100% { border-color: var(--card-border); box-shadow: var(--card-shadow); }
     5%, 9% {
       border-color: color-mix(in srgb, var(--tone) 60%, transparent);
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 15%, transparent), 0 14px 30px -14px color-mix(in srgb, var(--tone) 60%, transparent);
@@ -850,26 +970,46 @@
   .hero-card.tone-cyan { --tone: #0891b2; }
   .hero-card.tone-teal { --tone: #0d9488; }
   .app-dark .hero-card {
-    border-color: var(--p-surface-700);
+    --card-border: var(--p-surface-800);
+    --card-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
     background: color-mix(in srgb, var(--p-surface-900) 85%, transparent);
   }
   .app-dark .hero-card-icon {
     background: color-mix(in srgb, var(--tone) 22%, transparent);
   }
 
-  /* Narrower screens: the window full width, the cards as a wrapping grid below it */
+  /* Narrower screens: the title first, then the window, then the cards as a wrapping grid */
   @media (max-width: 1100px) {
     .hero-showcase {
       grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
       gap: 1rem;
-      margin-top: 2.5rem;
+      min-height: 0;
     }
-    .hero-window { order: -1; grid-column: 1 / -1; margin-bottom: 0.5rem; }
+    .hero-text { order: -2; grid-column: 1 / -1; margin-bottom: 1.5rem; }
+    .hero-text::before { display: none; }
+    .hero-laptop {
+      --laptop-tilt: none;
+      --laptop-opacity: 1;
+      position: relative;
+      top: auto;
+      left: auto;
+      translate: none;
+      order: -1;
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      opacity: 1;
+      -webkit-mask-image: none;
+      mask-image: none;
+      animation: none;
+    }
     .hero-cards { display: contents; }
     .hero-showcase .hero-cards .hero-card:nth-child(n) { margin: 0; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-window { animation: none; }
+    .hero-tech, .hero-laptop { animation: none; }
+    .hero-tech-pulses { display: none; }
   }
 
   /* Previous / Next */
@@ -1086,8 +1226,18 @@
   }
 
   /* ---------- The page text (html from the Markdown) ---------- */
+  /* One line height for all page content (text, lists, tables, notes), the same on every page:
+     1.7 in English, 1.85 in Khmer (room for the stacked marks). Headings are tighter. */
   .doc-content {
+    --content-lh: 1.7;
     font-size: 1rem;
+    line-height: var(--content-lh);
+  }
+  html[lang='km'] .doc-content {
+    --content-lh: 1.85;
+  }
+  .doc-content :is(p, li, td, th, blockquote, .note) {
+    line-height: var(--content-lh);
   }
   .doc-content > :first-child {
     margin-top: 0;
@@ -1103,6 +1253,7 @@
     margin: 1.75rem 0 0.5rem;
     font-size: 1.2rem;
     font-weight: 600;
+    line-height: 1.4;
   }
   .doc-content p {
     margin: 0 0 1rem;
@@ -1178,33 +1329,10 @@
   .error-table {
     --err: #dc2626;
   }
-  /* Behind the table: a slow-moving tech pattern (a scan light sweeping across, over a drifting dot grid and fine
-     grid lines), faint so the text stays easy to read. Still for readers who ask for less motion. */
+  /* Plain background (user 2026-12-21: "remove pattern"): only the red frame. */
   .error-table .table-wrap {
-    --dot: color-mix(in srgb, var(--err) 16%, transparent);
-    --line: color-mix(in srgb, var(--err) 6%, transparent);
-    --scan: color-mix(in srgb, var(--err) 7%, transparent);
     border-color: color-mix(in srgb, var(--err) 28%, transparent);
     background-color: var(--p-content-background);
-    background-image:
-      linear-gradient(100deg, transparent 35%, var(--scan) 50%, transparent 65%),
-      radial-gradient(circle, var(--dot) 1px, transparent 1.5px),
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 250% 100%, 18px 18px, 72px 72px, 72px 72px;
-    animation: error-table-drift 14s linear infinite;
-  }
-  @keyframes error-table-drift {
-    from { background-position: 150% 0, 0 0, 0 0, 0 0; }
-    to { background-position: -150% 0, 36px 36px, 72px 72px, 72px 72px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .error-table .table-wrap { animation: none; }
-  }
-  .app-dark .error-table .table-wrap {
-    --dot: color-mix(in srgb, var(--err) 28%, transparent);
-    --line: color-mix(in srgb, var(--err) 10%, transparent);
-    --scan: color-mix(in srgb, var(--err) 12%, transparent);
   }
   .error-table th {
     background: color-mix(in srgb, var(--err) 6%, transparent);
@@ -1218,7 +1346,7 @@
   .error-table td:first-child::before {
     content: '';
     position: absolute;
-    top: 0.75rem;
+    top: 0.68rem;
     left: 0.85rem;
     width: 1.1rem;
     height: 1.1rem;
