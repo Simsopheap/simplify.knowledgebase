@@ -33,9 +33,9 @@ export class SearchTrigger {
   protected readonly qs = inject(QuickSearchService);
 
   private readonly base =
+    // Hover: a green border with a soft ring and glow, like the lit tax cards (styles.css: .qs-trigger:hover)
     'qs-trigger relative flex items-center gap-2 border text-sm text-muted-color transition-colors cursor-pointer ' +
-    'border-surface-200 bg-surface-50 hover:border-surface-300 hover:bg-surface-100 hover:text-color ' +
-    'dark:border-surface-700 dark:bg-surface-900 dark:hover:border-surface-600 dark:hover:bg-surface-800 ';
+    'border-surface-200 bg-surface-50 dark:border-surface-700 dark:bg-surface-900 ';
   /** big: the wide box under the home page title (always shows its words); otherwise the top bar's pill */
   readonly big = input(false);
   protected readonly pill = computed(() =>

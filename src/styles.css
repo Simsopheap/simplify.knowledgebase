@@ -693,18 +693,45 @@
     transform: translate(-4px, -3px);
   }
 
+  /* Hero background: a soft mesh of brand colours (green top left, teal top right, lime at the bottom) over a pale
+     green that fades into the page, drifting slowly. Replaces the flat green-to-white gradient that read as washed out. */
+  .hero-bg {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--p-primary-100) 70%, var(--p-content-background)), var(--p-content-background));
+  }
+  .app-dark .hero-bg {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--p-primary-950) 70%, var(--p-surface-950)), var(--p-content-background));
+  }
   .hero-glow {
     position: absolute;
-    inset: -40% 10% auto;
-    height: 120%;
-    background: radial-gradient(closest-side, var(--p-primary-200), transparent 70%);
-    opacity: 0.55;
+    inset: -15% -10% -10%;
+    background:
+      radial-gradient(38% 50% at 12% 18%, color-mix(in srgb, var(--p-primary-300) 60%, transparent), transparent 70%),
+      radial-gradient(34% 48% at 88% 22%, color-mix(in srgb, #5eead4 45%, transparent), transparent 70%),
+      radial-gradient(50% 40% at 50% 65%, color-mix(in srgb, #d9f99d 55%, transparent), transparent 70%);
+    /* Fades out well before the bottom of the hero, so no colour is cut off at its edge */
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
     pointer-events: none;
     will-change: transform;
     animation: var(--animate-glow-drift);
   }
   .app-dark .hero-glow {
-    background: radial-gradient(closest-side, var(--p-primary-900), transparent 70%);
+    background:
+      radial-gradient(38% 50% at 12% 18%, color-mix(in srgb, var(--p-primary-700) 35%, transparent), transparent 70%),
+      radial-gradient(34% 48% at 88% 22%, color-mix(in srgb, #0f766e 35%, transparent), transparent 70%),
+      radial-gradient(50% 40% at 50% 65%, color-mix(in srgb, var(--p-primary-900) 50%, transparent), transparent 70%);
+  }
+  /* Title in a gradient from the text colour to brand green. Padding keeps Khmer vowels above and subscripts below
+     inside the box, so the clipped gradient paints them. */
+  .hero-title {
+    padding-block: 0.15em;
+    background: linear-gradient(115deg, var(--p-text-color) 35%, var(--p-primary-700) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .app-dark .hero-title {
+    background-image: linear-gradient(115deg, var(--p-surface-0) 35%, var(--p-primary-300) 100%);
   }
 
   /* Hero: the app in a browser window as the title's background: tilted back a little, soft, fading out at the
@@ -731,18 +758,20 @@
     content: '';
     position: absolute;
     z-index: -1;
+    /* No box: a soft brand-colour glow behind the words (pale green into lime), blurring the laptop under it and
+       fading out at its edges so no border shows */
     inset: -3.5rem -5rem;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-content-background) 92%, transparent) 55%, transparent);
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--p-primary-100) 85%, transparent) 35%, transparent),
+      radial-gradient(60% 50% at 50% 60%, color-mix(in srgb, #ecfccb 80%, transparent), transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent);
+    mask-image: radial-gradient(closest-side, #000 50%, transparent);
     pointer-events: none;
   }
   .app-dark .hero-text::before {
-    /* No dark wash (it read as a black blob): a frosted blur of the laptop behind the words, with a faint green glow,
-       fading out softly at its edges */
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-primary-500) 10%, transparent), transparent);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
-    mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-primary-950) 75%, transparent) 35%, transparent);
   }
   .hero-cards {
     position: relative;
@@ -756,24 +785,24 @@
   .hero-cards-left .hero-card:nth-child(even) { margin-right: 1.5rem; }
   .hero-cards-right .hero-card:nth-child(odd) { margin-left: 1.5rem; }
   /* The app on a laptop as the title's background: a dark bezel with a camera dot, the dashboard on the screen
-     with a soft glare, a thin aluminium base with a notch. Soft (55%), centred behind the title and the cards'
-     inner edges, fading out at the bottom. Rises into place on load. */
+     with a soft glare, a thin aluminium base with a notch. Smaller and soft (50%) so it stays in the background,
+     centred behind the title and the cards' inner edges, fading out at the bottom. Rises into place on load. */
   .hero-laptop {
     /* Mockup tilt: the screen turned to the right, leaning back a little */
     --laptop-tilt: rotateY(-16deg) rotateX(7deg) rotateZ(1deg);
-    --laptop-opacity: 0.35;
+    --laptop-opacity: 0.5;
     position: absolute;
     z-index: 0;
     top: 50%;
     left: 50%;
-    width: min(880px, 66%);
+    width: min(960px, 70%);
     translate: -50% -50%;
     opacity: var(--laptop-opacity);
     transform: var(--laptop-tilt);
     transform-style: preserve-3d;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 75%, rgb(0 0 0 / 0.35) 100%);
-    mask-image: linear-gradient(to bottom, #000 75%, rgb(0 0 0 / 0.35) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
     animation: hero-laptop-in 900ms var(--ease-out-soft, ease-out) 150ms both;
   }
   @keyframes hero-laptop-in {
@@ -844,7 +873,7 @@
   }
   .app-dark .hero-laptop-base { background: linear-gradient(#5b6068, #3f434a 60%, #2c2f34); box-shadow: 0 1px 0 #6d727a inset; }
   .app-dark .hero-laptop-base::before { background: linear-gradient(#2f3237, #474b52); }
-  .app-dark .hero-laptop { --laptop-opacity: 0.22; }
+  .app-dark .hero-laptop { --laptop-opacity: 0.35; }
   .app-dark .hero-laptop-screen img { filter: brightness(0.7) saturate(0.85); }
 
   /* Tech pattern behind the title: a fine grid plus circuit traces, nodes and data pulses (home.ts: .hero-tech).
@@ -860,8 +889,11 @@
       linear-gradient(90deg, color-mix(in srgb, var(--p-primary-500) 9%, transparent) 1px, transparent 1px);
     background-size: 40px 40px;
     background-position: center top;
-    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 22%, #000 55%, transparent 92%);
-    mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 22%, #000 55%, transparent 92%);
+    /* Also fades out towards the bottom, so the grid does not stop in a hard line */
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 22%, #000 55%, transparent 92%), linear-gradient(to bottom, #000 55%, transparent 90%);
+    -webkit-mask-composite: source-in;
+    mask-image: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 22%, #000 55%, transparent 92%), linear-gradient(to bottom, #000 55%, transparent 90%);
+    mask-composite: intersect;
     animation: hero-tech-in 1s var(--ease-out-soft, ease-out) both;
   }
   @keyframes hero-tech-in {
@@ -1764,4 +1796,18 @@
       animation: none;
     }
   }
+}
+
+/* QUICK SEARCH hover: the lit tax card's look (hero-card-lit) in the brand colour: a green border, a soft 4px ring
+   and a green glow below. Outside any layer so it wins over the box's shadow-sm utility. */
+.qs-trigger {
+  transition:
+    border-color 220ms var(--ease-out-soft),
+    box-shadow 220ms var(--ease-out-soft);
+}
+.qs-trigger:hover {
+  border-color: color-mix(in srgb, var(--p-primary-500) 60%, transparent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--p-primary-500) 15%, transparent),
+    0 14px 30px -14px color-mix(in srgb, var(--p-primary-500) 60%, transparent);
 }

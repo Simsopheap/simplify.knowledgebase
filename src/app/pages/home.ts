@@ -40,7 +40,7 @@ const MORE: Card[] = [
   selector: 'app-home',
   imports: [RouterLink, Button, NgTemplateOutlet, SearchTrigger],
   template: `
-    <header class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-transparent pt-12 pb-6 text-center dark:from-primary-950/60">
+    <header class="hero-bg relative overflow-hidden pt-12 pb-6 text-center">
       <div aria-hidden="true" class="hero-glow"></div>
       <!-- Tech pattern behind the title: a fine grid, circuit traces with nodes and data pulses running along them,
            mirrored left and right, fading out towards the middle and the edges (styles.css: .hero-tech) -->
@@ -88,7 +88,7 @@ const MORE: Card[] = [
           }
         </div>
         <div class="hero-text px-4 text-center">
-          <h1 class="mt-0 mb-3 animate-fade-up text-4xl font-bold tracking-tight lg:text-5xl">{{ lang.t('heroTitle') }}</h1>
+          <h1 class="hero-title mt-0 mb-3 animate-fade-up text-4xl font-bold tracking-tight lg:text-5xl">{{ lang.t('heroTitle') }}</h1>
           <p class="mx-auto mt-0 mb-7 max-w-xl animate-fade-up text-lg text-muted-color [animation-delay:80ms]">{{ lang.t('heroText') }}</p>
           <!-- Quick Search, big, under the title: the same panel as the top bar's button -->
           <app-search-trigger [big]="true" class="mx-auto mb-6 block max-w-md animate-fade-up [animation-delay:120ms]" />
