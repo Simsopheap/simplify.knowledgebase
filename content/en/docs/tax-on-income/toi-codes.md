@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: "Set the TOI codes"
+sidebar_label: "TOI codes"
 description: "Link the year's accounts to the lines of the Tax on Income return."
 ---
 

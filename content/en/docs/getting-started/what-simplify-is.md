@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: "What Simplify is"
+sidebar_label: "About Simplify"
 description: "Simplify does your monthly tax, your books and your yearly Tax on Income return in one place."
 ---
 

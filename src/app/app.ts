@@ -5,6 +5,7 @@ import { Drawer } from 'primeng/drawer';
 import { LangService } from './core/lang.service';
 import { SideNav } from './layout/side-nav';
 import { Topbar } from './layout/topbar';
+import { QuickSearch } from './search/quick-search';
 
 /**
  * APP SHELL: the top bar stays put and only the area under it scrolls (#main), with its own scrollbar.
@@ -13,7 +14,7 @@ import { Topbar } from './layout/topbar';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Topbar, Drawer, SideNav],
+  imports: [RouterOutlet, Topbar, Drawer, SideNav, QuickSearch],
   host: { class: 'flex h-dvh flex-col overflow-hidden' },
   template: `
     <app-topbar class="shrink-0" (menu)="drawer.set(true)" />
@@ -23,6 +24,7 @@ import { Topbar } from './layout/topbar';
     <main #main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-y-auto outline-none">
       <router-outlet />
     </main>
+    <app-quick-search />
   `,
 })
 export class App {

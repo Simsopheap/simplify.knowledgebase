@@ -61,10 +61,17 @@ export class SearchService {
     let hits = ms.search(q, { ...options, combineWith: 'AND' });
     if (!hits.length) hits = ms.search(q, { ...options, combineWith: 'OR' });
     // a page whose title holds the words as typed comes first (Khmer has no spaces, so the parts match many titles)
+    // then a title with a word of the same stem ("salary" -> Salaries), then the rest
     const exact = q.toLowerCase();
+    const stem = exact.length >= 4 && !/\s/.test(exact) ? exact.slice(0, Math.max(3, exact.length - 2)) : '';
+    const rank = (title: string): number => {
+      const t = title.toLowerCase();
+      if (t.includes(exact)) return 2;
+      return stem && tokenize(t, lang).some((w) => w.startsWith(stem)) ? 1 : 0;
+    };
     hits = hits
-      .map((h, i) => ({ h, i, top: String(h['heading'] || h['title']).toLowerCase().includes(exact) }))
-      .sort((a, b) => Number(b.top) - Number(a.top) || a.i - b.i)
+      .map((h, i) => ({ h, i, top: rank(String(h['heading'] || h['title'])) }))
+      .sort((a, b) => b.top - a.top || a.i - b.i)
       .map((x) => x.h);
     return hits.slice(0, limit).map((h) => ({
       route: h['route'],

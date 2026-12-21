@@ -30,6 +30,12 @@ http
       status = 404;
     }
     res.writeHead(status, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
+    // a file missing mid-rebuild (dist is emptied first) must not stop the server
+    fs.createReadStream(file)
+      .on('error', () => {
+        if (!res.headersSent) res.writeHead(503, { 'content-type': 'text/plain' });
+        res.end('Building... reload in a moment.');
+      })
+      .pipe(res);
   })
   .listen(PORT, () => console.log(`Simplify Help: http://localhost:${PORT}${BASE}/`));

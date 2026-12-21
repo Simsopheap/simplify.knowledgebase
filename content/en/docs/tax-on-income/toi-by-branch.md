@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: "TOI for a business with branches"
+sidebar_label: "TOI by branch"
 description: "With Multi-Branch, the return is the company's, with branch steps for each local branch."
 ---
 

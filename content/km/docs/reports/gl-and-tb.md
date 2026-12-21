@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: "សៀវភៅធំ (GL) និងតុល្យភាពសាកល្បង (TB)"
+sidebar_label: "GL និង TB"
 ---
 
 # សៀវភៅធំ (GL) និងតុល្យភាពសាកល្បង (TB)

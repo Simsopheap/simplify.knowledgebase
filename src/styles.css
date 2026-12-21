@@ -17,6 +17,7 @@
   --spacing-15: 3.75rem;
   --spacing-22: 5.5rem;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
   --animate-fade-up: fade-up 600ms var(--ease-out-soft) both;
   --animate-fade-in: fade-in 260ms var(--ease-out-soft) both;
   --animate-glow-drift: glow-drift 14s ease-in-out infinite alternate;
@@ -78,6 +79,10 @@
   html[lang='km'] {
     --font-sans: 'Kantumruy Pro', Inter, system-ui, sans-serif;
     line-height: 1.9;
+  }
+  /* components keep the English size when the language changes: the tall Khmer lines are for reading text only */
+  html[lang='km'] :is(button, input, select, textarea, kbd, .p-component) {
+    line-height: 1.7;
   }
   input,
   button,
@@ -179,117 +184,425 @@
     }
   }
 
-  /* Home: the three stages in one panel. A fine grid fades in from the top-right corner; the steps sit side by side
-     (stacked on phones), split by thin lines, and a dashed line runs from each step's number to the next step. */
-  .stage-panel {
+  /* Home: HOW SIMPLIFY WORKS, as the app's Home page stage bar. The three stages are chevrons side by side (stacked
+     rounded cards on phones), each in its stage colour; the "01 STEP" chevron sits at the point.
+     Layers inside a stage (all cut to its shape): ::before the tint, .flow-pattern the stage's pattern, ::after the
+     running light. Motion: the chevrons slide in one after another; a light line runs along the bottom of 1, then 2,
+     then 3 (the work flowing on), on one 6 s loop; each pattern drifts slowly (days, ledger rows, the year's bars). */
+  .flow {
+    display: flex;
+  }
+  .tone-monthly {
+    --st-accent: #c2410c;
+    --st-accent-2: #f97316;
+    /* CALENDAR: day boxes, one ticked in each block; drifts down a week at a time */
+    --st-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='3' y='3' width='12' height='12' rx='2.5'/%3E%3Crect x='21' y='3' width='12' height='12' rx='2.5'/%3E%3Crect x='3' y='21' width='12' height='12' rx='2.5'/%3E%3Crect x='21' y='21' width='12' height='12' rx='2.5' fill='black'/%3E%3C/svg%3E");
+    --st-tile: 36px 36px;
+    --st-drift: 0 36px;
+  }
+  .tone-posting {
+    --st-accent: #4338ca;
+    --st-accent-2: #6366f1;
+    /* LEDGER: ruled rows, an amount column and a short entry in each row; the rows scroll up */
+    --st-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M0 15.4H64M46 0V16'/%3E%3Cpath d='M6 8H28M51 8H60' stroke-opacity='.55'/%3E%3C/svg%3E");
+    --st-tile: 64px 16px;
+    --st-drift: 0 -16px;
+  }
+  .tone-toi {
+    --st-accent: #0f766e;
+    --st-accent-2: #14b8a6;
+    /* THE YEAR: rising month bars on a baseline; the months pass to the left */
+    --st-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath d='M0 39.4H48' stroke='black' stroke-width='1.2'/%3E%3Crect x='6' y='30' width='5' height='9' rx='1'/%3E%3Crect x='16' y='24' width='5' height='15' rx='1'/%3E%3Crect x='26' y='17' width='5' height='22' rx='1'/%3E%3Crect x='36' y='9' width='5' height='30' rx='1'/%3E%3C/svg%3E");
+    --st-tile: 48px 40px;
+    --st-drift: -48px 0;
+  }
+  .app-dark .tone-monthly {
+    --st-accent: #fb923c;
+  }
+  .app-dark .tone-posting {
+    --st-accent: #a5b4fc;
+  }
+  .app-dark .tone-toi {
+    --st-accent: #5eead4;
+  }
+  .flow-stage {
+    --tip: 30px;
+    --shape: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    border: 1px solid var(--p-content-border-color);
-    border-radius: 1rem;
-    background: var(--p-content-background);
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 12rem;
+    margin-left: calc(var(--tip) * -1 + 8px);
+    padding: 1.25rem calc(var(--tip) - 2px) 1.25rem calc(var(--tip) + 1.1rem);
+    color: inherit;
+    text-decoration: none;
+    animation: flow-in 700ms var(--ease-out-soft) both;
+    animation-delay: calc(200ms + var(--i, 0) * 140ms);
   }
-  .stage-panel::before {
+  .flow-stage:first-child {
+    --shape: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+    margin-left: 0;
+    padding-left: 1.5rem;
+  }
+  .flow-stage::before,
+  .flow-stage::after,
+  .flow-pattern {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image:
-      linear-gradient(var(--p-surface-200) 1px, transparent 1px),
-      linear-gradient(90deg, var(--p-surface-200) 1px, transparent 1px);
-    background-size: 22px 22px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 90% at 100% 0%, #000 0%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 90% at 100% 0%, #000 0%, transparent 75%);
+    clip-path: var(--shape);
     pointer-events: none;
   }
-  .app-dark .stage-panel::before {
-    background-image:
-      linear-gradient(var(--p-surface-800) 1px, transparent 1px),
-      linear-gradient(90deg, var(--p-surface-800) 1px, transparent 1px);
+  .flow-stage::before {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--st-accent-2) 6%, var(--p-content-background)), color-mix(in srgb, var(--st-accent-2) 13%, var(--p-content-background)));
+    transition: filter 400ms var(--ease-out-soft);
   }
-  .stage {
+  .app-dark .flow-stage::before {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--st-accent-2) 8%, var(--p-content-background)), color-mix(in srgb, var(--st-accent-2) 18%, var(--p-content-background)));
+  }
+  /* the pattern: the stage colour seen through the pattern, faded out towards the text on the left */
+  .flow-pattern {
+    background: var(--st-accent-2);
+    opacity: 0.17;
+    -webkit-mask-image: var(--st-pattern), linear-gradient(100deg, transparent 20%, #000 90%);
+    mask-image: var(--st-pattern), linear-gradient(100deg, transparent 20%, #000 90%);
+    -webkit-mask-size: var(--st-tile), 100% 100%;
+    mask-size: var(--st-tile), 100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat;
+    mask-repeat: repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    animation: flow-drift 7s linear infinite;
+    transition: opacity 400ms var(--ease-out-soft);
+  }
+  /* the running light: a line along the bottom edge (layer 1) and a soft shine across (layer 2) */
+  .flow-stage::after {
+    z-index: 0;
+    background:
+      linear-gradient(90deg, transparent, var(--st-accent-2), var(--st-accent), transparent) no-repeat,
+      linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%) no-repeat;
+    background-size: 45% 3px, 50% 100%;
+    background-position: -80% 100%, -200% 0;
+    animation: flow-run 6s linear infinite;
+    animation-delay: calc(1s + var(--i, 0) * 1.4s);
+  }
+  .app-dark .flow-stage::after {
+    background:
+      linear-gradient(90deg, transparent, var(--st-accent-2), var(--st-accent), transparent) no-repeat,
+      linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.08) 50%, transparent 65%) no-repeat;
+    background-size: 45% 3px, 50% 100%;
+    background-position: -80% 100%, -200% 0;
+  }
+  .flow-stage:hover::before,
+  .flow-stage:focus-visible::before {
+    filter: saturate(1.6) brightness(0.98);
+  }
+  .flow-stage:hover .flow-pattern,
+  .flow-stage:focus-visible .flow-pattern {
+    opacity: 0.32;
+  }
+  .flow-stage:focus-visible {
+    outline: none;
+  }
+  .flow-stage:focus-visible .flow-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .flow-body {
     position: relative;
-    display: block;
-    padding: 1.1rem 1.25rem 1.2rem;
-    color: inherit;
-    text-decoration: none;
-    transition: background-color 220ms var(--ease-out-soft);
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
   }
-  .stage + .stage {
-    border-top: 1px solid var(--p-content-border-color);
-  }
-  @media (width >= 64rem) {
-    .stage + .stage {
-      border-top: 0;
-      border-left: 1px solid var(--p-content-border-color);
-    }
-  }
-  /* a thin green bar along the top of the step on hover */
-  .stage::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: linear-gradient(90deg, var(--p-primary-500), var(--p-primary-300));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 320ms var(--ease-out-soft);
-  }
-  .stage:hover {
-    background: color-mix(in srgb, var(--p-primary-500) 5%, transparent);
-  }
-  .stage:hover::after,
-  .stage:focus-visible::after {
-    transform: none;
-  }
-  .stage:focus-visible {
-    outline: 2px solid var(--p-primary-color);
-    outline-offset: -2px;
-  }
-  .stage-icon {
+  .flow-title {
     display: inline-flex;
     align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: color 300ms var(--ease-out-soft);
+  }
+  .flow-icon {
+    font-size: 0.95rem;
+    color: var(--st-accent);
+    transition: transform 400ms var(--ease-out-soft);
+  }
+  .flow-stage:hover .flow-title {
+    color: var(--st-accent);
+  }
+  .flow-stage:hover .flow-icon {
+    transform: rotate(-8deg) scale(1.15);
+  }
+  .flow-text {
+    display: -webkit-box;
+    margin-top: 0.3rem;
+    max-width: 22rem;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--p-text-muted-color);
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  /* THE NUMBER CHEVRON: the stage gradient, "01" over "STEP"; it glints just after the light passes */
+  .flow-num {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 0.625rem;
-    border: 1px solid color-mix(in srgb, var(--p-primary-500) 25%, transparent);
-    background: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-content-background));
-    color: var(--p-primary-color);
-    transition: transform 220ms var(--ease-out-soft);
+    width: 4.75rem;
+    height: 3.6rem;
+    padding-left: 0.6rem;
+    color: #fff;
+    line-height: 1;
+    transition: transform 400ms var(--ease-out-soft);
   }
-  .stage:hover .stage-icon {
-    transform: translateY(-2px);
+  .flow-num::before,
+  .flow-num::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: polygon(0 0, 66% 0, 100% 50%, 66% 100%, 0 100%, 24% 50%);
   }
-  .stage-num {
-    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
-    font-size: 0.75rem;
+  .tone-monthly .flow-num::before {
+    background: linear-gradient(135deg, #f97316, #c2410c);
+  }
+  .tone-posting .flow-num::before {
+    background: linear-gradient(135deg, #6366f1, #4338ca);
+  }
+  .tone-toi .flow-num::before {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+  }
+  .flow-num::after {
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%) no-repeat;
+    background-size: 60% 100%;
+    background-position: -200% 0;
+    animation: flow-glint 6s ease-in-out infinite;
+    animation-delay: calc(1s + var(--i, 0) * 1.4s);
+  }
+  .flow-num b {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: 'tnum', 'zero';
+  }
+  .flow-num small {
+    margin-top: 0.2rem;
+    font-size: 0.625rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--p-text-muted-color);
+    text-transform: uppercase;
+    opacity: 0.9;
   }
-  .stage:hover .stage-num {
-    color: var(--p-primary-color);
+  .flow-stage:hover .flow-num,
+  .flow-stage:focus-visible .flow-num {
+    transform: translateX(3px) scale(1.06);
   }
-  .stage-line {
-    flex: 1;
-    height: 1px;
-    background-image: linear-gradient(90deg, var(--p-surface-300) 50%, transparent 50%);
-    background-size: 8px 1px;
-    transition: background-image 220ms;
-  }
-  .app-dark .stage-line {
-    background-image: linear-gradient(90deg, var(--p-surface-600) 50%, transparent 50%);
-  }
-  .stage:hover .stage-line {
-    background-image: linear-gradient(90deg, var(--p-primary-400) 50%, transparent 50%);
-    animation: stage-flow 700ms linear infinite;
-  }
-  @keyframes stage-flow {
-    to {
-      background-position: 8px 0;
+  /* Phones and tablets: stacked rounded cards, the number chevron still on the right */
+  @media (width < 64rem) {
+    .flow {
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .flow-stage,
+    .flow-stage:first-child {
+      --shape: inset(0 round 0.9rem);
+      min-height: 0;
+      margin-left: 0;
+      padding: 1rem 0.75rem 1rem 1.1rem;
+    }
+    .flow-body {
+      align-items: flex-start;
+      text-align: left;
     }
   }
+  @keyframes flow-in {
+    from {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes flow-drift {
+    to {
+      -webkit-mask-position: var(--st-drift), 0 0;
+      mask-position: var(--st-drift), 0 0;
+    }
+  }
+  /* the light crosses the stage in the first third of the loop, then rests out of sight */
+  @keyframes flow-run {
+    0% {
+      background-position: -80% 100%, -200% 0;
+    }
+    30% {
+      background-position: 180% 100%, 300% 0;
+    }
+    100% {
+      background-position: 180% 100%, 300% 0;
+    }
+  }
+  @keyframes flow-glint {
+    0%, 22% {
+      background-position: -200% 0;
+    }
+    38%, 100% {
+      background-position: 300% 0;
+    }
+  }
+
+  /* Each stage's drawing, above its name. The frame stays grey; the moving parts take the stage colour and run on one
+     6 s loop: 01 days tick by then the return gets a check, 02 entries slide into the ledger then the lock closes,
+     03 twelve month bars grow then the return is stamped. Staggered with --d. */
+  .flow-motif {
+    width: 5.75rem;
+    color: color-mix(in srgb, var(--st-accent-2) 25%, var(--p-surface-400));
+    pointer-events: none;
+    transition: color 260ms var(--ease-out-soft);
+    --p-primary-500: var(--st-accent-2);
+    --sm-on: color-mix(in srgb, var(--st-accent-2) 70%, transparent);
+  }
+  .app-dark .flow-motif {
+    color: color-mix(in srgb, var(--st-accent-2) 25%, var(--p-surface-500));
+  }
+  .flow-stage:hover .flow-motif {
+    color: color-mix(in srgb, var(--st-accent-2) 55%, var(--p-surface-400));
+  }
+  .flow-motif * {
+    transform-box: fill-box;
+  }
+  .sm-day {
+    fill: transparent;
+    animation: sm-day 6s var(--ease-out-soft) infinite;
+    animation-delay: calc(var(--d) * 0.17s);
+  }
+  @keyframes sm-day {
+    0% { fill: transparent; }
+    6%, 82% { fill: var(--sm-on); stroke: var(--p-primary-500); }
+    92%, 100% { fill: transparent; }
+  }
+  .sm-check {
+    stroke: var(--p-primary-500);
+    stroke-width: 1.6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sm-draw 6s var(--ease-out-soft) infinite;
+  }
+  @keyframes sm-draw {
+    0%, 55% { stroke-dashoffset: 1; }
+    65%, 88% { stroke-dashoffset: 0; }
+    96%, 100% { stroke-dashoffset: 1; }
+  }
+  .sm-flow {
+    stroke: var(--p-primary-500);
+    stroke-dasharray: 2 2;
+    animation: sm-flow 0.8s linear infinite;
+  }
+  @keyframes sm-flow {
+    to { stroke-dashoffset: -4; }
+  }
+  .sm-entry {
+    stroke: var(--p-primary-500);
+    stroke-width: 1.6;
+    animation: sm-entry 6s var(--ease-out-soft) infinite;
+    animation-delay: calc(var(--d) * 0.45s);
+  }
+  @keyframes sm-entry {
+    0% { opacity: 0; transform: translateX(-4px); }
+    8% { opacity: 1; transform: none; }
+    30%, 100% { opacity: 0; transform: translateX(22px); }
+  }
+  .sm-row {
+    stroke: var(--p-primary-500);
+    transform-origin: left;
+    animation: sm-row 6s var(--ease-out-soft) infinite;
+    animation-delay: calc(var(--d) * 0.25s);
+  }
+  @keyframes sm-row {
+    0%, 22% { transform: scaleX(0); }
+    32%, 84% { transform: scaleX(1); }
+    94%, 100% { transform: scaleX(0); }
+  }
+  .sm-shackle {
+    animation: sm-lock 6s var(--ease-out-soft) infinite;
+  }
+  @keyframes sm-lock {
+    0%, 58% { transform: translateY(-4px); }
+    66%, 88% { transform: none; }
+    96%, 100% { transform: translateY(-4px); }
+  }
+  .sm-lock {
+    animation: sm-lock-color 6s var(--ease-out-soft) infinite;
+  }
+  @keyframes sm-lock-color {
+    0%, 60% { stroke: currentColor; }
+    66%, 88% { stroke: var(--p-primary-500); }
+    94%, 100% { stroke: currentColor; }
+  }
+  .sm-bar {
+    fill: color-mix(in srgb, var(--p-primary-500) 30%, transparent);
+    stroke: var(--p-primary-500);
+    transform-origin: bottom;
+    animation: sm-bar 6s var(--ease-out-soft) infinite;
+    animation-delay: calc(var(--d) * 0.14s);
+  }
+  @keyframes sm-bar {
+    0% { transform: scaleY(0.08); }
+    10%, 80% { transform: none; }
+    90%, 100% { transform: scaleY(0.08); }
+  }
+  .sm-stamp {
+    stroke: var(--p-primary-500);
+    stroke-width: 1.5;
+    transform-origin: center;
+    animation: sm-stamp 6s var(--ease-out-soft) infinite;
+  }
+  @keyframes sm-stamp {
+    0%, 52% { opacity: 0; transform: scale(1.8); }
+    60% { opacity: 1; transform: scale(0.9); }
+    64%, 88% { opacity: 1; transform: none; }
+    96%, 100% { opacity: 0; transform: none; }
+  }
+
+  /* Less motion: no loop, no drift, no running light; show the finished drawing (days filled, return checked, lock
+     closed, stamped) */
+  @media (prefers-reduced-motion: reduce) {
+    .flow-motif *,
+    .flow-pattern,
+    .flow-stage::after,
+    .flow-num::after {
+      animation: none !important;
+    }
+    .sm-day {
+      fill: var(--sm-on);
+    }
+    .sm-check {
+      stroke-dashoffset: 0;
+    }
+    .sm-entry {
+      opacity: 0;
+    }
+  }
+
   .stage-arrow {
     font-size: 0.8rem;
     color: var(--p-primary-color);
@@ -299,8 +612,8 @@
       opacity 200ms var(--ease-out-soft),
       transform 200ms var(--ease-out-soft);
   }
-  .stage:hover .stage-arrow,
-  .stage:focus-visible .stage-arrow {
+  .help-card:hover .stage-arrow,
+  .help-card:focus-visible .stage-arrow {
     opacity: 1;
     transform: none;
   }
@@ -309,6 +622,65 @@
       opacity: 1;
       transform: none;
     }
+  }
+
+  /* Home: "More help" cards. Compact, flat; a faint line drawing of the card's topic sits in the bottom-right corner,
+     fading toward the text, and turns green and moves a little on hover. */
+  .help-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: block;
+    min-height: 6.5rem;
+    padding: 0.95rem 1.1rem 1rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 0.875rem;
+    background: var(--p-content-background);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background-color 220ms var(--ease-out-soft),
+      border-color 220ms var(--ease-out-soft);
+  }
+  .help-card:hover {
+    border-color: color-mix(in srgb, var(--p-primary-500) 45%, transparent);
+    background: color-mix(in srgb, var(--p-primary-500) 4%, var(--p-content-background));
+  }
+  .help-card:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 3px;
+  }
+  .help-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-content-background));
+    color: var(--p-primary-color);
+  }
+  .help-motif {
+    position: absolute;
+    z-index: -1;
+    right: 0.75rem;
+    bottom: 0.6rem;
+    width: 5.75rem;
+    color: var(--p-surface-300);
+    -webkit-mask-image: linear-gradient(120deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(120deg, transparent 0%, #000 45%);
+    pointer-events: none;
+    transition:
+      color 260ms var(--ease-out-soft),
+      transform 500ms var(--ease-out-soft);
+  }
+  .app-dark .help-motif {
+    color: var(--p-surface-700);
+  }
+  .help-card:hover .help-motif {
+    color: color-mix(in srgb, var(--p-primary-500) 55%, transparent);
+    transform: translate(-4px, -3px);
   }
 
   .hero-glow {
@@ -639,5 +1011,72 @@
 @media (prefers-reduced-motion: no-preference) {
   #main {
     scroll-behavior: smooth;
+  }
+}
+
+/* QUICK SEARCH panel (as the Simplify app's): the backdrop fades in, the panel drops a little, new rows fade in;
+   the active row has a green bar on its left (not by colour alone) */
+@layer components {
+  .qs-mask {
+    animation: qs-fade 140ms ease-out;
+  }
+  .qs-panel {
+    animation: qs-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .qs-row {
+    animation: qs-row-in 160ms ease-out;
+  }
+  .qs-row.is-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--p-primary-color);
+  }
+  .qs-group + .qs-group {
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--p-content-border-color);
+  }
+  .qs-kbd {
+    display: inline-block;
+    min-width: 1.375rem;
+    padding: 0 0.3rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    text-align: center;
+    color: var(--p-text-muted-color);
+    background: var(--p-content-background);
+    border: 1px solid var(--p-content-border-color);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+  }
+  @keyframes qs-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes qs-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.99);
+    }
+  }
+  @keyframes qs-row-in {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qs-mask,
+    .qs-panel,
+    .qs-row {
+      animation: none;
+    }
   }
 }

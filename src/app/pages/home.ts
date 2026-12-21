@@ -7,6 +7,9 @@ import { TextKey } from '../core/i18n';
 
 interface Card {
   step?: number;
+  /** a stage's colour (as the app's Home page) and its PrimeIcons icon */
+  tone?: 'monthly' | 'posting' | 'toi';
+  pi?: string;
   icon: string;
   title: TextKey;
   text: TextKey;
@@ -14,9 +17,9 @@ interface Card {
 }
 
 const STAGES: Card[] = [
-  { step: 1, icon: 'monthly-tax', title: 'monthlyTax', text: 'monthlyTaxText', path: 'docs/monthly-tax' },
-  { step: 2, icon: 'prepare-posting', title: 'preparePosting', text: 'preparePostingText', path: 'docs/prepare-posting' },
-  { step: 3, icon: 'tax-on-income', title: 'toi', text: 'toiText', path: 'docs/tax-on-income' },
+  { step: 1, tone: 'monthly', pi: 'pi-calendar', icon: 'monthly-tax', title: 'monthlyTax', text: 'monthlyTaxText', path: 'docs/monthly-tax' },
+  { step: 2, tone: 'posting', pi: 'pi-book', icon: 'prepare-posting', title: 'preparePosting', text: 'preparePostingText', path: 'docs/prepare-posting' },
+  { step: 3, tone: 'toi', pi: 'pi-briefcase', icon: 'tax-on-income', title: 'toi', text: 'toiText', path: 'docs/tax-on-income' },
 ];
 const MORE: Card[] = [
   { icon: 'reports', title: 'reports', text: 'reportsText', path: 'docs/reports' },
@@ -28,7 +31,7 @@ const MORE: Card[] = [
 ];
 
 /**
- * HOME: "How can we help?", the three stages as numbered cards, and more help.
+ * HOME: "How can we help?", how Simplify works (the three stages as the app's chevron bar), and more help.
  * Motion: opacity and movement only, short, ease-out; off when the device asks for less motion (styles.css).
  */
 @Component({
@@ -47,33 +50,110 @@ const MORE: Card[] = [
     </header>
     <main class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
       <h2 class="mt-10 mb-4 text-xl font-bold">{{ lang.t('stagesTitle') }}</h2>
-      <!-- One panel on a faint tech grid; the steps are joined by a pipeline line (lit on hover) -->
-      <div class="stage-panel grid grid-cols-1 lg:grid-cols-3">
-        @for (c of stages; track c.path; let i = $index; let last = $last) {
-          <a [routerLink]="lang.link(c.path)" class="stage group animate-fade-up stagger" [style.--i]="i">
-            <div class="mb-3 flex items-center gap-3">
-              <span class="stage-icon"><span [class]="'kb-icon kb-icon-' + c.icon + ' !size-[18px]'"></span></span>
-              <span class="stage-num">0{{ c.step }}</span>
-              @if (!last) {
-                <span aria-hidden="true" class="stage-line"></span>
-              } @else {
-                <span class="flex-1"></span>
-              }
-              <span class="pi pi-arrow-right stage-arrow"></span>
-            </div>
-            <h3 class="mt-0 mb-1 text-base font-semibold">{{ lang.t(c.title) }}</h3>
-            <p class="m-0 text-sm leading-relaxed text-muted-color">{{ lang.t(c.text) }}</p>
+      <!-- HOW SIMPLIFY WORKS, as the app's Home page: the three stages as one chevron bar, each in its stage colour
+           (orange, indigo, teal) with a "01 STEP" chevron at its point. Each stage has a faint pattern of its work
+           (calendar days, ledger rows, the year's bars) that drifts slowly, and a light runs through 1, 2, 3 in turn
+           (styles.css: .flow-*). Stacked as rounded cards on phones. -->
+      <nav class="flow" [attr.aria-label]="lang.t('stagesTitle')">
+        @for (c of stages; track c.path; let i = $index) {
+          <a [routerLink]="lang.link(c.path)" [class]="'flow-stage tone-' + c.tone" [style.--i]="i">
+            <span aria-hidden="true" class="flow-pattern"></span>
+            <span class="flow-body">
+              <!-- The step's work, drawn and played on a 6 s loop (styles.css: .sm-*); stands still when less motion is asked -->
+              <svg aria-hidden="true" class="flow-motif" viewBox="0 0 96 56" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                @switch (c.step) {
+                  @case (1) {
+                    <!-- Monthly Tax: the days of the month tick by, then the monthly return gets its check -->
+                    <rect x="2" y="6" width="52" height="46" rx="5" /><path d="M2 16h52M14 2v8M42 2v8" />
+                    @for (d of days; track d) {
+                      <rect class="sm-day" [attr.x]="7 + (d % 5) * 9.4" [attr.y]="21 + floor(d / 5) * 10" width="6" height="6" rx="1.5" [style.--d]="d" />
+                    }
+                    <path class="sm-flow" d="M58 30h6" />
+                    <rect x="68" y="8" width="26" height="40" rx="3" /><path d="M73 16h12M73 22h16M73 28h9" />
+                    <circle cx="81" cy="39" r="5" /><path class="sm-check" d="M78.5 39l2 2 3.5-4" pathLength="1" />
+                  }
+                  @case (2) {
+                    <!-- Prepare Posting: entries slide into the ledger, its rows fill, then the month is locked -->
+                    @for (e of [0, 1, 2]; track e) {
+                      <path class="sm-entry" [attr.d]="'M2 ' + (17 + e * 11) + 'h14'" [style.--d]="e" />
+                    }
+                    <path d="M24 10q10-4 18 0v40q-8-4-18 0zM42 10q8-4 18 0v40q-10-4-18 0z" />
+                    @for (r of [0, 1, 2, 3]; track r) {
+                      <path class="sm-row" [attr.d]="'M28 ' + (19 + r * 8) + 'h10M46 ' + (19 + r * 8) + 'h10'" [style.--d]="r" />
+                    }
+                    <g class="sm-lock">
+                      <rect x="72" y="28" width="20" height="16" rx="3" /><circle cx="82" cy="35" r="1.5" />
+                      <path class="sm-shackle" d="M76 28v-5a6 6 0 0 1 12 0v5" />
+                    </g>
+                  }
+                  @case (3) {
+                    <!-- Tax on Income: twelve months build up, then the year's return is stamped -->
+                    <path d="M2 50h56" />
+                    @for (m of months; track m) {
+                      <rect class="sm-bar" [attr.x]="4 + m * 4.4" [attr.y]="46 - m * 2.2" width="2" [attr.height]="4 + m * 2.2" rx="1" [style.--d]="m" />
+                    }
+                    <path class="sm-flow" d="M60 30h6" />
+                    <rect x="70" y="6" width="24" height="44" rx="3" /><path d="M75 13h14M75 19h10M75 25h14M75 31h8" />
+                    <g class="sm-stamp"><circle cx="82" cy="41" r="5.5" /><path d="M79.5 41l2 2 3.5-4" /></g>
+                  }
+                }
+              </svg>
+              <span class="flow-title"><span [class]="'pi ' + c.pi + ' flow-icon'"></span>{{ lang.t(c.title) }}</span>
+              <span class="flow-text">{{ lang.t(c.text) }}</span>
+            </span>
+            <!-- The stage's chevron: its number over "STEP", in the stage gradient -->
+            <span aria-hidden="true" class="flow-num"><b>0{{ c.step }}</b><small>{{ lang.t('step') }}</small></span>
           </a>
         }
-      </div>
-      <h2 class="mt-12 mb-4 text-2xl font-bold">{{ lang.t('moreTitle') }}</h2>
-      <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        @for (c of more; track c.path; let i = $index) {
-          <a [routerLink]="lang.link(c.path)" class="card-link group reveal-on-scroll">
-            <span class="card-arrow pi pi-arrow-right"></span>
-            <span [class]="'kb-icon kb-icon-' + c.icon + ' mb-3 !size-5 text-primary transition-transform duration-200 group-hover:scale-115'"></span>
-            <h3 class="mt-0 mb-1.5 pr-6 text-lg font-semibold">{{ lang.t(c.title) }}</h3>
-            <p class="m-0 text-muted-color">{{ lang.t(c.text) }}</p>
+      </nav>
+      <h2 class="mt-12 mb-4 text-xl font-bold">{{ lang.t('moreTitle') }}</h2>
+      <!-- Compact cards; each has a line drawing of its topic in the bottom-right corner (green on hover) -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        @for (c of more; track c.path) {
+          <a [routerLink]="lang.link(c.path)" class="help-card group reveal-on-scroll">
+            <svg aria-hidden="true" class="help-motif" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              @switch (c.icon) {
+                @case ('reports') {
+                  <path d="M10 74h104" />
+                  <rect x="22" y="52" width="12" height="22" rx="2" /><rect x="44" y="40" width="12" height="34" rx="2" />
+                  <rect x="66" y="46" width="12" height="28" rx="2" /><rect x="88" y="24" width="12" height="50" rx="2" />
+                  <path d="M20 40l24-14 22 8 30-22" stroke-dasharray="3 3" /><circle cx="96" cy="12" r="2.5" />
+                }
+                @case ('contacts-and-lists') {
+                  <path d="M60 40L28 20M60 40L96 18M60 40L30 64M60 40L94 62" stroke-dasharray="2 3" />
+                  <circle cx="60" cy="40" r="9" /><circle cx="60" cy="37" r="3" /><path d="M54 45a6 6 0 0 1 12 0" />
+                  <circle cx="28" cy="20" r="6" /><circle cx="96" cy="18" r="6" /><circle cx="30" cy="64" r="6" /><circle cx="94" cy="62" r="6" />
+                }
+                @case ('settings') {
+                  <path d="M14 20h92M14 40h92M14 60h92" />
+                  <circle cx="40" cy="20" r="5" fill="var(--p-content-background)" /><circle cx="84" cy="40" r="5" fill="var(--p-content-background)" />
+                  <circle cx="58" cy="60" r="5" fill="var(--p-content-background)" />
+                }
+                @case ('integrations') {
+                  <rect x="6" y="24" width="30" height="32" rx="6" /><rect x="84" y="24" width="30" height="32" rx="6" />
+                  <path d="M14 36h14M14 44h9M92 36h14M92 44h9" />
+                  <path d="M40 30q20-16 40 0" /><path d="M74 25l6 5-7 3" />
+                  <path d="M80 50q-20 16-40 0" /><path d="M46 55l-6-5 7-3" />
+                }
+                @case ('faq') {
+                  <path d="M12 14h56a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H32l-10 8v-8h-10a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" />
+                  <path d="M54 52h48a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-6v7l-9-7H54a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z" />
+                  <path d="M34 24a6 6 0 1 1 6 6v3" /><circle cx="40" cy="38" r=".6" fill="currentColor" />
+                  <path d="M60 62h34" stroke-dasharray="3 3" />
+                }
+                @case ('glossary') {
+                  <text x="12" y="30" font-size="22" font-weight="700" fill="currentColor" stroke="none" font-family="Inter, sans-serif">Aa</text>
+                  <text x="12" y="64" font-size="22" font-weight="700" fill="currentColor" stroke="none" font-family="'Kantumruy Pro', sans-serif">ក</text>
+                  <path d="M50 18h56M50 26h40M50 52h56M50 60h30" /><path d="M10 42h100" stroke-dasharray="2 4" />
+                }
+              }
+            </svg>
+            <div class="mb-1.5 flex items-center gap-2.5">
+              <span class="help-icon"><span [class]="'kb-icon kb-icon-' + c.icon + ' !size-4'"></span></span>
+              <h3 class="m-0 text-base font-semibold">{{ lang.t(c.title) }}</h3>
+              <span class="pi pi-arrow-right stage-arrow ml-auto"></span>
+            </div>
+            <p class="relative m-0 max-w-[72%] text-sm leading-relaxed text-muted-color">{{ lang.t(c.text) }}</p>
           </a>
         }
       </div>
@@ -84,6 +164,9 @@ export class Home {
   protected readonly lang = inject(LangService);
   protected readonly stages = STAGES;
   protected readonly more = MORE;
+  protected readonly days = Array.from({ length: 15 }, (_, i) => i);
+  protected readonly months = Array.from({ length: 12 }, (_, i) => i);
+  protected readonly floor = Math.floor;
 
   constructor() {
     const title = inject(Title);

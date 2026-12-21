@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: "General Ledger (GL) and Trial Balance (TB)"
+sidebar_label: "GL and TB"
 description: "The accountant's reports: Journal, General Ledger, Trial Balance and transactions by account."
 ---
 

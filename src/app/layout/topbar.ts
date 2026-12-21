@@ -4,13 +4,13 @@ import { Button } from 'primeng/button';
 import { Lang } from '../core/i18n';
 import { LangService } from '../core/lang.service';
 import { ThemeService } from '../core/theme.service';
-import { SearchBox } from '../search/search-box';
+import { SearchTrigger } from '../search/search-trigger';
 
-/** TOP BAR: logo, Guide, What's new; search (hidden on guide pages on a wide screen: the menu has one), language, theme. */
+/** TOP BAR: logo, Guide, What's new; Quick Search (every page; only the icon on a phone), language, theme. */
 @Component({
   selector: 'app-topbar',
   host: { '(document:click)': 'langOpen.set(false)', '(document:keydown.escape)': 'langOpen.set(false)' },
-  imports: [RouterLink, Button, SearchBox],
+  imports: [RouterLink, Button, SearchTrigger],
   template: `
     <header class="relative z-40 border-b border-surface-200 bg-[var(--p-content-background)] dark:border-surface-800">
       <div class="flex h-15 items-center gap-2 px-3 sm:px-4">
@@ -49,14 +49,12 @@ import { SearchBox } from '../search/search-box';
           ></span>
         </nav>
         <div class="flex-1"></div>
-        <div class="hidden w-64 md:block" [class.lg:hidden]="isDocs()">
-          <app-search-box align="right" />
-        </div>
+        <app-search-trigger class="mr-1" />
         <!-- LANGUAGE: the current flag and name; the menu lists both, the same page in each -->
         <div class="relative">
           <button
             type="button"
-            class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 font-medium text-color transition-colors hover:bg-surface-100 dark:hover:bg-surface-800"
+            class="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 font-medium text-color transition-colors hover:bg-surface-100 dark:hover:bg-surface-800"
             [attr.aria-expanded]="langOpen()"
             aria-haspopup="menu"
             [attr.aria-label]="lang.t('language')"
@@ -67,14 +65,14 @@ import { SearchBox } from '../search/search-box';
             <i class="pi pi-chevron-down text-[0.65rem] text-muted-color transition-transform" [class.rotate-180]="langOpen()"></i>
           </button>
           @if (langOpen()) {
-            <div role="menu" class="animate-fade-in absolute top-full right-0 z-50 mt-2 w-44 rounded-xl border border-surface-200 bg-surface-0 p-1.5 shadow-xl dark:border-surface-700 dark:bg-surface-900">
+            <div role="menu" class="animate-fade-in absolute top-full right-0 z-50 mt-1.5 w-36 rounded-lg border border-surface-200 bg-surface-0 p-1 text-sm shadow-lg dark:border-surface-700 dark:bg-surface-900">
               @for (l of langs; track l) {
                 <a
                   role="menuitemradio"
                   [attr.aria-checked]="l === lang.lang()"
                   [routerLink]="lang.link(lang.path(), l)"
                   (click)="langOpen.set(false)"
-                  [class]="'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-color no-underline transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 ' + (l === lang.lang() ? 'font-semibold' : '')"
+                  [class]="'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-color no-underline transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 ' + (l === lang.lang() ? 'font-semibold' : '')"
                 >
                   <img [src]="'img/flags/' + l + '.svg'" alt="" width="21" height="14" class="h-3.5 w-[1.3125rem] rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.12)]" />
                   <span class="flex-1" [attr.lang]="l">{{ names[l] }}</span>

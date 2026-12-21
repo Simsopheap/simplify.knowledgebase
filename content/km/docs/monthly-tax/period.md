@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: "បើកខែ (កាលបរិច្ឆេទ)"
+sidebar_label: "បើកខែ"
 ---
 
 # បើកខែ (កាលបរិច្ឆេទ)

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: "Sign in and choose your business"
+sidebar_label: "Sign in"
 description: "Sign in, pick the business you work on, and fill in a new business's information."
 ---
 

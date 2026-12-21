@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: "Profit and Loss (P&L)"
+sidebar_label: "Profit and Loss"
 description: "Income less expenses for a period: standard, detail, by month, by year or year to date."
 ---
 

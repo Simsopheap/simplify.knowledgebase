@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: "The Home page and the Workflow Guide"
+sidebar_label: "Home page"
 description: "Simplify opens on the Home page: your day at a glance and a guide to how Simplify works."
 ---
 

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: "បំពេញជំហាននីមួយៗ"
+sidebar_label: "បំពេញជំហាន"
 ---
 
 # បំពេញជំហាននីមួយៗ

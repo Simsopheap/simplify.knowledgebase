@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: "Users, roles and branches"
+sidebar_label: "Users and roles"
 description: "Invite people to the business, choose what they may do and which branches they work on."
 ---
 

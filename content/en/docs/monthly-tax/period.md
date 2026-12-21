@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: "Open the month (Period)"
+sidebar_label: "Open the month"
 description: "A period is one month: open it first, then add its purchases, sales and salaries."
 ---
 

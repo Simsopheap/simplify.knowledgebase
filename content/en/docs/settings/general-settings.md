@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: "Business Info and Preference"
+sidebar_label: "Business Info"
 description: "Your business details, tax options and preferences."
 ---
 

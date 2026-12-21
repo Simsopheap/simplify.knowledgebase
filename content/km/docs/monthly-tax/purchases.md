@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: "ការទិញ (Purchase)"
+sidebar_label: "ការទិញ"
 ---
 
 # ការទិញ (Purchase)

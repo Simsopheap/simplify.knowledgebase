@@ -150,6 +150,7 @@ function loadDocs(lang) {
         file: f,
         route,
         title: data.title || f,
+        label: data.sidebar_label || data.title || f, // short name for the menu
         description: data.description || '',
         position: data.sidebar_position ?? 99,
         icon: (data.sidebar_class_name || cat.className || '').match(/kb-icon-([\w-]+)/)?.[1] || sec,
@@ -216,9 +217,9 @@ for (const lang of LANGS) {
   nav[lang] = sections.map((s) => ({
     key: s.key,
     icon: s.icon,
-    title: s.index?.title || s.key,
+    title: s.index?.label || s.key,
     route: s.index?.route || null,
-    items: s.children.map((c) => ({ title: c.title, route: c.route })),
+    items: s.children.map((c) => ({ title: c.label, route: c.route })),
   }));
   blog[lang] = posts.map((p) => ({ slug: p.slug, route: p.route, date: p.date, title: p.title, description: p.description }));
 

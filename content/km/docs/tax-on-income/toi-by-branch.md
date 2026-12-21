@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: "TOI សម្រាប់អាជីវកម្មដែលមានសាខា"
+sidebar_label: "TOI តាមសាខា"
 ---
 
 # TOI សម្រាប់អាជីវកម្មដែលមានសាខា

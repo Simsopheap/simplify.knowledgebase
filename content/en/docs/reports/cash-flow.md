@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: "Statement of Cash Flow"
+sidebar_label: "Cash Flow"
 description: "Where the cash came from and where it went."
 ---
 

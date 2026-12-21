@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: "AR and AP reports"
+sidebar_label: "AR and AP"
 description: "What customers still owe you, and what you still owe vendors."
 ---
 

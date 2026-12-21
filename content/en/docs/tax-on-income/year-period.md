@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: "Open the tax year"
+sidebar_label: "Open the year"
 description: "Each tax year has one year period, with the TOI exchange rate."
 ---
 

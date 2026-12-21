@@ -1,6 +1,7 @@
 ---
 sidebar_position: 6
 title: "Contacts and lists"
+sidebar_label: "Contacts"
 description: "Vendors, customers, employees and the chart of accounts."
 ---
 

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: "Posting Transaction"
+sidebar_label: "Posting"
 description: "Post the month's purchases, sales and salaries into the general ledger."
 ---
 

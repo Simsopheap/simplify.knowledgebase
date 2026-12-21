@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: "Employees and positions"
+sidebar_label: "Employees"
 description: "The people you pay, their positions and, with Multi-Branch, their branch."
 ---
 

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: "Clear Outstanding (AR/AP)"
+sidebar_label: "Clear AR/AP"
 description: "Mark the bills you paid and the invoices your customers paid."
 ---
 

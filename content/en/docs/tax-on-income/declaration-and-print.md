@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: "Declaration and print"
+sidebar_label: "Declare and print"
 description: "Check the tax, then print or export the return."
 ---
 

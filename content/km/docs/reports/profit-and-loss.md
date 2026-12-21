@@ -1,6 +1,7 @@
 ---
 sidebar_position: 1
 title: "របាយការណ៍លទ្ធផល (P&L)"
+sidebar_label: "លទ្ធផល (P&L)"
 ---
 
 # របាយការណ៍លទ្ធផល (P&L)
