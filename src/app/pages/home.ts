@@ -101,6 +101,27 @@ const MORE: Card[] = [
             <ng-container *ngTemplateOutlet="taxCard; context: { $implicit: t, i: i + 5 }" />
           }
         </div>
+        <!-- Phones and tablets: the taxes as a tag banner, not cards: two rows of pill tags sliding sideways in
+             opposite directions, each row drawn twice so the loop has no gap (styles.css: .hero-ticker) -->
+        <div aria-hidden="true" class="hero-ticker">
+          @for (row of tickerRows; track $index; let odd = $odd) {
+            <div class="hero-ticker-row" [class.hero-ticker-reverse]="odd">
+              <div class="hero-ticker-track">
+                @for (copy of [0, 1]; track copy) {
+                  @for (t of row; track t.name.en) {
+                    <span [class]="'hero-tag tone-' + t.tone" [class.hero-tag-copy]="copy === 1">
+                      <i [class]="'pi ' + t.icon"></i>
+                      {{ t.name[lang.lang()] }}
+                      @if (t.code) {
+                        <small>{{ t.code }}</small>
+                      }
+                    </span>
+                  }
+                }
+              </div>
+            </div>
+          }
+        </div>
       </div>
       <ng-template #taxCard let-t let-i="i">
         <div class="hero-card" [class]="'hero-card tone-' + t.tone" [style.--i]="i">
@@ -237,6 +258,8 @@ export class Home {
     { code: '', icon: 'pi-building', tone: 'cyan', name: { en: 'Accommodation Tax', km: 'អាករស្នាក់នៅ' } },
     { code: 'TOI', icon: 'pi-briefcase', tone: 'teal', yearly: true, name: { en: 'Tax on Income', km: 'ពន្ធលើប្រាក់ចំណូល' } },
   ] as const;
+  /** The same taxes as the two rows of the small-screen tag banner. */
+  protected readonly tickerRows = [this.taxes.slice(0, 5), this.taxes.slice(5)];
 
   protected readonly lang = inject(LangService);
   protected readonly stages = STAGES;

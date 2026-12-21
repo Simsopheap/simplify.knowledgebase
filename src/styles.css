@@ -1018,15 +1018,15 @@
     color: var(--p-text-muted-color);
     font-size: 0.72rem;
   }
-  .hero-card.tone-green { --tone: #65a30d; }
-  .hero-card.tone-blue { --tone: #2563eb; }
-  .hero-card.tone-violet { --tone: #7c3aed; }
-  .hero-card.tone-pink { --tone: #db2777; }
-  .hero-card.tone-orange { --tone: #ea580c; }
-  .hero-card.tone-red { --tone: #dc2626; }
-  .hero-card.tone-amber { --tone: #d97706; }
-  .hero-card.tone-cyan { --tone: #0891b2; }
-  .hero-card.tone-teal { --tone: #0d9488; }
+  :is(.hero-card, .hero-tag).tone-green { --tone: #65a30d; }
+  :is(.hero-card, .hero-tag).tone-blue { --tone: #2563eb; }
+  :is(.hero-card, .hero-tag).tone-violet { --tone: #7c3aed; }
+  :is(.hero-card, .hero-tag).tone-pink { --tone: #db2777; }
+  :is(.hero-card, .hero-tag).tone-orange { --tone: #ea580c; }
+  :is(.hero-card, .hero-tag).tone-red { --tone: #dc2626; }
+  :is(.hero-card, .hero-tag).tone-amber { --tone: #d97706; }
+  :is(.hero-card, .hero-tag).tone-cyan { --tone: #0891b2; }
+  :is(.hero-card, .hero-tag).tone-teal { --tone: #0d9488; }
   .app-dark .hero-card {
     --card-border: var(--p-surface-800);
     --card-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
@@ -1062,8 +1062,85 @@
       mask-image: none;
       animation: none;
     }
-    .hero-cards { display: contents; }
-    .hero-showcase .hero-cards .hero-card:nth-child(n) { margin: 0; width: auto; }
+    .hero-cards { display: none; }
+  }
+
+  /* Phones and tablets: the taxes as a tag banner, two rows of flat pill tags sliding sideways in opposite
+     directions and fading out at both edges. Each row holds its tags twice, so sliding by half loops with no gap.
+     With less motion the banner stands still: two rows of one copy each, swiped sideways by hand. */
+  .hero-ticker {
+    display: none;
+    grid-column: 1 / -1;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  @media (max-width: 1100px) {
+    .hero-ticker { display: grid; }
+  }
+  .hero-ticker-row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .hero-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: hero-ticker 38s linear infinite;
+  }
+  .hero-ticker-reverse .hero-ticker-track {
+    animation-direction: reverse;
+    animation-duration: 32s;
+  }
+  @keyframes hero-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .hero-tag {
+    --tone: var(--p-primary-500);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    /* margin, not the row's gap, so the two copies are exactly the same width */
+    margin-right: 0.5rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tone) 9%, var(--p-content-background));
+    color: color-mix(in srgb, var(--tone) 75%, var(--p-text-color));
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hero-tag i {
+    font-size: 0.75rem;
+  }
+  .hero-tag small {
+    padding-left: 0.4rem;
+    border-left: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    opacity: 0.8;
+  }
+  .app-dark .hero-tag {
+    border-color: color-mix(in srgb, var(--tone) 35%, transparent);
+    background: color-mix(in srgb, var(--tone) 14%, var(--p-content-background));
+    color: color-mix(in srgb, var(--tone) 55%, var(--p-surface-0));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ticker-row {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+      mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+    .hero-ticker-row::-webkit-scrollbar { display: none; }
+    .hero-ticker-track {
+      padding-right: 2rem;
+      animation: none;
+    }
+    .hero-tag-copy { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-tech, .hero-laptop { animation: none; }
