@@ -54,7 +54,7 @@
             ],
             "server": "src/main.server.ts",
             "outputMode": "static",
-            "baseHref": "/simplify_knowledge_base/"
+            "baseHref": "/simplify.knowledgebase/"
           },
           "configurations": {
             "production": {

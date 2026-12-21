@@ -219,7 +219,7 @@ export class DocPage {
     if (!this.browser || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = (e.target as HTMLElement).closest('a');
     if (!a || !this.el.nativeElement.contains(a) || a.target === '_blank') return;
-    // routerLink links have an absolute href (/simplify_knowledge_base/...): the router already handles them
+    // routerLink links have an absolute href (/simplify.knowledgebase/...): the router already handles them
     const href = a.getAttribute('href');
     if (!href || /^(https?:|mailto:|\/|#)/.test(href)) return;
     e.preventDefault();

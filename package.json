@@ -1,5 +1,5 @@
 {
-  "name": "simplify-knowledge-base",
+  "name": "simplify.knowledgebase",
   "version": "0.0.0",
   "scripts": {
     "content": "node scripts/build-content.mjs",
