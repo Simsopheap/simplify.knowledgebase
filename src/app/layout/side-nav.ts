@@ -36,6 +36,9 @@ import { NavSection } from '../content/types';
                 (click)="open(s); picked.emit()"
                 [class]="itemClass(s.route) + ' flex flex-1 items-center gap-2.5 py-2 pr-3 pl-3'"
               >
+                @if (s.route === current()) {
+                  <span class="nav-pill" aria-hidden="true"></span>
+                }
                 <span [class]="'kb-icon kb-icon-' + s.icon"></span>
                 <span>{{ s.title }}</span>
               </a>
@@ -47,7 +50,11 @@ import { NavSection } from '../content/types';
                   <ul class="tree m-0 mt-1 mb-1.5 ml-[2.05rem] list-none p-0">
                     @for (item of s.items; track item.route) {
                       <li class="tree-item">
-                        <a [routerLink]="'/' + item.route" (click)="picked.emit()" [class]="itemClass(item.route, true) + ' block py-[0.4375rem] pr-3 pl-3'">{{ item.title }}</a>
+                        <a [routerLink]="'/' + item.route" (click)="picked.emit()" [class]="itemClass(item.route, true) + ' block py-[0.4375rem] pr-3 pl-3'"
+                          >@if (item.route === current()) {
+                            <span class="nav-pill" aria-hidden="true"></span>
+                          }{{ item.title }}</a
+                        >
                       </li>
                     }
                   </ul>
@@ -87,8 +94,8 @@ export class SideNav {
 
   protected itemClass(route: string | null, sub = false): string {
     const active = route === this.current();
-    const base = 'relative rounded-lg no-underline transition-colors leading-snug ';
-    // the open page: a soft green pill, green text and icon (.nav-active)
+    const base = 'relative isolate rounded-lg no-underline transition-colors leading-snug ';
+    // the open page: a soft green pill (.nav-pill, a span of its own so it can slide), green text and icon (.nav-active)
     if (active) return base + 'nav-active font-semibold';
     return base + (sub ? 'text-muted-color hover:text-color ' : 'font-medium text-color ') + 'hover:bg-surface-50 dark:hover:bg-surface-800/60';
   }

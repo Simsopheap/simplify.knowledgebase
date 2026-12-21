@@ -1201,14 +1201,23 @@
 
   /* Guide menu: the open page. A soft green pill with green text and icon (no side bar) */
   .nav-active {
-    background: color-mix(in srgb, var(--p-primary-500) 12%, transparent);
     color: var(--p-primary-700);
+  }
+  /* the open page's pill: behind the link's text (the link is isolate) */
+  .nav-pill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--p-primary-500) 12%, transparent);
+  }
+  .app-dark .nav-pill {
+    background: color-mix(in srgb, var(--p-primary-400) 16%, transparent);
   }
   .nav-active .kb-icon {
     color: var(--p-primary-600);
   }
   .app-dark .nav-active {
-    background: color-mix(in srgb, var(--p-primary-400) 16%, transparent);
     color: var(--p-primary-300);
   }
   .app-dark .nav-active .kb-icon {
@@ -1579,6 +1588,32 @@
   }
 }
 
+/* VIEW TRANSITIONS (router): a new page cross-fades; on wide screens the menu's green pill slides from the old item
+   to the new one (one name only: the phone drawer closes on a click, so its pill does not slide). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+@media (min-width: 64rem) {
+  aside .nav-pill {
+    view-transition-name: nav-pill;
+  }
+}
+::view-transition-group(nav-pill) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(nav-pill),
+::view-transition-new(nav-pill) {
+  animation: none;
+  mix-blend-mode: normal;
+  height: 100%;
+}
+::view-transition-old(nav-pill) {
+  display: none;
+}
+
 /* Less motion when the device asks for it */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1589,6 +1624,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
