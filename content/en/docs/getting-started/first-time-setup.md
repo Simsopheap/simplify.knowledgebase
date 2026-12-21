@@ -28,7 +28,7 @@ You need the **Admin** role, or a role that may change settings.
 6. **VAT + WHT** (*Settings > Preference > Purchase*): turn this on if a bill can have both VAT and withholding tax.
 7. **Rounding before import** (*Settings > Preference > General*): how amounts are rounded.
 8. **Template Import** (*Settings > Template Import*): every Excel template in one place, if you will import your data.
-9. **Config Account** (*Accounting > Config Account*): only if you use Prepare Posting. See
+9. **Config Account** (*Accounting > Config Account*): only if you use Bookkeeping. See
    [Config Account](../prepare-posting/config-account.md).
 
 :::tip[No need to type exchange rates]

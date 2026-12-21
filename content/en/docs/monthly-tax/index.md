@@ -19,4 +19,4 @@ Every month you do the same five steps. They live in **Business > Monthly Tax**,
 
 Have a lot of data in Excel? See [Import from Excel](./import-from-excel.md).
 
-When the month is filed, go on to [Prepare Posting](../prepare-posting/index.md).
+When the month is filed, go on to [Bookkeeping](../prepare-posting/index.md).

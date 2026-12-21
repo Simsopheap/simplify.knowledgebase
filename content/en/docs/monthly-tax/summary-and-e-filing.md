@@ -35,7 +35,7 @@ only.
 
 When the month is filed with the GDT:
 
-1. If you use the books, go to [Prepare Posting](../prepare-posting/index.md).
+1. If you use the books, go to [Bookkeeping](../prepare-posting/index.md).
 2. Lock the month so nobody changes it by mistake: see [Check and lock](../prepare-posting/check-and-lock.md).
 
 ## Common problems

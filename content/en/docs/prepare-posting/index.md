@@ -1,12 +1,12 @@
 ---
 sidebar_position: 3
-title: "Prepare Posting"
+title: "Bookkeeping"
 description: "Post the month into the books, clear what is paid, check the reports, then lock the month."
 ---
 
-# Prepare Posting
+# Bookkeeping
 
-After the month is filed, Prepare Posting turns it into your books: the general ledger, the reports and, at year end,
+After the month is filed, Bookkeeping turns it into your books: the general ledger, the reports and, at year end,
 the [Tax on Income](../tax-on-income/index.md) return. It lives in the **Accounting** menu.
 
 1. [Config Account](./config-account.md): pick the accounts each transaction posts to. *Once.*

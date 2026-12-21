@@ -137,7 +137,7 @@ const MORE: Card[] = [
                     <circle cx="81" cy="39" r="5" /><path class="sm-check" d="M78.5 39l2 2 3.5-4" pathLength="1" />
                   }
                   @case (2) {
-                    <!-- Prepare Posting: entries slide into the ledger, its rows fill, then the month is locked -->
+                    <!-- Bookkeeping: entries slide into the ledger, its rows fill, then the month is locked -->
                     @for (e of [0, 1, 2]; track e) {
                       <path class="sm-entry" [attr.d]="'M2 ' + (17 + e * 11) + 'h14'" [style.--d]="e" />
                     }

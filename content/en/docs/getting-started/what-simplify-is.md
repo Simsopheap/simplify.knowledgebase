@@ -17,7 +17,7 @@ what you enter once for the monthly tax return is used again for your books and 
 | Stage | When | What you do |
 |---|---|---|
 | [Monthly Tax](../monthly-tax/index.md) | Every month | Open the month, enter its purchases, sales and salaries, then file the monthly return with the GDT. |
-| [Prepare Posting](../prepare-posting/index.md) | Every month, after filing | Post the month into the books, clear what is paid, check the reports, then lock the month. |
+| [Bookkeeping](../prepare-posting/index.md) | Every month, after filing | Post the month into the books, clear what is paid, check the reports, then lock the month. |
 | [Tax on Income](../tax-on-income/index.md) | Once a year | Fill the yearly Tax on Income (TOI) return from the year's books, step by step. |
 
 The [Home page](./home-page-and-workflow-guide.md) shows these three stages as a guide you can click through.

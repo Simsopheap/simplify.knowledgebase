@@ -22,7 +22,7 @@ Simplify opens on the **Home page**. Come back to it any time: click the logo, s
 
 ## The Workflow Guide
 
-The guide shows the three stages of the work, one tab each: **Monthly Tax**, **Prepare Posting** and **Tax on Income
+The guide shows the three stages of the work, one tab each: **Monthly Tax**, **Bookkeeping** and **Tax on Income
 (TOI)**. Each tab has numbered cards in the order the work is done. Click a card to open its page.
 
 Some cards have a small "Need ...?" link next to them, for example **Import, or a new vendor?** next to Purchase.
