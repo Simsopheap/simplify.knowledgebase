@@ -1309,6 +1309,9 @@
   }
 
   /* Guide menu: the open page. A soft green pill with green text and icon (no side bar) */
+  aside a.rounded-lg:active {
+    background: color-mix(in srgb, var(--p-primary-500) 8%, transparent);
+  }
   .nav-active {
     color: var(--p-primary-700);
   }
@@ -1319,6 +1322,15 @@
     z-index: -1;
     border-radius: inherit;
     background: color-mix(in srgb, var(--p-primary-500) 12%, transparent);
+    /* the new item's pill grows in from its left edge, quick and short (no slide across the menu) */
+    transform-origin: left center;
+    animation: nav-pill-in 180ms var(--ease-out-soft) both;
+  }
+  @keyframes nav-pill-in {
+    from {
+      opacity: 0;
+      transform: scaleX(0.85);
+    }
   }
   .app-dark .nav-pill {
     background: color-mix(in srgb, var(--p-primary-400) 16%, transparent);
@@ -1697,30 +1709,16 @@
   }
 }
 
-/* VIEW TRANSITIONS (router): a new page cross-fades; on wide screens the menu's green pill slides from the old item
-   to the new one (one name only: the phone drawer closes on a click, so its pill does not slide). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 200ms;
-  animation-timing-function: var(--ease-out-soft);
+/* PAGE CHANGE: the new page fades in and rises a little, inside the scrolling area only (the menu and top bar
+   stay still). A plain animation, not a view transition: a view transition draws above the whole window. */
+@utility page-in {
+  animation: page-in 340ms var(--ease-out-soft) both;
 }
-@media (min-width: 64rem) {
-  aside .nav-pill {
-    view-transition-name: nav-pill;
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-}
-::view-transition-group(nav-pill) {
-  animation-duration: 280ms;
-  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
-}
-::view-transition-old(nav-pill),
-::view-transition-new(nav-pill) {
-  animation: none;
-  mix-blend-mode: normal;
-  height: 100%;
-}
-::view-transition-old(nav-pill) {
-  display: none;
 }
 
 /* Less motion when the device asks for it */
@@ -1733,11 +1731,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
   }
 }
 

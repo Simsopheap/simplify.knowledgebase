@@ -28,10 +28,11 @@ import { DateChip } from './date-chip';
   imports: [RouterLink, DateChip],
   host: { '(click)': 'onClick($event)' },
   template: `
-    @if (page(); as p) {
+    <!-- @for (not @if): a new page builds afresh, so its .page-in motion plays on every page change -->
+    @for (p of pages(); track p) {
       <!-- a guide page: the text and "On this page"; a release note: the same centred width as the What's new list -->
-      <div [class]="p.kind === 'post' ? 'mx-auto max-w-4xl px-4 py-10 sm:px-8' : 'mx-auto flex max-w-[88rem] gap-10 px-4 py-6 sm:px-8 lg:py-8'">
-        <article [class]="(p.kind === 'post' ? 'min-w-0' : 'min-w-0 max-w-5xl flex-1') + ' animate-fade-in'">
+      <div [class]="p.kind === 'post' ? 'page-in mx-auto max-w-4xl px-4 py-10 sm:px-8' : 'page-in mx-auto flex max-w-[88rem] gap-10 px-4 py-6 sm:px-8 lg:py-8'">
+        <article [class]="(p.kind === 'post' ? 'min-w-0' : 'min-w-0 max-w-5xl flex-1')">
           @if (p.kind === 'doc') {
             <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted-color" aria-label="Breadcrumb">
               <a [routerLink]="lang.link('')" class="flex items-center text-muted-color no-underline hover:text-color" [attr.aria-label]="lang.t('home')"><i class="pi pi-home text-sm"></i></a>
@@ -131,6 +132,7 @@ export class DocPage {
 
   protected readonly page = toSignal(inject(ActivatedRoute).data.pipe(map((d) => d['page'] as PageData)));
   // Our own html, made at build time from our Markdown
+  protected readonly pages = computed(() => { const p = this.page(); return p ? [p] : []; });
   protected readonly html = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.page()?.html ?? ''));
 
   /** "On this page": the section being read, and where its pointer sits. */

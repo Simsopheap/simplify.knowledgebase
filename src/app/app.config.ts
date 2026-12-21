@@ -1,6 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
@@ -39,8 +39,6 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       // the window does not scroll (only #main does): the router only sends Scroll events, App moves #main
       withInMemoryScrolling({ anchorScrolling: 'disabled', scrollPositionRestoration: 'disabled' }),
-      // a new page cross-fades, and the menu's green pill slides to the new item (styles.css: View transitions)
-      withViewTransitions({ skipInitialTransition: true }),
     ),
     provideClientHydration(withEventReplay()),
     providePrimeNG({

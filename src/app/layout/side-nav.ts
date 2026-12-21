@@ -95,7 +95,7 @@ export class SideNav {
   protected itemClass(route: string | null, sub = false): string {
     const active = route === this.current();
     const base = 'relative isolate rounded-lg no-underline transition-colors leading-snug ';
-    // the open page: a soft green pill (.nav-pill, a span of its own so it can slide), green text and icon (.nav-active)
+    // the open page: a soft green pill (.nav-pill, a span of its own so it can grow in), green text and icon (.nav-active)
     if (active) return base + 'nav-active font-semibold';
     return base + (sub ? 'text-muted-color hover:text-color ' : 'font-medium text-color ') + 'hover:bg-surface-50 dark:hover:bg-surface-800/60';
   }
