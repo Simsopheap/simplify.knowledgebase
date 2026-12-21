@@ -19,7 +19,7 @@ import { ShotViewer } from './layout/shot-viewer';
   host: { class: 'flex h-dvh flex-col overflow-hidden' },
   template: `
     <app-topbar class="shrink-0" (menu)="drawer.set(true)" />
-    <p-drawer [visible]="drawer()" (visibleChange)="drawer.set($event)" [header]="lang.t('guide')" styleClass="!w-80 !max-w-[85vw]">
+    <p-drawer [visible]="drawer()" (visibleChange)="drawer.set($event)" [header]="lang.t('guide')" styleClass="kb-drawer !w-72 !max-w-[85vw]">
       <app-side-nav (picked)="drawer.set(false)" />
     </p-drawer>
     <main #main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-y-auto outline-none">

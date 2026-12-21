@@ -1543,6 +1543,42 @@
   overflow: hidden;
 }
 
+/* Guide menu: a section's sub-pages slide open and closed (height and fade together) */
+@layer components {
+  .nav-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 220ms cubic-bezier(0.2, 0, 0, 1),
+      opacity 180ms ease-out;
+  }
+  .nav-collapse.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* Phone menu (drawer): a slim header (a small title and close button, a thin line under it) and no padding round
+   the menu, so the menu's own spacing is the only gap on the left and right. */
+@layer components {
+  .kb-drawer .p-drawer-header {
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-bottom: 1px solid var(--p-content-border-color);
+  }
+  .kb-drawer .p-drawer-title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .kb-drawer .p-drawer-close-button {
+    width: 2rem;
+    height: 2rem;
+  }
+  .kb-drawer .p-drawer-content {
+    padding: 0;
+  }
+}
+
 /* Less motion when the device asks for it */
 @media (prefers-reduced-motion: reduce) {
   *,

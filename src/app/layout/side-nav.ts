@@ -26,7 +26,7 @@ import { NavSection } from '../content/types';
                   [attr.aria-expanded]="isOpen(s)"
                   (click)="toggle(s)"
                 >
-                  <i class="pi pi-caret-right text-[0.7rem] transition-transform duration-150" [class.rotate-90]="isOpen(s)"></i>
+                  <i class="pi pi-caret-right text-[0.7rem] transition-transform duration-200 ease-out" [class.rotate-90]="isOpen(s)"></i>
                 </button>
               } @else {
                 <span class="w-6 shrink-0"></span>
@@ -40,14 +40,19 @@ import { NavSection } from '../content/types';
                 <span>{{ s.title }}</span>
               </a>
             </div>
-            @if (s.items.length && isOpen(s)) {
-              <ul class="tree m-0 mt-1 mb-1.5 ml-[2.05rem] list-none p-0">
-                @for (item of s.items; track item.route) {
-                  <li class="tree-item">
-                    <a [routerLink]="'/' + item.route" (click)="picked.emit()" [class]="itemClass(item.route, true) + ' block py-[0.4375rem] pr-3 pl-3'">{{ item.title }}</a>
-                  </li>
-                }
-              </ul>
+            @if (s.items.length) {
+              <!-- open / close slides smoothly (.nav-collapse); a closed list is inert, so Tab skips its links -->
+              <div class="nav-collapse" [class.open]="isOpen(s)" [attr.inert]="isOpen(s) ? null : ''">
+                <div class="min-h-0 overflow-hidden">
+                  <ul class="tree m-0 mt-1 mb-1.5 ml-[2.05rem] list-none p-0">
+                    @for (item of s.items; track item.route) {
+                      <li class="tree-item">
+                        <a [routerLink]="'/' + item.route" (click)="picked.emit()" [class]="itemClass(item.route, true) + ' block py-[0.4375rem] pr-3 pl-3'">{{ item.title }}</a>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
             }
           </li>
         }
