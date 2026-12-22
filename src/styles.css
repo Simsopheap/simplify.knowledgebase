@@ -1822,17 +1822,23 @@
 /* Phone menu (drawer): a slim header (a small title and close button, a thin line under it) and no padding round
    the menu, so the menu's own spacing is the only gap on the left and right. */
 @layer components {
+  /* The phone menu's header: the top bar's height (h-15), the title and the close button centred in it, the button
+     clear of the edge and the line under it. PrimeNG's own button size (40px) won over the plain rule, so !important. */
   .kb-drawer .p-drawer-header {
-    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    height: 3.75rem;
+    padding: 0 0.75rem 0 1rem;
     border-bottom: 1px solid var(--p-content-border-color);
   }
   .kb-drawer .p-drawer-title {
     font-size: 1rem;
     font-weight: 600;
   }
-  .kb-drawer .p-drawer-close-button {
-    width: 2rem;
-    height: 2rem;
+  .kb-drawer .p-drawer-header .p-button {
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    flex: none;
   }
   .kb-drawer .p-drawer-content {
     padding: 0;
