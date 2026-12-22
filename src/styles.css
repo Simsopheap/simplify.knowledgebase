@@ -918,17 +918,22 @@
     stroke: currentColor;
     stroke-width: 2.5;
     stroke-linecap: round;
-    stroke-dasharray: 10 90;
-    stroke-dashoffset: 100;
+    /* One dash, with a gap longer than the whole path (pathLength 100), so only one pulse is ever on a trace:
+       it comes in before the start and leaves past the end, with no second dash appearing or jumping back */
+    stroke-dasharray: 12 200;
+    stroke-dashoffset: 12;
     /* No drop-shadow glow: a filter on a moving stroke repainted the whole hero each frame */
     animation: hero-tech-pulse 4.5s linear infinite;
   }
   .hero-tech-pulses path:nth-child(2) { animation-delay: -1.2s; animation-duration: 5.5s; }
   .hero-tech-pulses path:nth-child(3) { animation-delay: -2.6s; animation-duration: 5s; }
   .hero-tech-pulses path:nth-child(4) { animation-delay: -3.4s; animation-duration: 6s; }
+  /* Travels the whole trace at an even speed and fades in and out at the ends, so the loop has no visible seam */
   @keyframes hero-tech-pulse {
-    from { stroke-dashoffset: 100; }
-    to { stroke-dashoffset: -10; }
+    0% { stroke-dashoffset: 12; opacity: 0; }
+    10% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { stroke-dashoffset: -100; opacity: 0; }
   }
   .hero-tech-nodes circle,
   .hero-tech-nodes rect {
@@ -939,7 +944,7 @@
   }
   .hero-tech-nodes rect { fill: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-content-background)); }
   .app-dark .hero-tech-lines path { stroke-opacity: 0.16; }
-  .app-dark .hero-tech-pulses path { opacity: 0.55; filter: none; }
+  .app-dark .hero-tech-pulses path { stroke-opacity: 0.55; filter: none; }
   .app-dark .hero-tech-nodes circle,
   .app-dark .hero-tech-nodes rect { stroke-opacity: 0.3; }
   .app-dark .hero-tech {
