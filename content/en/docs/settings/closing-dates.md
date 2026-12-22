@@ -11,7 +11,11 @@ deleted or voided. Reports still show everything.
 
 Open *Settings > Preference > Closing Transactions*. Nothing is closed until an Admin sets a date.
 
+![Settings > Preference > Closing Transactions: the numbers are the order to click](shot:closing-dates)
+
 ## Set the closing date
+
+![Edit: Closed up to and the automatic monthly close](shot:closing-edit)
 
 1. Click the pencil on the row (**Edit**).
 2. Set **Closed up to** (a month end).
@@ -37,6 +41,8 @@ One table lists every branch with its closing date and its automatic close. Each
 ## Reopen a month
 
 To fix a closed month, an Admin opens it again for a while:
+
+![Reopen a month: the month, how long it stays open and the reason](shot:closing-reopen)
 
 1. Under **Reopened months**, click **Reopen a month**.
 2. Pick the **Month**, the time it stays open (**Open until**) and a **Reason**.
