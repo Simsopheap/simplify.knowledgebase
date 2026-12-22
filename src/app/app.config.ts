@@ -26,7 +26,25 @@ const Simplify = definePreset(Aura, {
     },
     colorScheme: {
       light: { primary: { color: '{primary.600}', contrastColor: '#ffffff', hoverColor: '{primary.700}', activeColor: '{primary.800}' } },
-      dark: { primary: { color: '{primary.400}', contrastColor: '{surface.950}', hoverColor: '{primary.300}', activeColor: '{primary.200}' } },
+      // Dark surfaces in Telegram's Night blue-grey (user, 2026-12-22): page #17212b, deepest #0e1621, panels #242f3d,
+      // muted text #708499
+      dark: {
+        surface: {
+          0: '#ffffff',
+          50: '#f5f7f9',
+          100: '#e4ebf1',
+          200: '#c6d2dd',
+          300: '#a3b3c2',
+          400: '#8596a7',
+          500: '#708499',
+          600: '#4e6073',
+          700: '#344456',
+          800: '#242f3d',
+          900: '#17212b',
+          950: '#0e1621',
+        },
+        primary: { color: '{primary.400}', contrastColor: '{surface.950}', hoverColor: '{primary.300}', activeColor: '{primary.200}' },
+      },
     },
   },
 });

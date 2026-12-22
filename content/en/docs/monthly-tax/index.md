@@ -16,6 +16,8 @@ Every month you do the same five steps. They live in **Business > Monthly Tax**,
 3. [Sales](./sales.md): invoices to customers, with VAT output. *Optional:* only if you sell.
 4. [Salaries](./salaries.md): tax on salary and fringe benefits. *Optional:* only if you pay staff.
 5. [Summary and E-Filing](./summary-and-e-filing.md): check the tax to pay, then make the file for the GDT.
+   [Summary Report](./summary-report.md) explains every tax and the VAT of the month; [Desktop App](./desktop-app.md)
+   makes the files for the GDT Desktop Application.
 
 Have a lot of data in Excel? See [Import from Excel](./import-from-excel.md).
 

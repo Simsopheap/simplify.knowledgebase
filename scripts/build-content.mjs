@@ -219,6 +219,11 @@ const loaders = [];
 const prerender = [];
 let pageCount = 0;
 
+// English name of each search entry, by route without the language and anchor/section number: the Khmer
+// results show it after the Khmer name ("Khmer · English"), and English words find them (en is built first)
+const enNames = new Map();
+const enKey = (route, i) => route.replace(/^km\//, '') + '#' + i;
+
 for (const lang of LANGS) {
   const sections = loadDocs(lang);
   const posts = loadBlog(lang);
@@ -262,7 +267,10 @@ for (const lang of LANGS) {
       prev: order[i - 1] ? { title: order[i - 1].title, route: order[i - 1].route } : null,
       next: order[i + 1] ? { title: order[i + 1].title, route: order[i + 1].route } : null,
     });
-    for (const s of p.sections) {
+    p.sections.forEach((s, si) => {
+      const name = s.heading || p.title;
+      if (lang === DEFAULT_LANG) enNames.set(enKey(p.route, si), name);
+      const en = lang === DEFAULT_LANG ? '' : enNames.get(enKey(p.route, si)) || '';
       searchDocs.push({
         id: p.route + (s.anchor ? '#' + s.anchor : ''),
         route: p.route,
@@ -270,19 +278,22 @@ for (const lang of LANGS) {
         title: p.title,
         heading: s.heading,
         section: section?.index?.title || '',
+        en: en && en !== name ? en : '',
         text: s.text,
       });
-    }
+    });
   });
   for (const p of posts) {
+    if (lang === DEFAULT_LANG) enNames.set(enKey(p.route, 0), p.title);
+    const en = lang === DEFAULT_LANG ? '' : enNames.get(enKey(p.route, 0)) || '';
     writePage(p.route, { kind: 'post', route: p.route, title: p.title, description: p.description, date: p.date, html: p.html, toc: p.toc, fallback: p.fallback, section: null, prev: null, next: null });
-    searchDocs.push({ id: p.route, route: p.route, anchor: '', title: p.title, heading: '', section: "What's new", text: p.sections.map((s) => s.text).join(' ') });
+    searchDocs.push({ id: p.route, route: p.route, anchor: '', title: p.title, heading: '', section: "What's new", en: en && en !== p.title ? en : '', text: p.sections.map((s) => s.text).join(' ') });
   }
 
   // search index (the app loads it on the first search, with the same options and tokenizer)
   const ms = new MiniSearch({
-    fields: ['title', 'heading', 'text'],
-    storeFields: ['route', 'anchor', 'title', 'heading', 'section'],
+    fields: ['title', 'heading', 'en', 'text'],
+    storeFields: ['route', 'anchor', 'title', 'heading', 'section', 'en'],
     tokenize: (t) => tokenize(t, lang),
   });
   ms.addAll(searchDocs);

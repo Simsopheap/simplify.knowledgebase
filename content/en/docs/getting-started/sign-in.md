@@ -7,21 +7,43 @@ description: "Sign in, pick the business you work on, and fill in a new business
 
 # Sign in and choose your business
 
-![My Account: pick the business to work on](shot:business-switch)
-
 ## Sign in
 
-1. Open Simplify in your browser.
-2. Sign in with your username or email and your password.
+![Sign in: email and password, or a passkey, Google or Apple](shot:sign-in)
+
+1. Open Simplify in your browser. The sign-in page is the same for every Localize app, so it may name another one
+   (such as Localize Book): your account is the same.
+2. Enter your **Email address** and **Password**, then click **Sign in**. Or sign in with a passkey, Google or Apple.
+
+- **Forgot password?** helps you set a new password.
+- The box at the top right changes the language of the page: English or Khmer.
+- No account yet? Click **Sign up** (the page offers a 30-day free trial).
 
 ## Choose your business
 
-One account can work on several businesses. The business you are working on is shown at the top of the app, and
-everything you enter goes into that business.
+After you sign in, **My Businesses** lists every business your account works on. One account can work on several
+businesses.
 
-- To see your businesses, open **Business > Manage**. Here you can also create a business, renew or upgrade its
-  subscription.
-- To switch, pick another business. Simplify then shows that business's data only.
+![My Businesses: Go To Business opens the business](shot:my-businesses)
+
+1. Find the business: type its name in **Search**.
+2. Click **Go To Business**.
+
+Here you can also **Add Business**, and **Pay Now** to pay for a business's subscription. **My Subscriptions** lists
+your plans.
+
+## Switch business
+
+The business you are working on is shown at the top of the app, and everything you enter goes into that business. To
+work on another one:
+
+1. Click the business name at the top of the app: **My Account** opens.
+2. Under **My Businesses**, type the business's name in the search box.
+3. Click the business. Simplify then shows that business's data only.
+
+**Manage** opens **My Businesses** again.
+
+![My Account: pick the business to work on](shot:business-switch)
 
 ## A new business: Business Information
 

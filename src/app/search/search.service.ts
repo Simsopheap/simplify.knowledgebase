@@ -8,6 +8,8 @@ export interface SearchHit {
   title: string;
   heading: string;
   section: string;
+  /** Khmer index only: the English name of the same page or topic (empty when the same) */
+  en: string;
 }
 
 /** Same as tokenize() in scripts/build-content.mjs: Intl.Segmenter splits Khmer (no spaces) into its words. */
@@ -32,8 +34,8 @@ export class SearchService {
         .then((r) => r.text())
         .then((json) =>
           MiniSearch.loadJSON<SearchHit>(json, {
-            fields: ['title', 'heading', 'text'],
-            storeFields: ['route', 'anchor', 'title', 'heading', 'section'],
+            fields: ['title', 'heading', 'en', 'text'],
+            storeFields: ['route', 'anchor', 'title', 'heading', 'section', 'en'],
             tokenize: (t) => tokenize(t, lang),
           }),
         );
@@ -52,7 +54,7 @@ export class SearchService {
     if (!q) return [];
     const ms = await this.index(lang);
     const options = {
-      boost: { title: 3, heading: 2 },
+      boost: { title: 3, heading: 2, en: 2 },
       prefix: true,
       fuzzy: (term: string) => (term.length > 4 ? 0.2 : false),
       tokenize: (t: string) => tokenize(t, lang),
@@ -70,7 +72,7 @@ export class SearchService {
       return stem && tokenize(t, lang).some((w) => w.startsWith(stem)) ? 1 : 0;
     };
     hits = hits
-      .map((h, i) => ({ h, i, top: rank(String(h['heading'] || h['title'])) }))
+      .map((h, i) => ({ h, i, top: Math.max(rank(String(h['heading'] || h['title'])), rank(String(h['en'] || ''))) }))
       .sort((a, b) => b.top - a.top || a.i - b.i)
       .map((x) => x.h);
     return hits.slice(0, limit).map((h) => ({
@@ -79,6 +81,7 @@ export class SearchService {
       title: h['title'],
       heading: h['heading'],
       section: h['section'],
+      en: h['en'] || '',
     }));
   }
 }

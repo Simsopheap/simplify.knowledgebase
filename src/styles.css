@@ -693,13 +693,117 @@
     transform: translate(-4px, -3px);
   }
 
+  /* NOT FOUND (not-found.ts): fills the area under the top bar, everything in the middle */
+  .nf {
+    position: relative;
+    display: flex;
+    min-height: 100%;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .nf-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--p-primary-500) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--p-primary-500) 10%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 75%);
+    pointer-events: none;
+  }
+  .nf-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(40rem, 90vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-primary-400) 22%, transparent), transparent);
+    pointer-events: none;
+  }
+  .app-dark .nf-glow { background: radial-gradient(closest-side, color-mix(in srgb, #5288c1 18%, transparent), transparent); }
+  .nf-body { position: relative; }
+  .nf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--p-primary-500) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--p-primary-500) 8%, var(--p-content-background));
+    color: var(--p-primary-color);
+    font: 600 0.72rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: 0.12em;
+  }
+  .nf-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
+    animation: nf-blink 1.6s ease-in-out infinite;
+  }
+  @keyframes nf-blink { 50% { opacity: 0.3; } }
+  /* The big 404: the brand gradient in the letters, and a soft white light that sweeps through them now and then
+     (a second background layer, clipped to the text like the gradient, so the shine stays inside the letters) */
+  .nf-code {
+    --nf-shine: rgb(255 255 255 / 0.4);
+    margin: 0.75rem 0 0.25rem;
+    font-size: clamp(6rem, 22vw, 11rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    background-image:
+      linear-gradient(105deg, transparent 42%, var(--nf-shine) 50%, transparent 58%),
+      linear-gradient(135deg, var(--p-primary-400), var(--p-primary-700) 55%, #0d9488);
+    background-size: 300% 100%, 100% 100%;
+    background-position: 130% 0, 0 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--p-primary-500) 25%, transparent));
+    animation: nf-shine 8s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite;
+  }
+  .app-dark .nf-code {
+    --nf-shine: rgb(255 255 255 / 0.3);
+    background-image:
+      linear-gradient(105deg, transparent 42%, var(--nf-shine) 50%, transparent 58%),
+      linear-gradient(135deg, var(--p-primary-200), var(--p-primary-400) 50%, #6ab3f3);
+    filter: drop-shadow(0 0 28px color-mix(in srgb, var(--p-primary-400) 30%, transparent));
+  }
+  /* Faint and rare (user: minimize it): the sweep takes the first 30% of an 8 s loop, then the letters rest */
+  @keyframes nf-shine {
+    0% { background-position: 130% 0, 0 0; }
+    30%, 100% { background-position: -30% 0, 0 0; }
+  }
+  /* Buttons: small rounded pills that lift a little on hover */
+  .nf .nf-btn {
+    border-radius: 999px;
+    transition: translate 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  .nf .nf-btn:hover {
+    translate: 0 -1px;
+    box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--p-primary-500) 70%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nf-dot, .nf-code { animation: none; }
+    .nf .nf-btn:hover { translate: none; }
+  }
+
   /* Hero background: a soft mesh of brand colours (green top left, teal top right, lime at the bottom) over a pale
      green that fades into the page, drifting slowly. Replaces the flat green-to-white gradient that read as washed out. */
   .hero-bg {
     background: linear-gradient(180deg, color-mix(in srgb, var(--p-primary-100) 70%, var(--p-content-background)), var(--p-content-background));
   }
+  /* Dark: Telegram Night, the deepest blue-grey at the top into the page colour (not the olive primary-950 wash) */
   .app-dark .hero-bg {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--p-primary-950) 70%, var(--p-surface-950)), var(--p-content-background));
+    background: linear-gradient(180deg, var(--p-surface-950), var(--p-content-background) 90%);
   }
   .hero-glow {
     position: absolute;
@@ -717,14 +821,16 @@
   }
   .app-dark .hero-glow {
     background:
-      radial-gradient(38% 50% at 12% 18%, color-mix(in srgb, var(--p-primary-700) 35%, transparent), transparent 70%),
-      radial-gradient(34% 48% at 88% 22%, color-mix(in srgb, #0f766e 35%, transparent), transparent 70%),
-      radial-gradient(50% 40% at 50% 65%, color-mix(in srgb, var(--p-primary-900) 50%, transparent), transparent 70%);
+      radial-gradient(38% 50% at 12% 18%, color-mix(in srgb, #2b5278 45%, transparent), transparent 70%),
+      radial-gradient(34% 48% at 88% 22%, color-mix(in srgb, #5288c1 22%, transparent), transparent 70%),
+      radial-gradient(50% 40% at 50% 70%, color-mix(in srgb, var(--p-primary-600) 8%, transparent), transparent 70%);
   }
   /* Title in a gradient from the text colour to brand green. Padding keeps Khmer vowels above and subscripts below
      inside the box, so the clipped gradient paints them. */
   .hero-title {
-    padding-block: 0.15em;
+    /* Khmer subscripts (e.g. the ញ under ខ in ខ្ញុំ) hang far below the line: more room at the bottom, or the
+       clipped gradient leaves them unpainted */
+    padding-block: 0.2em 0.4em;
     background: linear-gradient(115deg, var(--p-text-color) 35%, var(--p-primary-700) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -770,8 +876,9 @@
     mask-image: radial-gradient(closest-side, #000 50%, transparent);
     pointer-events: none;
   }
+  /* Dark: no patch of colour behind the title (user, 2026-12-22) */
   .app-dark .hero-text::before {
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--p-primary-950) 75%, transparent) 35%, transparent);
+    display: none;
   }
   .hero-cards {
     position: relative;
@@ -873,8 +980,8 @@
   }
   .app-dark .hero-laptop-base { background: linear-gradient(#5b6068, #3f434a 60%, #2c2f34); box-shadow: 0 1px 0 #6d727a inset; }
   .app-dark .hero-laptop-base::before { background: linear-gradient(#2f3237, #474b52); }
-  .app-dark .hero-laptop { --laptop-opacity: 0.35; }
-  .app-dark .hero-laptop-screen img { filter: brightness(0.7) saturate(0.85); }
+  .app-dark .hero-laptop { --laptop-opacity: 0.28; }
+  .app-dark .hero-laptop-screen img { filter: brightness(0.6) saturate(0.7); }
 
   /* Tech pattern behind the title: a fine grid plus circuit traces, nodes and data pulses (home.ts: .hero-tech).
      Fades out towards the middle (where the words are) and the edges. */
@@ -1032,14 +1139,27 @@
   :is(.hero-card, .hero-tag).tone-amber { --tone: #d97706; }
   :is(.hero-card, .hero-tag).tone-cyan { --tone: #0891b2; }
   :is(.hero-card, .hero-tag).tone-teal { --tone: #0d9488; }
+  /* Dark cards: a lifted surface with a hint of the tax's colour, a light top edge, and brighter (400) tones */
   .app-dark .hero-card {
-    --card-border: var(--p-surface-800);
-    --card-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
-    background: color-mix(in srgb, var(--p-surface-900) 94%, transparent);
+    --card-border: color-mix(in srgb, var(--tone) 22%, var(--p-surface-700));
+    --card-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 12px 28px -14px rgb(0 0 0 / 0.8);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 8%, var(--p-surface-800)), var(--p-surface-800));
   }
   .app-dark .hero-card-icon {
-    background: color-mix(in srgb, var(--tone) 22%, transparent);
+    background: color-mix(in srgb, var(--tone) 18%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent) inset;
   }
+  .app-dark .hero-card-text b { color: var(--p-surface-0); }
+  .app-dark .hero-card-text small { color: var(--p-surface-400); }
+  .app-dark :is(.hero-card, .hero-tag).tone-green { --tone: #a3e635; }
+  .app-dark :is(.hero-card, .hero-tag).tone-blue { --tone: #60a5fa; }
+  .app-dark :is(.hero-card, .hero-tag).tone-violet { --tone: #a78bfa; }
+  .app-dark :is(.hero-card, .hero-tag).tone-pink { --tone: #f472b6; }
+  .app-dark :is(.hero-card, .hero-tag).tone-orange { --tone: #fb923c; }
+  .app-dark :is(.hero-card, .hero-tag).tone-red { --tone: #f87171; }
+  .app-dark :is(.hero-card, .hero-tag).tone-amber { --tone: #fbbf24; }
+  .app-dark :is(.hero-card, .hero-tag).tone-cyan { --tone: #22d3ee; }
+  .app-dark :is(.hero-card, .hero-tag).tone-teal { --tone: #2dd4bf; }
 
   /* Narrower screens: the title first, then the window, then the cards as a wrapping grid */
   @media (max-width: 1100px) {

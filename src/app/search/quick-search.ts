@@ -1,8 +1,9 @@
 import { Component, ElementRef, PLATFORM_ID, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
-import { Lang, TextKey } from '../core/i18n';
+import { TextKey } from '../core/i18n';
 import { LangService } from '../core/lang.service';
+import { ContentService } from '../core/content.service';
 import { ThemeService } from '../core/theme.service';
 import { QuickSearchService } from './quick-search.service';
 import { SearchHit, SearchService, tokenize } from './search.service';
@@ -30,11 +31,24 @@ const GROUP_ICON: Record<Exclude<Group, 'action'>, string> = { page: 'pi pi-file
 /** Rows per group before "Show all" */
 const PER_GROUP = 5;
 
-/** Words to try on the empty panel. */
-const EXAMPLES: Record<Lang, string[]> = {
-  en: ['Purchases', 'VAT', 'Salary', 'Closing', 'Tax on Income', 'Branch'],
-  km: ['ការទិញ', 'ការលក់', 'ប្រាក់បៀវត្ស', 'VAT', 'TOI', 'សាខា'],
-};
+/** Words to try on the empty panel (pickExample: one menu page with the word opens it, else the results). */
+const EXAMPLES: { en: string; km: string }[] = [
+  { en: 'Purchases', km: 'ការទិញ' },
+  { en: 'Sales', km: 'ការលក់' },
+  { en: 'Salaries', km: 'ប្រាក់បៀវត្ស' },
+  { en: 'VAT', km: 'VAT' },
+  { en: 'E-Filing', km: 'E-Filing' },
+  { en: 'Import from Excel', km: 'Excel' },
+  { en: 'Opening Balance', km: 'សមតុល្យដើមគ្រា' },
+  { en: 'Journal Entry', km: 'ទិន្នានុប្បវត្តិ' },
+  { en: 'Closing', km: 'បិទប្រតិបត្តិការ' },
+  { en: 'Tax on Income', km: 'ពន្ធលើប្រាក់ចំណូល' },
+  { en: 'Profit and Loss', km: 'ចំណេញខាត' },
+  { en: 'Balance Sheet', km: 'តារាងសមតុល្យ' },
+  { en: 'Chart of accounts', km: 'តារាងគណនី' },
+  { en: 'Branch', km: 'សាខា' },
+  { en: 'LocalizeBook', km: 'LocalizeBook' },
+];
 
 /**
  * QUICK SEARCH (as the Simplify app's): a panel near the top of the screen. One box finds everything on the site:
@@ -102,13 +116,13 @@ const EXAMPLES: Record<Lang, string[]> = {
                 <div class="text-[0.95rem] font-semibold text-color">{{ lang.t('quickSearch') }}</div>
                 <div class="mt-1 max-w-sm text-sm text-muted-color">{{ lang.t('qsEmptyText') }}</div>
                 <div class="mt-4 flex flex-wrap justify-center gap-2">
-                  @for (x of examples(); track x) {
+                  @for (x of examples; track x.en) {
                     <button
                       type="button"
                       class="flex cursor-pointer items-center gap-1.5 rounded-full border border-surface-200 bg-surface-0 px-3 py-1 text-[0.8rem] text-color transition-colors hover:border-primary hover:bg-primary-50 hover:text-primary dark:border-surface-700 dark:bg-surface-900 dark:hover:bg-primary-950"
-                      (click)="onInput(x); focusInput()"
+                      (click)="pickExample(x)"
                     >
-                      <i class="pi pi-search text-[0.65rem] text-muted-color"></i>{{ x }}
+                      <i class="pi pi-search text-[0.65rem] text-muted-color"></i>{{ x[lang.lang()] }}
                     </button>
                   }
                 </div>
@@ -194,6 +208,7 @@ export class QuickSearch {
   protected readonly lang = inject(LangService);
   private readonly theme = inject(ThemeService);
   private readonly search = inject(SearchService);
+  private readonly content = inject(ContentService);
   private readonly router = inject(Router);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly input = viewChild<ElementRef<HTMLInputElement>>('input');
@@ -208,7 +223,7 @@ export class QuickSearch {
   /** the focus before the panel opened, given back when it closes without opening anything */
   private before: HTMLElement | null = null;
 
-  protected readonly examples = computed(() => EXAMPLES[this.lang.lang()]);
+  protected readonly examples = EXAMPLES;
 
   /** Actions and places to go: they match on their words in both languages. */
   private readonly actions = computed<(Row & { words: string })[]>(() => {
@@ -251,7 +266,8 @@ export class QuickSearch {
         id: 'qs-' + (h.route + (h.anchor ? '-' + h.anchor : '')).replace(/[^\w-]/g, '-'),
         group: g,
         icon: GROUP_ICON[g as Exclude<Group, 'action'>],
-        title: h.heading || h.title,
+        // Khmer results: "Khmer · English"
+        title: (h.heading || h.title) + (h.en ? ' · ' + h.en : ''),
         desc: g === 'topic' ? (h.section ? h.section + ' › ' : '') + h.title : g === 'post' ? '' : h.section !== h.title ? h.section : '',
         url: '/' + h.route + (h.anchor ? '#' + h.anchor : ''),
       });
@@ -310,6 +326,21 @@ export class QuickSearch {
     this.hits.set(hits);
     this.busy.set(false);
     this.list()?.nativeElement.scrollTo({ top: 0 });
+  }
+
+  /** A suggestion chip: a menu page named exactly the word, or the only one with the word in its name, opens
+      directly; otherwise the word is searched. */
+  protected pickExample(x: (typeof EXAMPLES)[number]): void {
+    const l = this.lang.lang();
+    const word = x[l].toLowerCase();
+    const menu = this.content.nav(l).flatMap((s) => [...(s.route ? [{ title: s.title, route: s.route }] : []), ...s.items]);
+    const exact = [...new Set(menu.filter((m) => m.title.toLowerCase() === word).map((m) => m.route))];
+    const pages = exact.length ? exact : [...new Set(menu.filter((m) => m.title.toLowerCase().includes(word)).map((m) => m.route))];
+    if (pages.length === 1) this.openRow({ id: 'qs-chip', group: 'page', icon: '', title: x[l], desc: '', url: '/' + pages[0] });
+    else {
+      void this.onInput(x[l]);
+      this.focusInput();
+    }
   }
 
   protected onKey(e: KeyboardEvent): void {
