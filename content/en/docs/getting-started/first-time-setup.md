@@ -30,6 +30,8 @@ You need the **Admin** role, or a role that may change settings.
 8. **Template Import** (*Settings > Template Import*): every Excel template in one place, if you will import your data.
 9. **Config Account** (*Accounting > Config Account*): only if you use Bookkeeping. See
    [Config Account](../prepare-posting/config-account.md).
+10. **Opening Balance** (*Accounting > Journal Entry*): only if your business ran before Simplify. See
+   [Opening Balance](../opening-balance/index.md).
 
 :::tip[No need to type exchange rates]
 Exchange rates come from the National Bank of Cambodia by themselves (*Settings > Exchange Rate*). Check them when

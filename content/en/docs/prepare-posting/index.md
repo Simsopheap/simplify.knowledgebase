@@ -10,6 +10,7 @@ After the month is filed, Bookkeeping turns it into your books: the general ledg
 the [Tax on Income](../tax-on-income/index.md) return. It lives in the **Accounting** menu.
 
 1. [Config Account](./config-account.md): pick the accounts each transaction posts to. *Once.*
+   Started part-way through the year? Enter your [Opening Balance](../opening-balance/index.md) next. *Once.*
 2. [Posting Transaction](./posting.md): post the month's purchases, sales and salaries into the general ledger.
 3. [Clear Outstanding (AR/AP)](./clear-outstanding.md): mark bills paid and invoices received.
 4. [Special Journals](./special-journals.md): Clear VAT at month end, and Prepayment Profit Tax.

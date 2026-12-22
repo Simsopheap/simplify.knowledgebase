@@ -1447,6 +1447,11 @@
   .doc-content strong {
     font-weight: 650;
   }
+  /* ***Bold italic*** marks an account type: brand color */
+  .doc-content em > strong,
+  .doc-content strong > em {
+    color: var(--p-primary-color);
+  }
   .doc-content code {
     padding: 0.1rem 0.35rem;
     border-radius: 0.35rem;

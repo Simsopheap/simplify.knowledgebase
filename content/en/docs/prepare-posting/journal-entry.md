@@ -6,7 +6,7 @@ description: "Record adjustments such as depreciation, accruals and corrections.
 
 # Journal Entry
 
-A journal entry records what is not a purchase, sale or salary: depreciation, accruals, corrections, opening balances.
+A journal entry records what is not a purchase, sale or salary: depreciation, accruals, corrections, [opening balances](../opening-balance/index.md).
 
 ![Accounting > Journal Entry](shot:journal-entry)
 
@@ -31,7 +31,7 @@ template: a row with a date starts an entry, the rows under it are its lines.
 | Message | What to do |
 |---|---|
 | Journal is out of balance | Correct the amounts, or click **Add balancing line**. |
-| Customer or vendor required | Accounts Receivable, Accounts Payable, Customer Deposit and Advance to Supplier need a customer or vendor on every line. Choose it in the **Name** column. |
+| Customer or vendor required | ***Accounts Receivable***, ***Accounts Payable***, ***Customer Deposit*** and ***Advance to Supplier*** need a customer or vendor on every line. Choose it in the **Name** column. |
 
 ## What happens next
 
