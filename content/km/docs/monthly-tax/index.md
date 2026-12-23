@@ -19,6 +19,10 @@ description: "បើកខែ បញ្ចូលការទិញ ការល�
    [របាយការណ៍ប្រាក់បង់ពន្ធ](./summary-report.md) ពន្យល់ពន្ធនីមួយៗ និង VAT របស់ខែ។ [Desktop App](./desktop-app.md)
    បង្កើតឯកសារសម្រាប់កម្មវិធី GDT Desktop Application។
 
+ត្រូវកែឥណទាន VAT ពីខែមុនមែនទេ? សូមមើល [កែប្រែឥណទានយោងទៅមុខ](./credit-carried-forward.md)។
+
+អ្នកប្រកាសអាករពិសេស អាករបំភ្លឺសាធារណៈ ឬអាករស្នាក់នៅមែនទេ? [បើកវាសម្រាប់ខែ](./specific-lighting-accommodation-tax.md)។
+
 មានទិន្នន័យច្រើននៅក្នុង Excel? សូមមើល [ការនាំចូលពី Excel](./import-from-excel.md)។
 
 នៅពេលដាក់លិខិតប្រកាសរបស់ខែរួចហើយ សូមបន្តទៅ [កត់ត្រាបញ្ជីគណនេយ្យ](../prepare-posting/index.md)។

@@ -24,6 +24,9 @@ user cannot change anything. Ask your Admin. See [Users, roles and branches](../
 It is closed. See [Closing Transactions](../settings/closing-dates.md) and
 [Check and lock](../prepare-posting/check-and-lock.md).
 
+**Where do I turn on specific tax, public lighting tax or accommodation tax?**
+On the month, not in Business Info. See [Turn on the three taxes](../monthly-tax/specific-lighting-accommodation-tax.md).
+
 **It says an Invoice No. is duplicate.**
 The same invoice number is already entered this year. Check whether it is the same bill. See
 [Purchases](../monthly-tax/purchases.md).
@@ -52,7 +55,7 @@ Import adds new records. Bulk Update changes the ones you already have. See [Bul
 No. Once it is set up, it stays on. Read [Multi-Branch](../settings/multi-branch.md) before you turn it on.
 
 **How do I add a user?**
-*Settings > User & Role > Invite User*. See [Users, roles and branches](../settings/users-and-branches.md).
+*Settings > User & Role > Invite User*. See [Invite a user](../settings/invite-a-user.md).
 
 **The invitation shows "Undeliverable".**
 The email address has a typo or does not exist. Remove the invitation and invite again with the right address.

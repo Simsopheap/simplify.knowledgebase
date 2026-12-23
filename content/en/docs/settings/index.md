@@ -11,7 +11,7 @@ Open **Settings** from the menu. Most settings can be changed only by an **Admin
 | Settings page | What it is for | Help page |
 |---|---|---|
 | Business Info | TIN, names, address, VAT and tax options (shortcut **Alt + B**) | [Business Info and Preference](./general-settings.md) |
-| User & Role | Invite people, give them a role and their branches | [Users, roles and branches](./users-and-branches.md) |
+| User & Role | Invite people, give them a role and their branches | [Users, roles and branches](./users-and-branches.md), [Invite a user](./invite-a-user.md), [Roles and permissions](./roles-and-permissions.md) |
 | Preference | Rounding, Multi-Branch, purchase, sale and salary options, closing dates | [Business Info and Preference](./general-settings.md) |
 | Branches | The branches of the business | [Multi-Branch](./multi-branch.md) |
 | Integrations | Connect LocalizeBook | [Sync with LocalizeBook](../integrations/localizebook-sync.md) |

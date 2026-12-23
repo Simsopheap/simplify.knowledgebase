@@ -36,7 +36,7 @@ business to another.
 
 A **Rule** links a vendor, customer or kind of transaction to an expense or income account, so Posting picks it by
 itself. Rules are in **Accounting > Rule** (shortcut **Alt + U**). Posting also offers to create one when a row has no
-match.
+match. To use the same rules in another business, see [Copy rules to another business](./copy-rules.md).
 
 ## What happens next
 

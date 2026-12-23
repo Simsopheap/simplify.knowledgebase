@@ -29,13 +29,14 @@ are not sure.
    - **VAT CFW:** the VAT credit carried forward from last month. Simplify carries it over by itself.
    - **Memo:** a note for yourself, optional.
    - The taxes this month uses, if your business has them: **Active Specific tax**, **Active Public lighting tax**,
-     **Active Accomm tax**, **Active E-Commerce**.
+     **Active Accomm tax**, **Active E-Commerce**. See
+     [Turn on Specific, Public Lighting and Accommodation Tax](./specific-lighting-accommodation-tax.md).
 4. Save. The month is now a row in the list, with its **Purchase**, **Sale** and **Salary** buttons.
 
 :::caution[Change the VAT credit carried forward only with a confirmed figure]
 The VAT CFW comes from the previous month. Changing it changes the VAT credit carried into the next month. Only an
-Admin can change it, with a reason (**Reason of edit VAT CFW**) and the GDT reference. Every change is kept in
-**History of VAT CFW changes**.
+Admin, or a role with the permission *Edit Credit Carried Forward*, can change it, with a reason. Follow
+[Edit the Credit Carried Forward](./credit-carried-forward.md).
 :::
 
 ## Many months at once

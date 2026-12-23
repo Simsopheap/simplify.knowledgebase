@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 3
 title: "Sync errors"
 description: "What each LocalizeBook sync error means, and how to fix it."
 ---
@@ -19,7 +19,7 @@ and **what to do** is below the list. The correct transactions still load: fix o
 | Error | Why | What to do |
 |---|---|---|
 | VAT type is not valid | The VAT type of the transaction, or of one of its lines, is NA. | In LocalizeBook, change NA to the correct VAT type (VAT 10%, VAT 0% or NON-VAT) on every line, then sync again. |
-| Tax not mapped | The LocalizeBook tax is not linked to a tax type here. | Open **Tax Mapping** and choose the tax type. The sync runs again after you save. |
+| Tax not mapped | The LocalizeBook tax is not linked to a tax type here. | Open [Tax Mapping](./tax-mapping.md) and choose the tax type. The sync runs again after you save. |
 | Taxes do not match | The tax type does not fit this tax, or the transaction has taxes that cannot be put on one row. | Check the type in Tax Mapping, or split the transaction in LocalizeBook, then sync again. Or correct the amount and the type of supply on the row. |
 | No currency | The transaction has no currency in LocalizeBook. | Set the currency in LocalizeBook and sync again, or enter the amount in USD on the row. |
 | Amount is 0 | A transaction with no amount cannot be saved. | Enter the amount on the row, or remove the row. |

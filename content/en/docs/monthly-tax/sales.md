@@ -16,7 +16,7 @@ them, for **specific tax**, **public lighting tax** and **accommodation tax**.
 ## Before you start
 
 Open the month first: [Open the month (Period)](./period.md). The extra taxes show only when they are active on the
-period.
+period: see [Turn on Specific, Public Lighting and Accommodation Tax](./specific-lighting-accommodation-tax.md).
 
 ## Steps
 

@@ -19,6 +19,8 @@ Open *Settings > User & Role*. You need the **Admin** role, or a role that may c
 4. With Multi-Branch: tick the **Branches** this user may work on, and their **Default** branch.
 5. Click **Send Invitation**.
 
+Step by step, with what to do when it does not arrive: [Invite a user](./invite-a-user.md).
+
 They receive an email with a link to join the business, and get access when they accept. Until then the user shows as
 **Pending**.
 
@@ -39,7 +41,7 @@ but change nothing).
 To make your own: open the **Role's Permission** tab, click **Add New**, give it a **Name** and a **Description**, then
 tick what it may do on each part: Business, Period, Vendor, Purchase, Sale, Salary, Customer, Employee, Account &
 Finance, Setting, Report and Excel. For each part: **Full Access**, or **View**, **Add**, **Edit**, **Delete**,
-**Void**. **Duplicate** copies a role to start from it.
+**Void**. **Duplicate** copies a role to start from it. The full guide, with an example role: [Roles and permissions](./roles-and-permissions.md).
 
 ## Branches of a user
 

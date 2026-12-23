@@ -44,7 +44,7 @@ Sales work the same way, on the month's **Sale**.
 
 | Button | What it does |
 | --- | --- |
-| **Tax Mapping** (book icon) | Links each LocalizeBook tax to a tax type in Simplify. When a tax is not mapped, the sync asks you to choose it. In a closed month it opens to view only. |
+| **Tax Mapping** (book icon) | Links each LocalizeBook tax to a tax type in Simplify. When a tax is not mapped, the sync asks you to choose it. In a closed month it opens to view only. See [Map taxes](./tax-mapping.md). |
 | Sync (cloud icon) | Loads the month from LocalizeBook again, for example after you corrected a transaction there. |
 | **Clear List** | Empties the Book list. When you save, the synced lines are removed from the month. Sync again to bring them back. |
 

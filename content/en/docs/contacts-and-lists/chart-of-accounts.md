@@ -31,7 +31,8 @@ Accounts marked **System** were created by Simplify. Their type cannot be change
 
 - **Import > Download Template**, fill it in, then **Import** to add new accounts.
 - **Import > Bulk Update** to change names, codes, TOI codes and parent accounts. See [Bulk Update](./bulk-update.md).
-- **Export list** gives the chart as Excel; **Export for import** gives it in the Import columns.
+- **Export list** gives the chart as Excel; **Export for import** gives it in the Import columns,
+  to [copy the accounts to another business](./copy-chart-of-accounts.md).
 
 ## What happens next
 

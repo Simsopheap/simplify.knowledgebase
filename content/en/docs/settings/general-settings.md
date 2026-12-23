@@ -17,14 +17,41 @@ description: "Your business details, tax options and preferences."
   Activity** (Khmer and English), **Phone**, **Email**.
 - **Address:** **Address (EN)**, and the Khmer address by part: **HouseNo**, **Group**, **Street**, **Village**,
   **Sangkat**, **District**, **Municipality**.
-- **Tax & Options:**
-  - **Prepayment Tax Rate**: the rate of the monthly prepayment of profit tax.
-  - **Have State Charge**.
-  - **Active VAT**: VAT on sales and purchases.
-  - **Active VAT Import**: VAT on imports. It needs its accounts set in
-    [Config Account](../prepare-posting/config-account.md); the page tells you which ones are missing.
+- **Tax & Options:** see below.
 
 The top of the page shows how many required fields are still empty. Click **Save**.
+
+### Tax & Options
+
+![Business Info: the Tax & Options card, then Save](shot:tax-options)
+
+Scroll down to **Tax & Options**, change what you need, then click **Save**.
+
+| Option | What it does | When to use it |
+|---|---|---|
+| Prepayment Tax Rate | The rate of the monthly prepayment of tax on income: **លើកលែង** (exempt), **1%** or **5%**. New sales start with this rate; you can change it on each sale. | Every business. Changing it does not change the sales you already saved. |
+| Have State Charge | Counts the sales and purchases with the VAT type *State Charge* (បន្ទុករដ្ឋ) as state charge: the State pays their VAT. | Only if you have such transactions. |
+| Active VAT (កxខ/គ) | Limits the VAT credit on your purchases to the part that belongs to your taxable sales (see below). | If you have both sales with VAT and sales without VAT. |
+| Active VAT Import | Adds a **VAT Import** tab in Purchase for imported goods. | If you import goods. |
+
+An option that your plan does not include does not show.
+
+**Active VAT (កxខ/គ).** Simplify compares your sales with VAT to all your sales of the month:
+
+- **less than 5%:** no VAT credit on purchases;
+- **from 5% to 95%:** a part of the credit, by the formula A × B / C (A = VAT on purchases, B = sales with VAT, C = all
+  sales);
+- **more than 95%:** the full credit.
+
+New months start with this option on. For a month you already have, edit the month and tick **Active VAT (កxខ/គ)**.
+
+**Active VAT Import** needs its accounts in [Config Account](../prepare-posting/config-account.md). If some are missing,
+the card lists them after **Not set:**. Save first, then click **Config** to set them.
+
+:::info[Specific, public lighting and accommodation tax are not here]
+You turn them on for each month. See
+[Turn on Specific Tax, Public Lighting Tax and Accommodation Tax](../monthly-tax/specific-lighting-accommodation-tax.md).
+:::
 
 ## Preference
 

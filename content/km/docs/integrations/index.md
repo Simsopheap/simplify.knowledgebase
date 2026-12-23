@@ -10,4 +10,5 @@ description: "ភ្ជាប់ Simplify ជាមួយ LocalizeBook ហើយ
 ជំនួសការវាយបញ្ចូលម្តងទៀត។
 
 - [សមកាលកម្មជាមួយ LocalizeBook](./localizebook-sync.md)៖ ភ្ជាប់ ធ្វើសមកាលកម្មមួយខែ ផ្តាច់។
+- [ផ្គូផ្គងពន្ធពី LocalizeBook](./tax-mapping.md)៖ ភ្ជាប់ពន្ធនីមួយៗទៅប្រភេទពន្ធរបស់វានៅក្នុង Simplify។
 - [កំហុសសមកាលកម្ម](./sync-errors.md)៖ អត្ថន័យនៃកំហុសនីមួយៗ និងរបៀបដោះស្រាយ។
