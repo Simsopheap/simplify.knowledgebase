@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 title: "First-time setup"
 description: "What to set up before you enter your first month."
 ---

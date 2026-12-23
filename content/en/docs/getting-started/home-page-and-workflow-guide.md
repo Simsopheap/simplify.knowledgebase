@@ -15,10 +15,28 @@ Simplify opens on the **Home page**. Come back to it any time: click the logo, s
 ## What is on it
 
 - **A greeting** with today's date and time, your business and your role. Its colours follow the time of day.
-- **Quick Search** and a link to the **Dashboard**.
+- **Quick Search** and a link to the [Dashboard](./dashboard.md).
 - **Today's exchange rate** from the National Bank of Cambodia (NBC), with how much it moved since the day before. On
   weekends and holidays it shows the last working day's rate. Click it to open NBC's page for that day.
 - **How Simplify works:** the Workflow Guide, below.
+
+## Change the card's background
+
+The greeting card has a soft pattern behind it. Each user picks their own:
+
+1. Point at the card and click the small **palette** button in its top right corner. On a phone or tablet the button is
+   always there.
+2. Under **Background pattern**, pick one.
+
+![The palette button and the Background pattern menu](shot:home-pattern)
+
+| Pattern | What you see |
+|---|---|
+| **Simple** (Default) | Soft squares. Their colour changes with the time of day. |
+| **Angkor Wat** | The temple in the morning, afternoon, evening and night, in the traditional Khmer colour of each day of the week. |
+| **Hide pattern** | A plain white card. |
+
+Simplify remembers your choice in this browser. On another computer or browser, the card starts with **Simple** again.
 
 ## The Workflow Guide
 

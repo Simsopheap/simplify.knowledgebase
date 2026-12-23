@@ -12,7 +12,8 @@ first month.
 1. [What Simplify is](./what-simplify-is.md): what Simplify does for you, and the three stages of the work.
 2. [Sign in and choose your business](./sign-in.md)
 3. [The Home page and the Workflow Guide](./home-page-and-workflow-guide.md): where to start every day.
-4. [Quick Search](./quick-search.md): open any page in a few keys.
-5. [First-time setup](./first-time-setup.md): what to set up before you enter your first month.
+4. [The Dashboard](./dashboard.md): the totals of the month, and a click to what is behind them.
+5. [Quick Search](./quick-search.md): open any page in a few keys.
+6. [First-time setup](./first-time-setup.md): what to set up before you enter your first month.
 
 When your business is set up, go to [Monthly Tax](../monthly-tax/index.md).

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 title: "ស្វែងរករហ័ស (Quick Search)"
 sidebar_label: "ស្វែងរករហ័ស"
 description: "បើកទំព័រ របាយការណ៍ ការកំណត់ ឬសកម្មភាពណាមួយ ដោយចុចគ្រាប់ចុចតែប៉ុន្មានដង។"

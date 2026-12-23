@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 title: "Quick Search"
 description: "Open any page, report, setting or action in a few keys."
 ---

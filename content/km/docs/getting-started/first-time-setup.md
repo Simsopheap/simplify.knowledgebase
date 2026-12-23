@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 title: "ការរៀបចំដំបូង"
 description: "អ្វីដែលត្រូវរៀបចំ មុនពេលអ្នកបញ្ចូលខែដំបូង។"
 ---
