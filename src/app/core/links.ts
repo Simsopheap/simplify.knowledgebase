@@ -15,7 +15,7 @@ export const LINKS = {
  * custom domain. The script is a fixed version: the browser refuses it if the file is ever changed (integrity).
  */
 export const STATS = {
-  code: '',
+  code: 'testerkhmer',
   host: 'simsopheap.github.io',
   script: 'https://gc.zgo.at/count.v5.js',
   integrity: 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ',
