@@ -101,7 +101,7 @@
    complete after its first 10rem, so it is never half faded while being read. Not with less motion: a scroll timeline
    ignores the short duration set for it below. */
 @utility reveal-on-scroll {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference), (max-width: 767.98px), (max-height: 499.98px) {
     @supports (animation-timeline: view()) {
       animation: fade-up linear both;
       animation-timeline: view();
@@ -639,7 +639,7 @@
 
   /* Less motion: no loop, no drift, no running light; show the finished drawing (days filled, return checked, lock
      closed, stamped) */
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
     .flow-motif *,
     .flow-pattern,
     .flow-stage::after,
@@ -830,7 +830,7 @@
     translate: 0 -1px;
     box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--p-primary-500) 70%, transparent);
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
     .nf-dot, .nf-code { animation: none; }
     .nf .nf-btn:hover { translate: none; }
   }
@@ -1292,7 +1292,7 @@
     background: color-mix(in srgb, var(--tone) 14%, var(--p-content-background));
     color: color-mix(in srgb, var(--tone) 55%, var(--p-surface-0));
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
     .hero-ticker-row {
       overflow-x: auto;
       scrollbar-width: none;
@@ -1306,7 +1306,7 @@
     }
     .hero-tag-copy { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
     .hero-tech, .hero-laptop { animation: none; }
     .hero-tech-pulses { display: none; }
   }
@@ -1453,7 +1453,7 @@
       transform: translateX(calc(var(--dir) * 3px));
     }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
     .pager,
     .pager-arrow {
       transition: none;
@@ -1921,8 +1921,9 @@
   }
 }
 
-/* Less motion when the device asks for it */
-@media (prefers-reduced-motion: reduce) {
+/* Less motion when the device asks for it, but not on a phone: there the motion always plays (user, 2026-12-23). Every
+   less-motion rule in this file has the same condition; TypeScript asks lessMotion() (core/motion.ts). */
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
   *,
   *::before,
   *::after {
@@ -1934,7 +1935,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference), (max-width: 767.98px), (max-height: 499.98px) {
   #main {
     scroll-behavior: smooth;
   }
@@ -1993,7 +1994,7 @@
       offset-distance: 100%;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
     .qs-ring-light {
       animation: none;
       offset-distance: 12%;
@@ -2059,7 +2060,7 @@
       transform: translateY(2px);
     }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
     .qs-mask,
     .qs-panel,
     .qs-row {

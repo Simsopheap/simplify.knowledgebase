@@ -2,6 +2,7 @@ import { Component, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { LangService } from '../core/lang.service';
 import { LINKS } from '../core/links';
+import { lessMotion } from '../core/motion';
 import { FEATURES, PLANS, Plan } from '../core/plans';
 
 /**
@@ -161,7 +162,7 @@ export class Pricing {
   protected pay(annual: boolean, from: HTMLElement, to: HTMLElement): void {
     if (annual === this.annual()) return;
     this.annual.set(annual);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (lessMotion()) return;
     to.querySelector('span')?.animate(
       [
         { left: from.offsetLeft - to.offsetLeft + 'px', width: from.offsetWidth + 'px' },

@@ -1,6 +1,7 @@
 import { Component, ElementRef, Injector, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
 import { LangService } from '../core/lang.service';
+import { lessMotion } from '../core/motion';
 
 interface Shot {
   src: string;
@@ -204,7 +205,7 @@ const STEP = 1.4;
         transform: scale(0.96);
       }
     }
-    @media (prefers-reduced-motion: reduce) {
+    @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 500px) {
       .sv-mask,
       .sv-img {
         animation: none;
@@ -386,7 +387,7 @@ export class ShotViewer {
     cancelAnimationFrame(this.anim);
     const from = this.z;
     const to = Math.min(this.max(), Math.max(1, z));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return this.apply(to, px, py);
+    if (lessMotion()) return this.apply(to, px, py);
     const start = performance.now();
     const frame = (now: number) => {
       const t = Math.min(1, (now - start) / 220);
