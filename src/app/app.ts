@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { NavigationStart, Router, RouterOutlet, Scroll } from '@angular/router';
 import { Drawer } from 'primeng/drawer';
 import { LangService } from './core/lang.service';
+import { StatsService } from './core/stats.service';
 import { SideNav } from './layout/side-nav';
 import { Topbar } from './layout/topbar';
 import { QuickSearch } from './search/quick-search';
@@ -43,6 +44,7 @@ export class App {
     // the first page: the keyboard scrolls #main at once (after hydration, when nothing else has the focus)
     afterNextRender(() => setTimeout(() => this.focusMain(), 0));
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    inject(StatsService).start();
     const router = inject(Router);
     router.events.subscribe((e) => {
       if (e instanceof NavigationStart) {

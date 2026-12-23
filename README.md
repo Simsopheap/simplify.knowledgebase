@@ -44,3 +44,9 @@ npm run serve      # http://localhost:4200/simplify.knowledgebase/  (the built s
 
 Work goes on `dev`. A push to `release` builds the site and publishes it with GitHub Actions
 (Settings → Pages → Source: **GitHub Actions**).
+
+## Visitor statistics
+
+The published site counts its visits with [GoatCounter](https://www.goatcounter.com/) (`src/app/core/stats.service.ts`); the numbers are at `https://<code>.goatcounter.com`, with the code from `STATS` in `src/app/core/links.ts`. An empty code counts nothing. `npm start` and `npm run serve` never count.
+
+To leave out your own visits, open the site once in your browser with `#toggle-goatcounter` at the end of the address.

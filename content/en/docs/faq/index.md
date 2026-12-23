@@ -67,3 +67,9 @@ USD and KHR only. Add the others by hand on the **Manual** tab. See [Sync with L
 
 **A synced row is red.**
 See [Sync errors](../integrations/sync-errors.md).
+
+## This help site
+
+**Does Simplify Help collect my data?**
+It counts visits, to improve the guides: which page was opened, from which country, and with what kind of browser and
+screen. It uses no cookies and does not collect your name or account. The counting service is GoatCounter.
