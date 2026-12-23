@@ -42,6 +42,6 @@ export class SearchTrigger {
     (this.big() ? this.base.replace('bg-surface-50', 'bg-surface-0') : this.base) +
     (this.big()
       ? 'h-12 w-full rounded-full pr-2.5 pl-5 text-base shadow-sm'
-      : 'h-9 shrink-0 rounded-full px-2.5 lg:w-60 lg:pr-1.5 lg:pl-3.5'),
+      : 'h-9 shrink-0 rounded-full px-2.5 lg:w-52 lg:pr-1.5 lg:pl-3.5 xl:w-60'),
   );
 }

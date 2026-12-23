@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { DocsLayout } from './layout/docs-layout';
 import { DocPage } from './pages/doc-page';
 import { Home } from './pages/home';
+import { Pricing } from './pages/pricing';
 import { NotFound } from './pages/not-found';
 import { pageResolver } from './pages/page.resolver';
 import { WhatsNew } from './pages/whats-new';
@@ -19,6 +20,7 @@ const pages: Routes = [
     ],
   },
   { path: 'whats-new', component: WhatsNew },
+  { path: 'pricing', component: Pricing },
   { path: 'whats-new/:slug', component: DocPage, resolve: { page: pageResolver } },
 ];
 

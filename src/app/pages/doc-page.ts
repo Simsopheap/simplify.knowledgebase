@@ -59,7 +59,7 @@ import { DateChip } from './date-chip';
           }
           <div class="doc-content" [innerHTML]="html()"></div>
           @if (p.prev || p.next) {
-            <nav class="mt-12 grid gap-4 sm:grid-cols-2">
+            <nav class="reveal-on-scroll mt-12 grid gap-4 sm:grid-cols-2">
               @if (p.prev; as prev) {
                 <a [routerLink]="'/' + prev.route" class="pager pager-prev">
                   <span class="pager-pattern" aria-hidden="true">{{ lang.t('patternPrev') }}</span>

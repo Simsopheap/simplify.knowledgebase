@@ -104,6 +104,8 @@ function render(md, ctx) {
         const t = title ? ` title="${title}"` : '';
         if (/^(https?:|mailto:)/.test(href)) return `<a href="${href}"${t} target="_blank" rel="noopener">${inner}</a>`;
         if (href.startsWith('#')) return `<a href="${ctx.route}${href}"${t}>${inner}</a>`;
+        // a page of the site that is not Markdown: site:pricing
+        if (href === 'site:pricing') return `<a href="${withLang(ctx.lang, 'pricing')}"${t}>${inner}</a>`;
         // a link to another page: ./purchases.md, ../monthly-tax/index.md#steps
         const [file, hash] = href.split('#');
         const target = path.normalize(path.join(path.dirname(ctx.file), file));
@@ -136,11 +138,12 @@ function render(md, ctx) {
   // keyboard shortcuts (Alt + 4, Ctrl + K, Ctrl + Shift + F) stay on one line: wrapped in text only, never in tags
   const html = marked.parse(notes(md)).replace(/>([^<]+)</g, (_, t) =>
     '>' + t.replace(/\b(?:Alt|Ctrl|Cmd|Shift)(?: \+ (?:Alt|Ctrl|Cmd|Shift|Enter|Esc|[A-Za-z0-9/]))+(?![A-Za-z0-9])/g, '<span class="keys">$&</span>') + '<');
-  // section text for search: split the html at each h2
+  // section text for search: split the html at each h2, without the screenshots (their description can hold a ">")
+  const plain = (h) => htmlToText(h.replace(/<a class="shot-link"[\s\S]*?<\/a>/g, ' '));
   const parts = html.split(/<h2 id="[^"]*">/);
-  sections[0].text = htmlToText(parts[0] || '');
+  sections[0].text = plain(parts[0] || '');
   for (let i = 1; i < parts.length && i < sections.length; i++) {
-    sections[i].text = htmlToText(parts[i].replace(/^[\s\S]*?<\/h2>/, ''));
+    sections[i].text = plain(parts[i].replace(/^[\s\S]*?<\/h2>/, ''));
   }
   return { html, toc, sections };
 }
@@ -293,7 +296,7 @@ for (const lang of LANGS) {
   // search index (the app loads it on the first search, with the same options and tokenizer)
   const ms = new MiniSearch({
     fields: ['title', 'heading', 'en', 'text'],
-    storeFields: ['route', 'anchor', 'title', 'heading', 'section', 'en'],
+    storeFields: ['route', 'anchor', 'title', 'heading', 'section', 'en', 'text'], // text: the line shown under a result
     tokenize: (t) => tokenize(t, lang),
   });
   ms.addAll(searchDocs);

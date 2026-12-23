@@ -11,13 +11,14 @@ description: "Sign in, pick the business you work on, and fill in a new business
 
 ![Sign in: email and password, or a passkey, Google or Apple](shot:sign-in)
 
-1. Open Simplify in your browser. The sign-in page is the same for every Localize app, so it may name another one
-   (such as Localize Book): your account is the same.
+1. Click **Login** at the top of this help site, or open Simplify in your browser. The sign-in page is the same for
+   every Localize app, so it may name another one (such as Localize Book): your account is the same.
 2. Enter your **Email address** and **Password**, then click **Sign in**. Or sign in with a passkey, Google or Apple.
 
 - **Forgot password?** helps you set a new password.
 - The box at the top right changes the language of the page: English or Khmer.
-- No account yet? Click **Sign up** (the page offers a 30-day free trial).
+- No account yet? Click **Sign up** (the page offers a 30-day free trial). See [Plans & Pricing](site:pricing) for
+  what each plan costs and includes.
 
 ## Choose your business
 

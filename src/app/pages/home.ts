@@ -4,6 +4,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { LangService } from '../core/lang.service';
+import { LINKS } from '../core/links';
 import { TextKey } from '../core/i18n';
 import { SearchTrigger } from '../search/search-trigger';
 
@@ -30,6 +31,7 @@ const MORE: Card[] = [
   { icon: 'integrations', title: 'integrations', text: 'integrationsText', path: 'docs/integrations' },
   { icon: 'faq', title: 'faq', text: 'faqText', path: 'docs/faq' },
   { icon: 'glossary', title: 'glossary', text: 'glossaryText', path: 'docs/glossary' },
+  { icon: 'pricing', title: 'pricing', text: 'pricingCard', path: 'pricing' },
 ];
 
 /**
@@ -92,8 +94,11 @@ const MORE: Card[] = [
           <p class="mx-auto mt-0 mb-7 max-w-xl animate-fade-up text-lg text-muted-color [animation-delay:80ms]">{{ lang.t('heroText') }}</p>
           <!-- Quick Search, big, under the title: the same panel as the top bar's button -->
           <app-search-trigger [big]="true" class="mx-auto mb-6 block max-w-md animate-fade-up [animation-delay:120ms]" />
-          <div class="animate-fade-up [animation-delay:160ms]">
+          <div class="flex animate-fade-up flex-wrap items-center justify-center gap-3 [animation-delay:160ms]">
             <p-button size="small" [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" [routerLink]="lang.link('docs/getting-started')" />
+            <a [href]="links.login" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-md border border-primary bg-[var(--p-content-background)] px-2.5 py-2 text-sm font-medium text-primary no-underline transition-colors hover:bg-primary-50 dark:hover:bg-primary-950">
+              <i class="pi pi-sign-in text-sm" aria-hidden="true"></i>{{ lang.t('loginSimplify') }}
+            </a>
           </div>
         </div>
         <div aria-hidden="true" class="hero-cards hero-cards-right">
@@ -134,7 +139,7 @@ const MORE: Card[] = [
       </ng-template>
     </header>
     <main class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-      <h2 class="mt-10 mb-4 text-xl font-bold">{{ lang.t('stagesTitle') }}</h2>
+      <h2 class="reveal-on-scroll mt-10 mb-4 text-xl font-bold">{{ lang.t('stagesTitle') }}</h2>
       <!-- HOW SIMPLIFY WORKS, as the app's Home page: the three stages as one chevron bar, each in its stage colour
            (orange, indigo, teal) with a "01 STEP" chevron at its point. Each stage has a faint pattern of its work
            (calendar days, ledger rows, the year's bars) that drifts slowly, and a light runs through 1, 2, 3 in turn
@@ -191,7 +196,7 @@ const MORE: Card[] = [
           </a>
         }
       </nav>
-      <h2 class="mt-12 mb-4 text-xl font-bold">{{ lang.t('moreTitle') }}</h2>
+      <h2 class="reveal-on-scroll mt-12 mb-4 text-xl font-bold">{{ lang.t('moreTitle') }}</h2>
       <!-- Compact cards; each has a line drawing of its topic in the bottom-right corner (green on hover) -->
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         @for (c of more; track c.path) {
@@ -231,6 +236,11 @@ const MORE: Card[] = [
                   <text x="12" y="64" font-size="22" font-weight="700" fill="currentColor" stroke="none" font-family="'Kantumruy Pro', sans-serif">ក</text>
                   <path d="M50 18h56M50 26h40M50 52h56M50 60h30" /><path d="M10 42h100" stroke-dasharray="2 4" />
                 }
+                @case ('pricing') {
+                  <rect x="8" y="24" width="28" height="44" rx="4" /><rect x="46" y="12" width="28" height="56" rx="4" /><rect x="84" y="24" width="28" height="44" rx="4" />
+                  <path d="M15 34h14M53 24h14M91 34h14" /><path d="M15 44h9M15 51h9M53 36h9M53 43h9M53 50h9M91 44h9M91 51h9" stroke-dasharray="3 3" />
+                  <path d="M56 60l3 3 6-6" />
+                }
               }
             </svg>
             <div class="mb-1.5 flex items-center gap-2.5">
@@ -262,6 +272,7 @@ export class Home {
   protected readonly tickerRows = [this.taxes.slice(0, 5), this.taxes.slice(5)];
 
   protected readonly lang = inject(LangService);
+  protected readonly links = LINKS;
   protected readonly stages = STAGES;
   protected readonly more = MORE;
   protected readonly days = Array.from({ length: 15 }, (_, i) => i);

@@ -26,6 +26,9 @@
   --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
   --animate-fade-up: fade-up 600ms var(--ease-out-soft) both;
   --animate-fade-in: fade-in 260ms var(--ease-out-soft) both;
+  --animate-rise: rise 700ms var(--ease-out-soft) both;
+  --animate-pop: pop 320ms var(--ease-out-soft) both;
+  --animate-swap: swap 300ms var(--ease-out-soft) both;
   --animate-glow-drift: glow-drift 14s ease-in-out infinite alternate;
 
   @keyframes fade-up {
@@ -48,6 +51,37 @@
       transform: none;
     }
   }
+  /* rise: the one card that stands out; pop: a small tick or icon; swap: a value that changed (a price) */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   @keyframes glow-drift {
     from {
       transform: translate3d(-6%, -4%, 0) scale(1);
@@ -63,12 +97,16 @@
   animation-delay: calc(240ms + var(--i, 0) * 60ms);
 }
 
-/* Appear when scrolled into view (browsers with scroll-driven animation); the others show them at once */
+/* Appear when scrolled into view (browsers with scroll-driven animation); the others show them at once. A tall block is
+   complete after its first 10rem, so it is never half faded while being read. Not with less motion: a scroll timeline
+   ignores the short duration set for it below. */
 @utility reveal-on-scroll {
-  @supports (animation-timeline: view()) {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(60%, 10rem);
+    }
   }
 }
 
@@ -108,6 +146,7 @@
 
   /* a screenshot of the app: full width of the text, a thin frame */
   .doc-content a.shot-link {
+    @apply reveal-on-scroll;
     display: block;
     cursor: zoom-in;
   }
@@ -1854,6 +1893,31 @@
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+
+/* A button with a light that sweeps across it every 4 s (--shine: its colour), for the main action of a card. The sweep
+   takes the first third, then it rests; the buttons of a row follow each other (--i of the card). */
+@utility btn-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-block;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1; /* behind the words */
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, var(--shine, color-mix(in srgb, var(--p-primary-400) 55%, transparent)) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: btn-shine 4s ease-in-out calc(1.2s + var(--i, 0) * 200ms) infinite;
+  }
+}
+@keyframes btn-shine {
+  35%,
+  100% {
+    transform: translateX(100%);
   }
 }
 

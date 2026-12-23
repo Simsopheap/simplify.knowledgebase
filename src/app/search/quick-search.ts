@@ -2,13 +2,14 @@ import { Component, ElementRef, PLATFORM_ID, computed, effect, inject, signal, u
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { TextKey } from '../core/i18n';
+import { LINKS } from '../core/links';
 import { LangService } from '../core/lang.service';
 import { ContentService } from '../core/content.service';
 import { ThemeService } from '../core/theme.service';
 import { QuickSearchService } from './quick-search.service';
-import { SearchHit, SearchService, tokenize } from './search.service';
+import { SearchHit, SearchService, wordPattern } from './search.service';
 
-type Group = 'page' | 'topic' | 'post' | 'action';
+type Group = 'top' | 'page' | 'topic' | 'post' | 'text' | 'action';
 
 interface Row {
   id: string;
@@ -16,6 +17,10 @@ interface Row {
   icon: string;
   title: string;
   desc: string;
+  /** found only in the text: the piece of it with the words */
+  snippet?: string;
+  /** the words to mark in the title and the snippet */
+  marks?: string[];
   /** an address to open, or something to do */
   url?: string;
   run?: () => void;
@@ -26,8 +31,8 @@ interface Part {
   hit: boolean;
 }
 
-const GROUP_LABEL: Record<Group, TextKey> = { page: 'qsPages', topic: 'qsTopics', post: 'whatsNew', action: 'qsActions' };
-const GROUP_ICON: Record<Exclude<Group, 'action'>, string> = { page: 'pi pi-file', topic: 'pi pi-hashtag', post: 'pi pi-megaphone' };
+const GROUP_LABEL: Record<Group, TextKey> = { top: 'qsTop', page: 'qsPages', topic: 'qsTopics', post: 'whatsNew', text: 'qsInText', action: 'qsActions' };
+const KIND_ICON: Record<'page' | 'topic' | 'post', string> = { page: 'pi pi-file', topic: 'pi pi-hashtag', post: 'pi pi-megaphone' };
 /** Rows per group before "Show all" */
 const PER_GROUP = 5;
 
@@ -53,6 +58,7 @@ const EXAMPLES: { en: string; km: string }[] = [
 /**
  * QUICK SEARCH (as the Simplify app's): a panel near the top of the screen. One box finds everything on the site:
  * guide pages, the topics inside them (headings), What's new posts, and actions (home, What's new, language, theme).
+ * The best match comes first; what has the words only in its text comes after the names, with the piece of text shown.
  * Up / Down move, Enter opens, Esc clears the text and then closes. Ctrl + K (Cmd + K) or / opens it anywhere.
  */
 @Component({
@@ -158,9 +164,12 @@ const EXAMPLES: { en: string; km: string }[] = [
                       </span>
                       <span class="flex min-w-0 flex-1 flex-col">
                         <!-- one line: whitespace between the parts would show as a gap inside a word -->
-                        <span class="truncate text-sm text-color">@for (p of parts(r.title); track $index) {@if (p.hit) {<b class="font-semibold text-primary">{{ p.text }}</b>} @else {<span>{{ p.text }}</span>}}</span>
+                        <span class="truncate text-sm text-color">@for (p of parts(r.title, r.marks); track $index) {@if (p.hit) {<b class="font-bold text-primary">{{ p.text }}</b>} @else {<span>{{ p.text }}</span>}}</span>
                         @if (r.desc) {
-                          <span class="truncate text-xs text-muted-color">{{ r.desc }}</span>
+                          <span class="truncate text-xs text-muted-color">@for (p of parts(r.desc, r.marks); track $index) {@if (p.hit) {<b class="font-bold text-primary">{{ p.text }}</b>} @else {<span>{{ p.text }}</span>}}</span>
+                        }
+                        @if (r.snippet) {
+                          <span class="truncate text-[0.8rem] text-color">@for (p of parts(r.snippet, r.marks); track $index) {@if (p.hit) {<b class="font-bold text-primary">{{ p.text }}</b>} @else {<span>{{ p.text }}</span>}}</span>
                         }
                       </span>
                       @if (r.id === activeRow()?.id) {
@@ -232,8 +241,10 @@ export class QuickSearch {
     const dark = this.theme.dark();
     return [
       { id: 'qs-a-home', group: 'action', icon: 'pi pi-home', title: this.lang.t('qsGoHome'), desc: '', url: this.lang.link(''), words: 'home start help ទំព័រដើម ជំនួយ' },
-      { id: 'qs-a-guide', group: 'action', icon: 'pi pi-book', title: this.lang.t('qsGoGuide'), desc: '', url: this.lang.link('docs/getting-started'), words: 'guide getting started docs ការណែនាំ ចាប់ផ្តើម' },
-      { id: 'qs-a-new', group: 'action', icon: 'pi pi-megaphone', title: this.lang.t('qsGoWhatsNew'), desc: '', url: this.lang.link('whats-new'), words: "what's new whats new release notes changelog អ្វីដែលថ្មី" },
+      { id: 'qs-a-guide', group: 'action', icon: 'pi pi-book', title: this.lang.t('guide'), desc: '', url: this.lang.link('docs/getting-started'), words: 'guide getting started docs ការណែនាំ ចាប់ផ្តើម' },
+      { id: 'qs-a-new', group: 'action', icon: 'pi pi-megaphone', title: this.lang.t('whatsNew'), desc: '', url: this.lang.link('whats-new'), words: "what's new whats new release notes changelog អ្វីដែលថ្មី" },
+      { id: 'qs-a-pricing', group: 'action', icon: 'pi pi-tag', title: this.lang.t('pricing'), desc: '', url: this.lang.link('pricing'), words: 'plans pricing price cost subscription starter professional premium កញ្ចប់សេវា គម្រោង តម្លៃ' },
+      { id: 'qs-a-login', group: 'action', icon: 'pi pi-sign-in', title: this.lang.t('loginSimplify'), desc: '', run: () => window.open(LINKS.login, '_blank', 'noopener'), words: 'login log in sign in signin ចូល ចូលគណនី ចូលប្រើ' },
       {
         id: 'qs-a-lang',
         group: 'action',
@@ -255,25 +266,37 @@ export class QuickSearch {
     ];
   });
 
-  /** The results, by group: guide pages, topics on a page, What's new, actions. */
+  /** The results, by group: the best match, guide pages, topics on a page, What's new, found in the text, actions. */
   protected readonly groups = computed(() => {
     const q = this.text().trim().toLowerCase();
     if (!q) return [];
-    const all: Record<Group, Row[]> = { page: [], topic: [], post: [], action: [] };
+    const words = q.split(/\s+/);
+    const all: Record<Group, Row[]> = { top: [], page: [], topic: [], post: [], text: [], action: [] };
+
+    // actions: found by their name or by their other words; one with the words in its name is a best match
+    for (const a of this.actions()) {
+      const has = (s: string) => words.every((w) => new RegExp(wordPattern(w), 'iu').test(s));
+      if (has(a.title)) all.top.push({ ...a, group: 'top', marks: words });
+      else if (has(a.title + ' ' + a.words)) all.action.push(a);
+    }
     for (const h of this.hits()) {
-      const g: Group = /(^|\/)whats-new\//.test(h.route) ? 'post' : h.heading ? 'topic' : 'page';
+      const kind = /(^|\/)whats-new\//.test(h.route) ? 'post' : h.heading ? 'topic' : 'page';
+      const g: Group = h.rank === 0 ? 'text' : h.rank === 3 && kind === 'page' ? 'top' : kind;
       all[g].push({
-        id: 'qs-' + (h.route + (h.anchor ? '-' + h.anchor : '')).replace(/[^\w-]/g, '-'),
+        id: 'qs-' + (h.route + (h.anchor ? '-' + h.anchor : '')).replace(/[^\p{L}\p{M}\p{N}_-]/gu, '-'),
         group: g,
-        icon: GROUP_ICON[g as Exclude<Group, 'action'>],
+        icon: KIND_ICON[kind],
         // Khmer results: "Khmer · English"
         title: (h.heading || h.title) + (h.en ? ' · ' + h.en : ''),
-        desc: g === 'topic' ? (h.section ? h.section + ' › ' : '') + h.title : g === 'post' ? '' : h.section !== h.title ? h.section : '',
+        desc: kind === 'topic' ? (h.section ? h.section + ' › ' : '') + h.title : kind === 'post' ? (g === 'text' ? this.lang.t('whatsNew') : '') : h.section !== h.title ? h.section : '',
         url: '/' + h.route + (h.anchor ? '#' + h.anchor : ''),
+        snippet: h.snippet,
+        marks: h.marks,
       });
     }
-    all.action = this.actions().filter((a) => (a.title + ' ' + a.words).toLowerCase().includes(q));
-    const order: Group[] = ['page', 'topic', 'post', 'action'];
+    // no page has the words in its name: what an action is also called ("cost" -> Plans & Pricing) beats a word in a text
+    const named = all.top.length + all.page.length + all.topic.length + all.post.length > 0;
+    const order: Group[] = named ? ['top', 'page', 'topic', 'post', 'text', 'action'] : ['action', 'text'];
     const ex = this.expanded();
     return order
       .filter((g) => all[g].length && (!ex || ex === g))
@@ -411,15 +434,14 @@ export class QuickSearch {
     return GROUP_LABEL[g];
   }
 
-  /** The title with the typed words marked (Khmer split into its words, like the search). */
-  protected parts(title: string): Part[] {
-    const q = this.text().trim();
-    const words = [...new Set([q, ...tokenize(q, this.lang.lang())])].filter((w) => w.length > 0).sort((a, b) => b.length - a.length);
-    if (!words.length) return [{ text: title, hit: false }];
-    const re = new RegExp('(' + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
-    return title
-      .split(re)
-      .filter((s) => s)
-      .map((s) => ({ text: s, hit: words.some((w) => w.toLowerCase() === s.toLowerCase()) }));
+  /** The text with the matched words marked. */
+  protected parts(text: string, marks: string[] = []): Part[] {
+    const words = [...new Set(marks.map((w) => w.toLowerCase()))].filter((w) => w).sort((a, b) => b.length - a.length);
+    if (!words.length) return [{ text, hit: false }];
+    // split() with a group: every second piece is a match
+    return text
+      .split(new RegExp('(' + words.map(wordPattern).join('|') + ')', 'giu'))
+      .map((s, i) => ({ text: s, hit: i % 2 === 1 }))
+      .filter((p) => p.text);
   }
 }
