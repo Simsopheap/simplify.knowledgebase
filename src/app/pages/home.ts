@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { LangService } from '../core/lang.service';
 import { LINKS } from '../core/links';
+import { StatsService } from '../core/stats.service';
 import { TextKey } from '../core/i18n';
 import { SearchTrigger } from '../search/search-trigger';
 
@@ -96,7 +97,7 @@ const MORE: Card[] = [
           <app-search-trigger [big]="true" class="mx-auto mb-6 block max-w-md animate-fade-up [animation-delay:120ms]" />
           <div class="flex animate-fade-up flex-wrap items-center justify-center gap-3 [animation-delay:160ms]">
             <p-button size="small" [buttonProps]="{ autofocus: false }" [label]="lang.t('start')" icon="pi pi-arrow-right" iconPos="right" [routerLink]="lang.link('docs/getting-started')" />
-            <a [href]="links.login" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-md border border-primary bg-[var(--p-content-background)] px-2.5 py-2 text-sm font-medium text-primary no-underline transition-colors hover:bg-primary-50 dark:hover:bg-primary-950">
+            <a [href]="links.login" (click)="stats.event('login')" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-md border border-primary bg-[var(--p-content-background)] px-2.5 py-2 text-sm font-medium text-primary no-underline transition-colors hover:bg-primary-50 dark:hover:bg-primary-950">
               <i class="pi pi-sign-in text-sm" aria-hidden="true"></i>{{ lang.t('loginSimplify') }}
             </a>
           </div>
@@ -273,6 +274,7 @@ export class Home {
 
   protected readonly lang = inject(LangService);
   protected readonly links = LINKS;
+  protected readonly stats = inject(StatsService);
   protected readonly stages = STAGES;
   protected readonly more = MORE;
   protected readonly days = Array.from({ length: 15 }, (_, i) => i);

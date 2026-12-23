@@ -72,4 +72,5 @@ See [Sync errors](../integrations/sync-errors.md).
 
 **Does Simplify Help collect my data?**
 It counts visits, to improve the guides: which page was opened, from which country, and with what kind of browser and
-screen. It uses no cookies and does not collect your name or account. The counting service is GoatCounter.
+screen. The words you search for are counted too, except email addresses and long numbers. It uses no cookies and does
+not collect your name or account. The counting service is GoatCounter.

@@ -5,6 +5,7 @@ import { TextKey } from '../core/i18n';
 import { LINKS } from '../core/links';
 import { LangService } from '../core/lang.service';
 import { ContentService } from '../core/content.service';
+import { StatsService } from '../core/stats.service';
 import { ThemeService } from '../core/theme.service';
 import { QuickSearchService } from './quick-search.service';
 import { SearchHit, SearchService, wordPattern } from './search.service';
@@ -218,6 +219,7 @@ export class QuickSearch {
   private readonly theme = inject(ThemeService);
   private readonly search = inject(SearchService);
   private readonly content = inject(ContentService);
+  private readonly stats = inject(StatsService);
   private readonly router = inject(Router);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly input = viewChild<ElementRef<HTMLInputElement>>('input');
@@ -229,6 +231,8 @@ export class QuickSearch {
   protected readonly expanded = signal<Group | null>(null);
   private readonly activeId = signal<string | null>(null);
   private seq = 0;
+  /** words that found nothing, kept until the visitor is done with them (statistics) */
+  private missed = '';
   /** the focus before the panel opened, given back when it closes without opening anything */
   private before: HTMLElement | null = null;
 
@@ -244,7 +248,7 @@ export class QuickSearch {
       { id: 'qs-a-guide', group: 'action', icon: 'pi pi-book', title: this.lang.t('guide'), desc: '', url: this.lang.link('docs/getting-started'), words: 'guide getting started docs ការណែនាំ ចាប់ផ្តើម' },
       { id: 'qs-a-new', group: 'action', icon: 'pi pi-megaphone', title: this.lang.t('whatsNew'), desc: '', url: this.lang.link('whats-new'), words: "what's new whats new release notes changelog អ្វីដែលថ្មី" },
       { id: 'qs-a-pricing', group: 'action', icon: 'pi pi-tag', title: this.lang.t('pricing'), desc: '', url: this.lang.link('pricing'), words: 'plans pricing price cost subscription starter professional premium កញ្ចប់សេវា គម្រោង តម្លៃ' },
-      { id: 'qs-a-login', group: 'action', icon: 'pi pi-sign-in', title: this.lang.t('loginSimplify'), desc: '', run: () => window.open(LINKS.login, '_blank', 'noopener'), words: 'login log in sign in signin ចូល ចូលគណនី ចូលប្រើ' },
+      { id: 'qs-a-login', group: 'action', icon: 'pi pi-sign-in', title: this.lang.t('loginSimplify'), desc: '', run: () => this.login(), words: 'login log in sign in signin ចូល ចូលគណនី ចូលប្រើ' },
       {
         id: 'qs-a-lang',
         group: 'action',
@@ -313,7 +317,7 @@ export class QuickSearch {
   constructor() {
     // opening: an empty box with the cursor in it; load the index
     effect(() => {
-      if (!this.qs.visible()) return;
+      if (!this.qs.visible()) return untracked(() => this.searchDone());
       untracked(() => {
         this.before = document.activeElement as HTMLElement | null;
         void this.onInput('');
@@ -339,7 +343,10 @@ export class QuickSearch {
     this.activeId.set(null);
     this.expanded.set(null);
     const n = ++this.seq;
-    if (!value.trim()) {
+    const words = value.trim();
+    // other words now, not the same ones typed on or taken back: the ones that found nothing are final
+    if (this.missed && !(words && (this.missed.startsWith(words) || words.startsWith(this.missed)))) this.sendMissed();
+    if (!words) {
       this.hits.set([]);
       return;
     }
@@ -349,6 +356,29 @@ export class QuickSearch {
     this.hits.set(hits);
     this.busy.set(false);
     this.list()?.nativeElement.scrollTo({ top: 0 });
+    // found nothing, and the typing stopped for a second
+    if (!this.groups().length) setTimeout(() => n === this.seq && this.miss(words), 1000);
+  }
+
+  private miss(words: string): void {
+    if (!this.missed.startsWith(words)) this.missed = words;
+  }
+
+  private sendMissed(): void {
+    if (this.missed) this.stats.search('search-none', this.missed);
+    this.missed = '';
+  }
+
+  /** The panel closed: what is in the box counts too, without the wait. */
+  private searchDone(): void {
+    this.seq++; // the waiting second is over
+    if (this.text().trim() && !this.busy() && !this.groups().length) this.miss(this.text().trim());
+    this.sendMissed();
+  }
+
+  private login(): void {
+    this.stats.event('login');
+    window.open(LINKS.login, '_blank', 'noopener');
   }
 
   /** A suggestion chip: a menu page named exactly the word, or the only one with the word in its name, opens
@@ -398,6 +428,7 @@ export class QuickSearch {
   }
 
   protected openRow(r: Row): void {
+    if (this.text().trim()) this.stats.search('search', this.text());
     this.qs.close();
     this.before = null;
     if (r.run) r.run();

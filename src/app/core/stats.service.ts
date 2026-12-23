@@ -25,6 +25,8 @@ export class StatsService {
   private readonly document = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  /** the published site, with a site code; anywhere else nothing is kept or sent */
+  private on = false;
   /** the page counted last: a click on a heading of the same page is not a new visit */
   private last: string | null = null;
   /** the address asked for: an unknown page shows "page not found" under the address /404 */
@@ -35,6 +37,7 @@ export class StatsService {
   /** Called once, by the app shell. */
   start(): void {
     if (!this.browser || !STATS.code || this.document.location.hostname !== STATS.host) return;
+    this.on = true;
     this.router.events.subscribe((e) => {
       if (e instanceof NavigationStart) {
         if (e.url !== '/404') this.asked = e.url;
@@ -45,6 +48,18 @@ export class StatsService {
     // after the page is there, so the statistics never slow it down
     if (this.document.readyState === 'complete') this.load();
     else this.document.defaultView?.addEventListener('load', () => this.load(), { once: true });
+  }
+
+  /** Something the visitor did: a click on Login, Sign up... */
+  event(name: string): void {
+    // no title and no outside address: they belong to pages
+    if (this.on) this.send({ path: name, title: '', referrer: '', event: true });
+  }
+
+  /** The words of a finished search: 'search' led to an opened result, 'search-none' found nothing. */
+  search(kind: 'search' | 'search-none', text: string): void {
+    const words = cleanWords(text);
+    if (words) this.event(`${kind}: ${words}`);
   }
 
   private page(url: string): void {
@@ -86,6 +101,16 @@ export class StatsService {
     s.onerror = () => (this.waiting = null);
     this.document.head.appendChild(s);
   }
+}
+
+/**
+ * People may type a name or a number of their own. Nothing is sent ('') for an email address, or for 4 digits or more
+ * with only spaces, dots, dashes or slashes between them (a TIN, a phone number, an amount), in Latin or Khmer digits.
+ */
+function cleanWords(text: string): string {
+  const words = text.trim().replace(/\s+/g, ' ').toLowerCase();
+  if (words.length < 2 || words.includes('@') || /\p{Nd}(?:[\s.,/()-]*\p{Nd}){3}/u.test(words)) return '';
+  return [...words].slice(0, 40).join('').trim();
 }
 
 /** /km/docs/faq/?x#y -> /km/docs/faq; the home page is / */

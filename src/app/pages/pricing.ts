@@ -4,6 +4,7 @@ import { LangService } from '../core/lang.service';
 import { LINKS } from '../core/links';
 import { lessMotion } from '../core/motion';
 import { FEATURES, PLANS, Plan } from '../core/plans';
+import { StatsService } from '../core/stats.service';
 
 /**
  * PLANS & PRICING: the three plans with a Monthly / Annually switch, what each includes, and who to ask.
@@ -73,6 +74,7 @@ import { FEATURES, PLANS, Plan } from '../core/plans';
               </ul>
               <a
                 [href]="links.signUp"
+                (click)="stats.event('signup-' + p.name.toLowerCase())"
                 target="_blank"
                 rel="noopener"
                 [attr.aria-label]="lang.t('prSignUp') + ': ' + p.name"
@@ -84,7 +86,7 @@ import { FEATURES, PLANS, Plan } from '../core/plans';
         </div>
         <p class="mt-6 mb-0 text-center text-sm text-muted-color">
           {{ lang.t('prVat') }}
-          <a [href]="links.pricing" target="_blank" rel="noopener">{{ lang.t('prOfficial') }}</a>
+          <a [href]="links.pricing" (click)="stats.event('official-pricing')" target="_blank" rel="noopener">{{ lang.t('prOfficial') }}</a>
         </p>
       </div>
 
@@ -132,7 +134,7 @@ import { FEATURES, PLANS, Plan } from '../core/plans';
         <h2 class="mt-0 mb-1 text-xl font-bold">{{ lang.t('prAskTitle') }}</h2>
         <p class="mt-0 mb-4 text-muted-color">{{ lang.t('prAskText') }}</p>
         <ul class="m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
-          <li><i class="pi pi-telegram mr-2 text-primary" aria-hidden="true"></i><a [href]="links.telegram" target="_blank" rel="noopener">{{ lang.t('prDemo') }}</a></li>
+          <li><i class="pi pi-telegram mr-2 text-primary" aria-hidden="true"></i><a [href]="links.telegram" (click)="stats.event('telegram')" target="_blank" rel="noopener">{{ lang.t('prDemo') }}</a></li>
           <li class="whitespace-nowrap"><i class="pi pi-phone mr-2 text-primary" aria-hidden="true"></i><a href="tel:+85570233966">070 233 966</a> / <a href="tel:+85577233966">077 233 966</a></li>
           <li><i class="pi pi-envelope mr-2 text-primary" aria-hidden="true"></i><a href="mailto:info@localizebook.com">info&#64;localizebook.com</a></li>
         </ul>
@@ -144,6 +146,7 @@ import { FEATURES, PLANS, Plan } from '../core/plans';
 export class Pricing {
   protected readonly lang = inject(LangService);
   protected readonly links = LINKS;
+  protected readonly stats = inject(StatsService);
   protected readonly plans = PLANS;
   protected readonly features = FEATURES;
   /** paying for a year (the lower price) is shown first */

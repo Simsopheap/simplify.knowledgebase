@@ -4,6 +4,7 @@ import { Button } from 'primeng/button';
 import { Lang } from '../core/i18n';
 import { LangService } from '../core/lang.service';
 import { LINKS } from '../core/links';
+import { StatsService } from '../core/stats.service';
 import { ThemeService } from '../core/theme.service';
 import { SearchTrigger } from '../search/search-trigger';
 
@@ -107,6 +108,7 @@ import { SearchTrigger } from '../search/search-trigger';
         <!-- LOGIN: a plain link to the app's sign-in page (this site does not know who is signed in) -->
         <a
           [href]="urls.login"
+          (click)="stats.event('login')"
           target="_blank"
           rel="noopener"
           [attr.aria-label]="lang.t('loginSimplify')"
@@ -123,6 +125,7 @@ export class Topbar {
   protected readonly lang = inject(LangService);
   protected readonly theme = inject(ThemeService);
   protected readonly urls = LINKS;
+  protected readonly stats = inject(StatsService);
   readonly menu = output<void>();
   protected readonly langOpen = signal(false);
   protected readonly langs: Lang[] = ['en', 'km'];
