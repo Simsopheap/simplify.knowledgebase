@@ -47,7 +47,6 @@ Some cards have a small "Need ...?" link next to them, for example **Import, or 
 
 - **First time? Set up:** the links at the top of the guide open the pages to set up a new business. See
   [First-time setup](./first-time-setup.md).
-- **Hide guide** folds the guide to one line; **Show guide** opens it again. Simplify remembers your choice.
 - **All shortcuts** lists the keyboard shortcuts (also **Alt + K**).
 
 You see only the cards your package and your role allow. For example, the Tax on Income tab shows only when your
