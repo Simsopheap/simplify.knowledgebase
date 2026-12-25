@@ -17,6 +17,18 @@ Quick Search finds any place in Simplify: a page, a report, a setting, or an act
 
 Type what you want, use the arrow keys to pick it, and press **Enter** to open it.
 
+## Go back to a recent place
+
+With nothing typed, **Recent** shows the last 5 places you opened from Quick Search, newest first.
+
+- The newest one is already selected. Press **Enter** to open it, or use the arrow keys to pick another.
+- Click **×** on a place to remove it from the list, or **Clear** to remove them all.
+- Each business has its own list. It is kept in this browser only, so you do not see it on another computer.
+
+## Switch to another business
+
+Type **@** to list your businesses, then type part of a name to find one. Press **Enter** to switch to it.
+
 ## Tips
 
 - **Short names work:** **P&L**, **GL**, **TB**, **AP**, **AR**, **COA**, **JE**, **VAT EOM** and more.
