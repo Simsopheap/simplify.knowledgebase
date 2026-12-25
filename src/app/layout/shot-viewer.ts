@@ -5,6 +5,8 @@ import { lessMotion } from '../core/motion';
 
 interface Shot {
   src: string;
+  /** the name it is saved under */
+  file: string;
   alt: string;
 }
 
@@ -35,6 +37,9 @@ const STEP = 1.4;
               <i class="pi pi-search-plus"></i>
             </button>
             <span class="sv-sep" aria-hidden="true"></span>
+            <a class="sv-btn" [href]="s.src" [attr.download]="s.file" [attr.aria-label]="lang.t('svDownload')" [title]="lang.t('svDownload')">
+              <i class="pi pi-download"></i>
+            </a>
             <a class="sv-btn sv-open" [href]="s.src" target="_blank" rel="noopener" [attr.aria-label]="lang.t('svOpen')" [title]="lang.t('svOpen')">
               <i class="pi pi-external-link"></i>
             </a>
@@ -277,7 +282,8 @@ export class ShotViewer {
     this.nat = { w: img?.naturalWidth || 0, h: img?.naturalHeight || 0 };
     this.z = 1;
     this.zoom.set(1);
-    this.shot.set({ src: a.href, alt: img?.alt || a.title || '' });
+    const file = a.parentElement?.querySelector<HTMLAnchorElement>('a.shot-download')?.download ?? '';
+    this.shot.set({ src: a.href, file, alt: img?.alt || a.title || '' });
     afterNextRender(
       () => {
         this.closeRef()?.nativeElement.focus({ preventScroll: true });

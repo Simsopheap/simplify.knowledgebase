@@ -65,6 +65,7 @@ const T = {
   svZoomIn: { en: 'Zoom in', km: 'ពង្រីក' },
   svZoomOut: { en: 'Zoom out', km: 'បង្រួម' },
   svFit: { en: 'Fit to screen', km: 'សមនឹងអេក្រង់' },
+  svDownload: { en: 'Download image', km: 'ទាញយករូបភាព' },
   svOpen: { en: 'Open in a new tab', km: 'បើកក្នុងផ្ទាំងថ្មី' },
   onThisPage: { en: 'On this page', km: 'នៅលើទំព័រនេះ' },
   previous: { en: 'Previous', km: 'មុន' },

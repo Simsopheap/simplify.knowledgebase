@@ -126,8 +126,10 @@ function render(md, ctx) {
         const l = has(ctx.lang) ? ctx.lang : has(DEFAULT_LANG) ? DEFAULT_LANG : null;
         if (!l) { errors.push(`${ctx.where}: missing screenshot "${name}"`); return ''; }
         const src = `img/shots/${l}/${name}.webp`;
-        // a click opens the picture full size
-        return `<a class="shot-link" href="${src}" target="_blank" rel="noopener" title="${text}"><img class="shot" src="${src}" alt="${text}" width="1600" height="1000" loading="lazy" decoding="async" /></a>`;
+        // a click opens the picture full size; the button under it saves the picture
+        const save = ctx.lang === 'km' ? 'ទាញយករូបភាព' : 'Download image';
+        const button = `<a class="shot-download" href="${src}" download="simplify-${name}-${l}.webp" aria-label="${save}: ${text}"><i class="pi pi-download" aria-hidden="true"></i>${save}</a>`;
+        return `<span class="shot-box"><a class="shot-link" href="${src}" target="_blank" rel="noopener" title="${text}"><img class="shot" src="${src}" alt="${text}" width="1600" height="1000" loading="lazy" decoding="async" /></a>${button}</span>`;
       },
       // wide tables scroll on phones
       table(token) {
@@ -139,7 +141,7 @@ function render(md, ctx) {
   const html = marked.parse(notes(md)).replace(/>([^<]+)</g, (_, t) =>
     '>' + t.replace(/\b(?:Alt|Ctrl|Cmd|Shift)(?: \+ (?:Alt|Ctrl|Cmd|Shift|Enter|Esc|[A-Za-z0-9/]))+(?![A-Za-z0-9])/g, '<span class="keys">$&</span>') + '<');
   // section text for search: split the html at each h2, without the screenshots (their description can hold a ">")
-  const plain = (h) => htmlToText(h.replace(/<a class="shot-link"[\s\S]*?<\/a>/g, ' '));
+  const plain = (h) => htmlToText(h.replace(/<span class="shot-box">[\s\S]*?<\/span>/g, ' '));
   const parts = html.split(/<h2 id="[^"]*">/);
   sections[0].text = plain(parts[0] || '');
   for (let i = 1; i < parts.length && i < sections.length; i++) {

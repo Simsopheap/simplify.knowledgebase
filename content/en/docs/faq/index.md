@@ -18,6 +18,10 @@ Yes: press **Alt + K** in Simplify.
 Your plan, or your role, does not include it. For example, Report needs the Accounting part of the plan, and a Read Only
 user cannot change anything. Ask your Admin. See [Users, roles and branches](../settings/users-and-branches.md).
 
+**Why was I signed out? It says "Your session has ended".**
+Your account was signed in somewhere else, or your session expired. Click **OK**, or wait for the countdown, to go to
+Subscriptions. Then open your business again to continue. See [Sign in](../getting-started/sign-in.md).
+
 ## Monthly work
 
 **Why can't I change a month?**
