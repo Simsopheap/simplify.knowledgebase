@@ -73,7 +73,10 @@ import { SearchTrigger } from '../search/search-trigger';
             [attr.aria-label]="lang.t('language')"
             (click)="langOpen.set(!langOpen()); $event.stopPropagation()"
           >
-            <img [src]="'img/flags/' + lang.lang() + '.svg'" alt="" width="21" height="14" class="h-3.5 w-[1.3125rem] rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.12)]" />
+            <!-- both flags load with the page, only the current one shows: the menu never opens with a blank flag -->
+            @for (l of langs; track l) {
+              <img [src]="'img/flags/' + l + '.svg'" [hidden]="l !== lang.lang()" alt="" width="21" height="14" class="h-3.5 w-[1.3125rem] rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.12)]" />
+            }
             <span class="hidden md:inline" [attr.lang]="lang.lang()">{{ names[lang.lang()] }}</span>
             <i class="pi pi-chevron-down text-[0.65rem] text-muted-color transition-transform" [class.rotate-180]="langOpen()"></i>
           </button>
