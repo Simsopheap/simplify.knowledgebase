@@ -37,7 +37,7 @@ const STEP = 1.4;
               <i class="pi pi-search-plus"></i>
             </button>
             <span class="sv-sep" aria-hidden="true"></span>
-            <a class="sv-btn" [href]="s.src" [attr.download]="s.file" [attr.aria-label]="lang.t('svDownload')" [title]="lang.t('svDownload')">
+            <a class="sv-btn sv-download" [href]="s.src" [attr.download]="s.file" [attr.aria-label]="lang.t('svDownload')" [title]="lang.t('svDownload')">
               <i class="pi pi-download"></i>
             </a>
             <a class="sv-btn sv-open" [href]="s.src" target="_blank" rel="noopener" [attr.aria-label]="lang.t('svOpen')" [title]="lang.t('svOpen')">
@@ -274,7 +274,14 @@ export class ShotViewer {
   /** A screenshot in a page: open it here (Ctrl / Shift / middle click keep the browser's new tab). */
   protected onDocClick(e: MouseEvent): void {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const a = (e.target as HTMLElement | null)?.closest?.('a.shot-link') as HTMLAnchorElement | null;
+    const target = e.target as HTMLElement | null;
+    const save = target?.closest?.<HTMLAnchorElement>('a.shot-download, a.sv-download');
+    if (save) {
+      e.preventDefault();
+      void this.savePng(save.href, save.download);
+      return;
+    }
+    const a = target?.closest?.<HTMLAnchorElement>('a.shot-link');
     if (!a) return;
     const img = a.querySelector('img');
     e.preventDefault();
@@ -291,6 +298,31 @@ export class ShotViewer {
       },
       { injector: this.injector },
     );
+  }
+
+  /** Save a screenshot as a .png, made here from the site's .webp; the .webp itself when that fails. */
+  private async savePng(src: string, file: string): Promise<void> {
+    const link = document.createElement('a');
+    link.href = src;
+    link.download = file;
+    try {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.getContext('2d')!.drawImage(img, 0, 0);
+      const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
+      if (blob) {
+        link.href = URL.createObjectURL(blob);
+        link.download = file.replace(/\.webp$/, '.png');
+        setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+      }
+    } catch {
+      // the link still points to the .webp
+    }
+    link.click();
   }
 
   protected onLoad(): void {
