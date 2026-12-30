@@ -3,7 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { LangService } from '../core/lang.service';
 import { LINKS } from '../core/links';
 import { lessMotion } from '../core/motion';
-import { FEATURES, PLANS, Plan } from '../core/plans';
+import { CARD_FEATURES, FEATURE_GROUPS, PLANS, Plan } from '../core/plans';
 import { StatsService } from '../core/stats.service';
 
 /**
@@ -63,12 +63,17 @@ import { StatsService } from '../core/stats.service';
                 <p [class]="'mt-1 mb-0 text-sm ' + softClass(p)">{{ p.text[lang.lang()] }}</p>
               </div>
               <ul class="mt-5 mb-7 flex list-none flex-col gap-2.5 p-0 text-sm">
-                @for (x of included(i); track x; let first = $first, n = $index) {
+                @for (x of included(i); track x.text; let first = $first, n = $index) {
                   <li class="flex items-start gap-2.5">
                     <span [style.--i]="n" [class]="'animate-pop stagger mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ' + (p.popular ? 'bg-white/25' : 'bg-primary-100 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300')" aria-hidden="true">
                       <i class="pi pi-check text-[0.6rem]"></i>
                     </span>
-                    <span [class]="first ? 'font-semibold' : ''">{{ x }}</span>
+                    <span [class]="first || x.top ? 'font-semibold' : ''"
+                      >{{ x.text }}
+                      @if (x.top) {
+                        <span [class]="'mt-1 block text-[0.8125rem] leading-5 font-normal ' + softClass(p)">{{ x.top }}</span>
+                      }
+                    </span>
                   </li>
                 }
               </ul>
@@ -91,17 +96,21 @@ import { StatsService } from '../core/stats.service';
       </div>
 
       <div class="mx-auto max-w-5xl px-4 pb-10 sm:px-8">
-      <h2 class="reveal-on-scroll mt-12 mb-4 text-xl font-bold">{{ lang.t('prCompare') }}</h2>
-      <!-- The plan names stay at the top while the table is read: no box with its own scrolling here, or they would stick
-           to that box and not to the page. Phones: no sideways scroll, a feature's name is on its own line above its three
-           marks (each row a grid; the roles keep it a table for screen readers). -->
-      <div class="reveal-on-scroll relative rounded-xl border border-surface-200 dark:border-surface-700">
+      <!-- Soft look: no box; a rounded bar with a double border for the plan names (its green is a layer on the page's colour, so no row shows
+           behind its round corners), light lines between the rows, the group names in green.
+           The page scrolls, not the table: the title and the plan names stay at the top while the rows are read, until the
+           table ends. No box with its own scrolling here, or they would stick to that box. Phones (also held sideways):
+           only the plan names stay, to leave room for the rows; no sideways scroll, a feature's name is on its own line above
+           its three marks (each row a grid; the roles keep it a table for screen readers). -->
+      <div class="mt-9">
+      <h2 class="reveal-on-scroll m-0 flex h-15 items-center bg-surface-0 text-xl font-bold md:[@media(min-height:500px)]:sticky md:[@media(min-height:500px)]:top-0 md:[@media(min-height:500px)]:z-20 dark:bg-surface-900">{{ lang.t('prCompare') }}</h2>
+      <div class="reveal-on-scroll relative">
         <table role="table" [attr.aria-label]="lang.t('prCompare')" class="w-full border-separate border-spacing-0 text-left max-md:block">
-          <thead role="rowgroup" class="sticky top-0 z-10 max-md:block">
+          <thead role="rowgroup" class="sticky top-0 z-10 max-md:block md:[@media(min-height:500px)]:top-[calc(3.75rem-1px)]">
             <tr role="row" class="max-md:grid max-md:grid-cols-3">
-              <th role="columnheader" scope="col" class="rounded-tl-xl border-b border-surface-200 bg-surface-50 px-4 py-3 font-semibold max-md:sr-only dark:border-surface-700 dark:bg-surface-950">{{ lang.t('prFeature') }}</th>
+              <th role="columnheader" scope="col" class="isolate bg-surface-0 before:absolute before:inset-x-0 before:top-0.5 before:bottom-0 before:-z-10 before:border-y-4 before:border-double before:border-primary-200 before:bg-primary-50 dark:bg-surface-900 dark:before:border-primary-500/35 dark:before:bg-primary-500/10 px-4 py-3 font-semibold before:rounded-l-xl before:border-l-4 max-md:sr-only md:relative">{{ lang.t('prFeature') }}</th>
               @for (p of plans; track p.name) {
-                <th role="columnheader" scope="col" [class]="'border-b border-surface-200 bg-surface-50 px-1 py-3 text-center font-semibold last:rounded-tr-xl max-md:text-sm max-md:nth-2:rounded-tl-xl md:w-32 md:px-3 dark:border-surface-700 dark:bg-surface-950 ' + (p.popular ? 'text-primary-700 dark:text-primary-400' : '')">{{ p.name }}</th>
+                <th role="columnheader" scope="col" [class]="'relative isolate bg-surface-0 before:absolute before:inset-x-0 before:top-0.5 before:bottom-0 before:-z-10 before:border-y-4 before:border-double before:border-primary-200 before:bg-primary-50 dark:bg-surface-900 dark:before:border-primary-500/35 dark:before:bg-primary-500/10 px-1 py-3 text-center font-semibold last:before:rounded-r-xl last:before:border-r-4 max-md:text-sm max-md:nth-2:before:rounded-l-xl max-md:nth-2:before:border-l-4 md:w-32 md:px-3 ' + (p.popular ? 'text-primary-700 dark:text-primary-400' : '')">{{ p.name }}</th>
               }
             </tr>
           </thead>
@@ -112,22 +121,28 @@ import { StatsService } from '../core/stats.service';
                 <td role="cell" class="px-1 py-2.5 text-center font-semibold md:px-3">{{ count(p.transactions) }}</td>
               }
             </tr>
-            @for (f of features; track f.name.en) {
+            @for (g of groups; track g.title) {
               <tr role="row" class="max-md:grid max-md:grid-cols-3">
-                <th role="rowheader" scope="row" class="border-t border-surface-200 px-4 py-2.5 font-normal max-md:col-span-3 max-md:pb-0 dark:border-surface-700">{{ f.name[lang.lang()] }}</th>
-                @for (p of plans; track p.name; let i = $index) {
-                  <td role="cell" class="px-1 py-2.5 text-center md:border-t md:border-surface-200 md:px-3 md:dark:border-surface-700">
-                    @if (i >= f.from) {
-                      <i class="pi pi-check text-primary" aria-hidden="true"></i><span class="sr-only">{{ lang.t('prYes') }}</span>
-                    } @else {
-                      <span class="text-muted-color" aria-hidden="true">–</span><span class="sr-only">{{ lang.t('prNo') }}</span>
-                    }
-                  </td>
-                }
+                <th role="rowheader" scope="colgroup" colspan="4" class="px-4 pt-7 pb-2 text-sm font-semibold text-primary-700 max-md:col-span-3 dark:text-primary-400">{{ lang.t(g.title) }}</th>
               </tr>
+              @for (f of g.features; track f.name.en) {
+                <tr role="row" class="max-md:grid max-md:grid-cols-3">
+                  <th role="rowheader" scope="row" class="border-t border-surface-100 px-4 py-2.5 font-normal max-md:col-span-3 max-md:pb-0 dark:border-surface-800">{{ f.name[lang.lang()] }}</th>
+                  @for (p of plans; track p.name; let i = $index) {
+                    <td role="cell" class="px-1 py-2.5 text-center md:border-t md:border-surface-100 md:px-3 md:dark:border-surface-800">
+                      @if (i >= f.from) {
+                        <i class="pi pi-check text-primary" aria-hidden="true"></i><span class="sr-only">{{ lang.t('prYes') }}</span>
+                      } @else {
+                        <span class="text-muted-color" aria-hidden="true">–</span><span class="sr-only">{{ lang.t('prNo') }}</span>
+                      }
+                    </td>
+                  }
+                </tr>
+              }
             }
           </tbody>
         </table>
+      </div>
       </div>
 
       <section class="reveal-on-scroll mt-10 rounded-xl border border-surface-200 p-6 dark:border-surface-700">
@@ -148,7 +163,7 @@ export class Pricing {
   protected readonly links = LINKS;
   protected readonly stats = inject(StatsService);
   protected readonly plans = PLANS;
-  protected readonly features = FEATURES;
+  protected readonly groups = FEATURE_GROUPS;
   /** paying for a year (the lower price) is shown first */
   protected readonly annual = signal(true);
 
@@ -193,13 +208,13 @@ export class Pricing {
   protected count(n: number): string {
     return n.toLocaleString('en-US');
   }
-  /** The list on a card: the transactions, the plan before it, then what this plan adds. */
-  protected included(i: number): string[] {
+  /** The list on a card: the transactions, the plan before it with its best features, then what this plan adds. */
+  protected included(i: number): { text: string; top?: string }[] {
     const l = this.lang.lang();
     return [
-      this.count(PLANS[i].transactions) + ' ' + this.lang.t('prTransactions'),
-      ...(i ? [this.lang.t('prEverything') + ' ' + PLANS[i - 1].name] : []),
-      ...FEATURES.filter((f) => f.from === i).map((f) => f.name[l]),
+      { text: this.count(PLANS[i].transactions) + ' ' + this.lang.t('prTransactions') },
+      ...(i ? [{ text: this.lang.t('prEverything') + ' ' + PLANS[i - 1].name, top: PLANS[i - 1].top?.[l] }] : []),
+      ...CARD_FEATURES.filter((f) => f.from === i).map((f) => ({ text: f.name[l] })),
     ];
   }
   /** The popular card is 2.5rem taller at both ends; its padding gives that back, so its rows stay level with the others. */
