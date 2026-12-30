@@ -62,6 +62,15 @@ const T = {
   prAskTitle: { en: 'Questions before you choose?', km: 'មានសំណួរមុនពេលជ្រើសរើសទេ?' },
   prAskText: { en: 'We answer Monday to Friday, 9:00 AM to 5:00 PM.', km: 'យើងឆ្លើយតបពីថ្ងៃចន្ទ ដល់ថ្ងៃសុក្រ ម៉ោង 9:00 ព្រឹក ដល់ 5:00 ល្ងាច។' },
   prDemo: { en: 'Request a demo on Telegram', km: 'ស្នើសុំការបង្ហាញសាកល្បងតាម Telegram' },
+  // Video guides (the videos themselves: videos.ts)
+  videos: { en: 'Video guides', km: 'វីដេអូណែនាំ' },
+  videosText: { en: 'Short videos in Khmer that show you how to use Simplify.', km: 'វីដេអូខ្លីៗ ដែលបង្ហាញពីរបៀបប្រើប្រាស់ Simplify។' },
+  videosCard: { en: 'Watch how to use Simplify in short videos.', km: 'មើលរបៀបប្រើ Simplify តាមវីដេអូខ្លីៗ។' },
+  vdPlay: { en: 'Play', km: 'ចាក់វីដេអូ' },
+  vdNow: { en: 'Now playing', km: 'កំពុងចាក់' },
+  vdGuide: { en: 'Read the guide', km: 'អានការណែនាំ' },
+  vdSubscribe: { en: 'Subscribe', km: 'ជាវ' },
+  vdYoutube: { en: 'Watch on YouTube', km: 'មើលលើ YouTube' },
   // the screenshot viewer
   screenshot: { en: 'Screenshot', km: 'រូបថតអេក្រង់' },
   svClose: { en: 'Close', km: 'បិទ' },

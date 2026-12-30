@@ -32,6 +32,7 @@ const MORE: Card[] = [
   { icon: 'integrations', title: 'integrations', text: 'integrationsText', path: 'docs/integrations' },
   { icon: 'faq', title: 'faq', text: 'faqText', path: 'docs/faq' },
   { icon: 'glossary', title: 'glossary', text: 'glossaryText', path: 'docs/glossary' },
+  { icon: 'videos', title: 'videos', text: 'videosCard', path: 'videos' },
   { icon: 'pricing', title: 'pricing', text: 'pricingCard', path: 'pricing' },
 ];
 
@@ -236,6 +237,10 @@ const MORE: Card[] = [
                   <text x="12" y="30" font-size="22" font-weight="700" fill="currentColor" stroke="none" font-family="Inter, sans-serif">Aa</text>
                   <text x="12" y="64" font-size="22" font-weight="700" fill="currentColor" stroke="none" font-family="'Kantumruy Pro', sans-serif">ក</text>
                   <path d="M50 18h56M50 26h40M50 52h56M50 60h30" /><path d="M10 42h100" stroke-dasharray="2 4" />
+                }
+                @case ('videos') {
+                  <rect x="14" y="8" width="92" height="54" rx="6" /><path d="M53 25l18 10-18 10z" />
+                  <path d="M14 72h30M52 72h54" stroke-dasharray="3 3" /><circle cx="48" cy="72" r="3" />
                 }
                 @case ('pricing') {
                   <rect x="8" y="24" width="28" height="44" rx="4" /><rect x="46" y="12" width="28" height="56" rx="4" /><rect x="84" y="24" width="28" height="44" rx="4" />

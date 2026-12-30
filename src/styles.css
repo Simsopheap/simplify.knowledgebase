@@ -1981,12 +1981,12 @@
 /* QUICK SEARCH BUTTON in the top bar: a green light runs round its border at one steady size and speed. The ring
    (.qs-ring) shows only the 1px border; the light (.qs-ring-light) is a soft streak moved along the rounded edge by
    offset-path, so it is the same length on the long sides and the round ends. Brighter on hover; still with less
-   motion. */
+   motion. Also round Subscribe on the Video guides page: --ring-color and --ring-size change its colour and thickness. */
 @layer components {
   .qs-ring {
     position: absolute;
-    inset: -1px;
-    padding: 1px;
+    inset: calc(-1 * var(--ring-size, 1px));
+    padding: var(--ring-size, 1px);
     border-radius: inherit;
     pointer-events: none;
     overflow: hidden;
@@ -2012,15 +2012,15 @@
     background: linear-gradient(
       90deg,
       transparent,
-      var(--p-primary-color) 70%,
-      color-mix(in srgb, var(--p-primary-color) 55%, white) 92%,
+      var(--ring-color, var(--p-primary-color)) 70%,
+      color-mix(in srgb, var(--ring-color, var(--p-primary-color)) 55%, white) 92%,
       transparent
     );
     offset-path: inset(0 round 9999px);
     offset-rotate: auto;
     animation: qs-ring-run 4.5s linear infinite;
   }
-  .qs-trigger:hover .qs-ring {
+  :is(.qs-trigger, a):hover > .qs-ring {
     opacity: 1;
   }
   @keyframes qs-ring-run {

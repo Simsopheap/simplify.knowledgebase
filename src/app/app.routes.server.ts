@@ -16,6 +16,8 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'km/whats-new', renderMode: RenderMode.Prerender },
   { path: 'pricing', renderMode: RenderMode.Prerender },
   { path: 'km/pricing', renderMode: RenderMode.Prerender },
+  { path: 'videos', renderMode: RenderMode.Prerender },
+  { path: 'km/videos', renderMode: RenderMode.Prerender },
   { path: 'docs/:section', renderMode: RenderMode.Prerender, getPrerenderParams: params('docs/', ['section']) },
   { path: 'docs/:section/:page', renderMode: RenderMode.Prerender, getPrerenderParams: params('docs/', ['section', 'page']) },
   { path: 'km/docs/:section', renderMode: RenderMode.Prerender, getPrerenderParams: params('km/docs/', ['section']) },

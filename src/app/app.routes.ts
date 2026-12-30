@@ -5,6 +5,7 @@ import { Home } from './pages/home';
 import { Pricing } from './pages/pricing';
 import { NotFound } from './pages/not-found';
 import { pageResolver } from './pages/page.resolver';
+import { Videos } from './pages/videos';
 import { WhatsNew } from './pages/whats-new';
 
 /** The same pages in both languages: English at the root, Khmer under km/. */
@@ -21,6 +22,7 @@ const pages: Routes = [
   },
   { path: 'whats-new', component: WhatsNew },
   { path: 'pricing', component: Pricing },
+  { path: 'videos', component: Videos },
   { path: 'whats-new/:slug', component: DocPage, resolve: { page: pageResolver } },
 ];
 

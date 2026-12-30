@@ -247,6 +247,7 @@ export class QuickSearch {
       { id: 'qs-a-home', group: 'action', icon: 'pi pi-home', title: this.lang.t('qsGoHome'), desc: '', url: this.lang.link(''), words: 'home start help ទំព័រដើម ជំនួយ' },
       { id: 'qs-a-guide', group: 'action', icon: 'pi pi-book', title: this.lang.t('guide'), desc: '', url: this.lang.link('docs/getting-started'), words: 'guide getting started docs ការណែនាំ ចាប់ផ្តើម' },
       { id: 'qs-a-new', group: 'action', icon: 'pi pi-megaphone', title: this.lang.t('whatsNew'), desc: '', url: this.lang.link('whats-new'), words: "what's new whats new release notes changelog អ្វីដែលថ្មី" },
+      { id: 'qs-a-videos', group: 'action', icon: 'pi pi-video', title: this.lang.t('videos'), desc: '', url: this.lang.link('videos'), words: 'video videos youtube watch tutorial guide វីដេអូ មើល បង្រៀន' },
       { id: 'qs-a-pricing', group: 'action', icon: 'pi pi-tag', title: this.lang.t('pricing'), desc: '', url: this.lang.link('pricing'), words: 'plans pricing price cost subscription starter professional premium កញ្ចប់សេវា គម្រោង តម្លៃ' },
       { id: 'qs-a-login', group: 'action', icon: 'pi pi-sign-in', title: this.lang.t('loginSimplify'), desc: '', run: () => this.login(), words: 'login log in sign in signin ចូល ចូលគណនី ចូលប្រើ' },
       {

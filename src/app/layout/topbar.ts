@@ -8,7 +8,7 @@ import { StatsService } from '../core/stats.service';
 import { ThemeService } from '../core/theme.service';
 import { SearchTrigger } from '../search/search-trigger';
 
-/** TOP BAR: logo, Guide, What's new, Plans & Pricing; Quick Search and Login (only their icons on a phone), language, theme. */
+/** TOP BAR: logo, Guide, What's new, Video guides, Plans & Pricing; Quick Search and Login (only their icons on a phone), language, theme. */
 @Component({
   selector: 'app-topbar',
   host: { '(document:click)': 'langOpen.set(false)', '(document:keydown.escape)': 'langOpen.set(false)' },
@@ -43,12 +43,19 @@ import { SearchTrigger } from '../search/search-trigger';
             [attr.aria-current]="active() === 1 ? 'page' : null"
             >{{ lang.t('whatsNew') }}</a
           >
-          <!-- from lg: a tablet's bar has no room for it (the Home page card and Quick Search open it there) -->
+          <!-- only where the bar has room: Video guides from 1150px, Plans & Pricing from lg (the Home page cards and Quick Search open them everywhere) -->
+          <a
+            #navLink
+            [routerLink]="lang.link('videos')"
+            [class]="navClass(2) + ' max-[1150px]:hidden'"
+            [attr.aria-current]="active() === 2 ? 'page' : null"
+            >{{ lang.t('videos') }}</a
+          >
           <a
             #navLink
             [routerLink]="lang.link('pricing')"
-            [class]="navClass(2) + ' max-lg:hidden'"
-            [attr.aria-current]="active() === 2 ? 'page' : null"
+            [class]="navClass(3) + ' max-lg:hidden'"
+            [attr.aria-current]="active() === 3 ? 'page' : null"
             >{{ lang.t('pricing') }}</a
           >
           <span
@@ -137,10 +144,10 @@ export class Topbar {
   /** Guide pages: the menu (and its search box) is on the left; on a phone it opens from the menu button. */
   protected readonly isDocs = computed(() => this.lang.path().startsWith('docs'));
 
-  /** The open top menu: 0 Guide, 1 What's new, 2 Plans & Pricing, -1 none (home page). */
+  /** The open top menu: 0 Guide, 1 What's new, 2 Video guides, 3 Plans & Pricing, -1 none (home page). */
   protected readonly active = computed(() => {
     const p = this.lang.path();
-    return p.startsWith('docs') ? 0 : p.startsWith('whats-new') ? 1 : p === 'pricing' ? 2 : -1;
+    return p.startsWith('docs') ? 0 : p.startsWith('whats-new') ? 1 : p === 'videos' ? 2 : p === 'pricing' ? 3 : -1;
   });
   private readonly links = viewChildren<ElementRef<HTMLElement>>('navLink');
   /** The underline: under the text of the open menu (its padding left out). */
