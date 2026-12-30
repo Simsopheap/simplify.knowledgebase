@@ -78,8 +78,10 @@ async function title({ id }) {
  */
 async function description({ id }) {
   const page = await (await get(`https://www.youtube.com/watch?v=${id}`)).text();
-  const found = page.match(/"shortDescription":("(?:[^"\\]|\\.)*")/)?.[1];
-  if (found === undefined) throw new Error('no description on the page');
+  // the player's copy; GitHub's server gets a page without it, so else the one shown under the video
+  const string = '("(?:[^"\\\\]|\\\\.)*")';
+  const found = (page.match(new RegExp(`"shortDescription":${string}`)) ?? page.match(new RegExp(`"attributedDescription":\\{"content":${string}`)))?.[1];
+  if (found === undefined) throw new Error(`no description on the page (${page.length} characters, ${page.match(/"playabilityStatus":\{"status":"(\w+)"/)?.[1] ?? 'no player'})`);
   const text = JSON.parse(found);
   const sentence = {
     en: text.match(/(?:^|[.!?]\s+)This video shows (?:you )?([^\n]{10,220}?[.!])(?=\s|$)/m)?.[1],
