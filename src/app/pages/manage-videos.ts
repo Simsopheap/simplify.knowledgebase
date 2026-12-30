@@ -17,8 +17,8 @@ const T = {
   text: { en: 'Videos you add here always stay on the Video guides page, after the ones in your YouTube playlist.', km: 'វីដេអូដែលអ្នកបន្ថែមនៅទីនេះ នៅលើទំព័រវីដេអូណែនាំជានិច្ច បន្ទាប់ពីវីដេអូក្នុង YouTube playlist របស់អ្នក។' },
   key: { en: 'GitHub key', km: 'GitHub key' },
   keyText: { en: 'Only the owner of this site can save videos. The key is sent to GitHub only.', km: 'មានតែម្ចាស់គេហទំព័រនេះទេ ដែលអាចរក្សាទុកវីដេអូ។ Key ផ្ញើទៅ GitHub តែប៉ុណ្ណោះ។' },
+  noKey: { en: 'No key yet?', km: 'មិនទាន់មាន key មែនទេ?' },
   getKey: { en: 'Create a key on GitHub', km: 'បង្កើត key នៅលើ GitHub' },
-  keyHow: { en: 'Repository access: only simplify.knowledgebase. Permissions: Contents, Read and write.', km: 'Repository access៖ តែ simplify.knowledgebase ប៉ុណ្ណោះ។ Permissions៖ Contents, Read and write។' },
   remember: { en: 'Remember on this device', km: 'ចងចាំលើឧបករណ៍នេះ' },
   signIn: { en: 'Continue', km: 'បន្ត' },
   signOut: { en: 'Forget key', km: 'បំភ្លេច key' },
@@ -63,6 +63,23 @@ const T = {
   errRights: { en: 'This key can only read, not save. On GitHub, give it access to simplify.knowledgebase with Contents: Read and write.', km: 'Key នេះអាចអានបាន តែមិនអាចរក្សាទុកបានទេ។ នៅលើ GitHub សូមឲ្យវាចូលប្រើ simplify.knowledgebase ជាមួយ Contents: Read and write។' },
   errOther: { en: 'Could not reach GitHub. Nothing was changed. Try again.', km: 'មិនអាចភ្ជាប់ទៅ GitHub បានទេ។ គ្មានអ្វីត្រូវបានកែទេ។ សូមព្យាយាមម្តងទៀត។' },
 } as const;
+
+/** GitHub's form for a new key, filled in but for the repository, which a link cannot choose. */
+const NEW_KEY = 'https://github.com/settings/personal-access-tokens/new?name=Simplify%20Help%20videos&target_name=simsopheap&expires_in=90&contents=write';
+
+/** How to make a key; every second part is a name on GitHub's page, in bold. */
+const STEPS = {
+  en: [
+    ['Open the link below. The name, expiry and permission are filled in.'],
+    ['Under ', 'Repository access', ', choose ', 'Only select repositories', ', then ', 'simplify.knowledgebase', '.'],
+    ['Press ', 'Generate token', ', copy the key and paste it above.'],
+  ],
+  km: [
+    ['បើកតំណខាងក្រោម។ ឈ្មោះ ថ្ងៃផុតកំណត់ និងសិទ្ធិ ត្រូវបានបំពេញរួចហើយ។'],
+    ['ត្រង់ ', 'Repository access', ' ជ្រើស ', 'Only select repositories', ' រួចជ្រើស ', 'simplify.knowledgebase', '។'],
+    ['ចុច ', 'Generate token', ' ចម្លង key រួចបិទភ្ជាប់នៅខាងលើ។'],
+  ],
+};
 
 const EMPTY = { link: '', en: '', textEn: '', textKm: '', guide: '', length: '' };
 
@@ -116,9 +133,18 @@ function videoId(link: string): string | null {
           <p class="m-0 text-sm text-pretty text-muted-color">{{ t('keyText') }}</p>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember" class="size-4 accent-primary" [(ngModel)]="remember" />{{ t('remember') }}</label>
           <div><p-button [buttonProps]="{ autofocus: false }" type="submit" size="small" icon="pi pi-arrow-right" iconPos="right" [label]="t('signIn')" [disabled]="!keyText().trim()" /></div>
-          <p class="mt-3 mb-0 border-t border-surface-200 pt-4 text-sm text-pretty text-muted-color dark:border-surface-800">
-            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="mb-1 inline-flex items-center gap-1.5 font-medium text-primary"><i class="pi pi-github" aria-hidden="true"></i>{{ t('getKey') }}</a><br />{{ t('keyHow') }}
-          </p>
+          <section class="mt-3 grid gap-3 border-t border-surface-200 pt-4 text-sm dark:border-surface-800" aria-labelledby="mv-steps">
+            <h2 id="mv-steps" class="m-0 text-sm font-medium">{{ t('noKey') }}</h2>
+            <ol class="m-0 grid list-none gap-2.5 p-0">
+              @for (step of steps(); track $index; let i = $index) {
+                <li class="stagger flex animate-fade-up gap-2.5 leading-5 text-muted-color" [style.--i]="i">
+                  <span class="grid size-5 shrink-0 place-items-center rounded-full bg-primary-50 text-xs font-semibold text-primary dark:bg-primary-500/10" aria-hidden="true">{{ i + 1 }}</span>
+                  <span class="min-w-0 text-pretty">@for (part of step; track $index) {@if ($odd) {<strong class="font-medium text-color">{{ part }}</strong>} @else {{{ part }}}}</span>
+                </li>
+              }
+            </ol>
+            <a [href]="newKey" target="_blank" rel="noopener" class="inline-flex w-fit items-center gap-2 rounded-lg border border-surface-200 px-3 py-2 font-medium text-color no-underline transition-colors duration-200 hover:bg-surface-50 dark:border-surface-700 dark:hover:bg-surface-800"><i class="pi pi-github" aria-hidden="true"></i>{{ t('getKey') }}<i class="pi pi-external-link text-xs! text-muted-color" aria-hidden="true"></i></a>
+          </section>
         </form>
       } @else if (videos(); as list) {
         <!-- THE LIST: a table; on phones the video, its status and the two buttons -->
@@ -281,6 +307,9 @@ export class ManageVideos {
   protected readonly lang = inject(LangService);
   protected readonly store = inject(VideoStore);
   private readonly content = inject(ContentService);
+
+  protected readonly newKey = NEW_KEY;
+  protected readonly steps = computed(() => STEPS[this.lang.lang()]);
 
   /** both dialogs: one small space on every side */
   protected readonly compact = { header: { padding: '0.5rem 0.5rem 0.5rem 0.75rem' }, title: { fontSize: '1rem' }, content: { padding: '0' } };
