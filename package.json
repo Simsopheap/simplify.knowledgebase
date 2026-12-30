@@ -3,9 +3,10 @@
   "version": "0.0.0",
   "scripts": {
     "content": "node scripts/build-content.mjs",
+    "youtube": "node scripts/youtube.mjs",
     "prestart": "npm run content",
     "start": "ng serve",
-    "prebuild": "npm run content && node scripts/youtube-channel.mjs",
+    "prebuild": "npm run content && npm run youtube",
     "build": "ng build",
     "postbuild": "node scripts/postbuild.mjs",
     "serve": "node scripts/serve.mjs",
