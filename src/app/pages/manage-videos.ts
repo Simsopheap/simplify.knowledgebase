@@ -98,12 +98,14 @@ function videoId(link: string): string | null {
   selector: 'app-manage-videos',
   imports: [FormsModule, RouterLink, Button, Dialog, InputText, Select],
   template: `
-    <div class="page-in mx-auto max-w-6xl px-4 py-6 sm:px-8">
-      <div class="flex animate-fade-up flex-wrap items-center gap-3">
+    <!-- The page scrolls, not the table: the title, its text and the table's header stay at the top, as in the plan comparison.
+         Phones: only the title with its buttons; held sideways, nothing, to leave room for the rows. -->
+    <div class="page-in mx-auto max-w-6xl px-4 pt-3 pb-6 sm:px-8">
+      <div class="z-20 flex h-14 animate-fade-up items-center gap-3 bg-surface-0 [@media(min-height:500px)]:sticky [@media(min-height:500px)]:top-0 dark:bg-surface-900">
         <h1 class="m-0 flex min-w-0 flex-1 items-center gap-2 text-xl font-bold">
           {{ t('title') }}
           @if (videos(); as list) {
-            <span class="animate-pop rounded-full bg-surface-100 px-2 text-xs leading-5 font-medium text-muted-color dark:bg-surface-800">{{ list.length }}</span>
+            <span class="animate-pop rounded-full bg-surface-100 px-2 text-xs max-sm:hidden leading-5 font-medium text-muted-color dark:bg-surface-800">{{ list.length }}</span>
           }
         </h1>
         @if (ready() && store.key()) {
@@ -113,7 +115,7 @@ function videoId(link: string): string | null {
           }
         }
       </div>
-      <p class="mt-1 mb-5 animate-fade-up text-sm text-pretty text-muted-color">{{ t('text') }}</p>
+      <p class="m-0 mb-4 animate-fade-up bg-surface-0 text-sm text-pretty text-muted-color md:mb-0 md:h-9 md:truncate md:[@media(min-height:500px)]:sticky md:[@media(min-height:500px)]:top-14 md:[@media(min-height:500px)]:z-20 dark:bg-surface-900">{{ t('text') }}</p>
 
       @if (done()) {
         <p class="mt-0 mb-4 flex animate-fade-up flex-wrap items-center gap-x-2 rounded-lg bg-primary-50 px-3 py-2 text-sm dark:bg-primary-500/10" role="status">
@@ -148,15 +150,15 @@ function videoId(link: string): string | null {
         </form>
       } @else if (videos(); as list) {
         <!-- THE LIST: a table; on phones the video, its status and the two buttons -->
-        <div class="animate-fade-up overflow-hidden rounded-xl border border-surface-200 dark:border-surface-800">
-          <table class="w-full table-fixed border-collapse text-left text-sm" [attr.aria-label]="t('title')">
-            <thead class="bg-primary-50 text-muted-color dark:bg-primary-500/10">
+        <div class="animate-fade-up">
+          <table class="w-full table-fixed border-separate border-spacing-0 text-left text-sm" [attr.aria-label]="t('title')">
+            <thead class="z-10 md:[@media(min-height:500px)]:sticky md:[@media(min-height:500px)]:top-[calc(5.75rem-1px)]">
               <tr>
-                <th scope="col" class="px-3 py-2.5 font-medium">{{ t('video') }}</th>
-                <th scope="col" class="w-56 px-3 py-2.5 font-medium max-lg:hidden">{{ t('guide') }}</th>
-                <th scope="col" class="w-20 px-3 py-2.5 text-right font-medium max-md:hidden">{{ t('length') }}</th>
-                <th scope="col" class="w-48 px-3 py-2.5 font-medium max-md:hidden">{{ t('status') }}</th>
-                <th scope="col" class="w-24 px-3 py-2.5"><span class="sr-only">{{ t('actions') }}</span></th>
+                <th scope="col" [class]="th">{{ t('video') }}</th>
+                <th scope="col" [class]="th + ' w-56 max-lg:hidden'">{{ t('guide') }}</th>
+                <th scope="col" [class]="th + ' w-20 text-right max-md:hidden'">{{ t('length') }}</th>
+                <th scope="col" [class]="th + ' w-48 max-md:hidden'">{{ t('status') }}</th>
+                <th scope="col" [class]="th + ' w-24'"><span class="sr-only">{{ t('actions') }}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -307,6 +309,10 @@ export class ManageVideos {
   protected readonly lang = inject(LangService);
   protected readonly store = inject(VideoStore);
   private readonly content = inject(ContentService);
+
+  /** the bar of the plan comparison: its green is a layer on the page's colour, so no row shows behind the round corners */
+  protected readonly th =
+    'relative isolate bg-surface-0 px-3 py-3 font-semibold before:absolute before:inset-x-0 before:top-0.5 before:bottom-0 before:-z-10 before:border-y-4 before:border-double before:border-primary-200 before:bg-primary-50 first:before:rounded-l-xl first:before:border-l-4 last:before:rounded-r-xl last:before:border-r-4 dark:bg-surface-900 dark:before:border-primary-500/35 dark:before:bg-primary-500/10';
 
   protected readonly newKey = NEW_KEY;
   protected readonly steps = computed(() => STEPS[this.lang.lang()]);
