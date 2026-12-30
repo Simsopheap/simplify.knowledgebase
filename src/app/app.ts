@@ -4,7 +4,7 @@ import { NavigationStart, Router, RouterOutlet, Scroll } from '@angular/router';
 import { Drawer } from 'primeng/drawer';
 import { LangService } from './core/lang.service';
 import { StatsService } from './core/stats.service';
-import { SideNav } from './layout/side-nav';
+import { MainMenu } from './layout/main-menu';
 import { Topbar } from './layout/topbar';
 import { QuickSearch } from './search/quick-search';
 import { ShotViewer } from './layout/shot-viewer';
@@ -16,12 +16,12 @@ import { ShotViewer } from './layout/shot-viewer';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Topbar, Drawer, SideNav, QuickSearch, ShotViewer],
+  imports: [RouterOutlet, Topbar, Drawer, MainMenu, QuickSearch, ShotViewer],
   host: { class: 'flex h-dvh flex-col overflow-hidden' },
   template: `
     <app-topbar class="shrink-0" (menu)="drawer.set(true)" />
-    <p-drawer [visible]="drawer()" (visibleChange)="drawer.set($event)" [header]="lang.t('guide')" styleClass="kb-drawer !w-72 !max-w-[85vw]">
-      <app-side-nav (picked)="drawer.set(false)" />
+    <p-drawer [visible]="drawer()" (visibleChange)="drawer.set($event)" [header]="lang.t('menu')" styleClass="kb-drawer !w-72 !max-w-[85vw]">
+      <app-main-menu (picked)="drawer.set(false)" />
     </p-drawer>
     <main #main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-y-auto outline-none">
       <router-outlet />

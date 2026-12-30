@@ -8,7 +8,7 @@ import { StatsService } from '../core/stats.service';
 import { ThemeService } from '../core/theme.service';
 import { SearchTrigger } from '../search/search-trigger';
 
-/** TOP BAR: logo, Guide, What's new, Video guides, Plans & Pricing; Quick Search and Login (only their icons on a phone), language, theme. */
+/** TOP BAR: logo, Guide, What's new, Video guides, Plans & Pricing (below 1150px, where they do not fit: in the menu that the menu button opens); Quick Search and Login (only their icons on a phone), language, theme. */
 @Component({
   selector: 'app-topbar',
   host: { '(document:click)': 'langOpen.set(false)', '(document:keydown.escape)': 'langOpen.set(false)' },
@@ -18,17 +18,15 @@ import { SearchTrigger } from '../search/search-trigger';
          whole screen pixels, so outside the height it would change the bar's height and the menu's fit) -->
     <header class="relative z-40 h-15 border-b border-surface-200 bg-[var(--p-content-background)] dark:border-surface-800">
       <div class="flex h-full items-center gap-1 px-3 sm:gap-2 sm:px-4">
-        @if (isDocs()) {
-          <!-- buttonProps: PrimeNG 21 writes autofocus="true" when autofocus is unset; a real false stops it -->
-          <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-bars" [text]="true" severity="secondary" class="lg:hidden" [ariaLabel]="lang.t('menu')" (onClick)="menu.emit()" />
-        }
-        <!-- one line at every width; the smallest phones show the logo only (guide pages sooner: they have the menu button) -->
+        <!-- buttonProps: PrimeNG 21 writes autofocus="true" when autofocus is unset; a real false stops it -->
+        <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-bars" [text]="true" severity="secondary" class="min-[1150px]:hidden" [ariaLabel]="lang.t('menu')" (onClick)="menu.emit()" />
+        <!-- one line at every width; the smaller phones show the logo only -->
         <a [routerLink]="lang.link('')" class="mr-1 flex shrink-0 items-center gap-2 font-bold whitespace-nowrap text-color no-underline sm:mr-3">
           <img src="img/logo-help.svg" alt="Simplify Help" width="32" height="32" class="size-8" />
-          <span [class]="'text-[1.05rem] ' + (isDocs() ? 'max-[399px]:hidden' : 'max-[359px]:hidden')">{{ lang.t('siteTitle') }}</span>
+          <span class="text-[1.05rem] max-[399px]:hidden">{{ lang.t('siteTitle') }}</span>
         </a>
         <!-- the open one is green, with a line on the header's bottom edge that slides to it when you change -->
-        <nav class="relative hidden items-center gap-1 self-stretch sm:flex">
+        <nav class="relative hidden items-center gap-1 self-stretch min-[1150px]:flex">
           <a
             #navLink
             [routerLink]="lang.link('docs/getting-started')"
@@ -43,18 +41,17 @@ import { SearchTrigger } from '../search/search-trigger';
             [attr.aria-current]="active() === 1 ? 'page' : null"
             >{{ lang.t('whatsNew') }}</a
           >
-          <!-- only where the bar has room: Video guides from 1150px, Plans & Pricing from lg (the Home page cards and Quick Search open them everywhere) -->
           <a
             #navLink
             [routerLink]="lang.link('videos')"
-            [class]="navClass(2) + ' max-[1150px]:hidden'"
+            [class]="navClass(2)"
             [attr.aria-current]="active() === 2 ? 'page' : null"
             >{{ lang.t('videos') }}</a
           >
           <a
             #navLink
             [routerLink]="lang.link('pricing')"
-            [class]="navClass(3) + ' max-lg:hidden'"
+            [class]="navClass(3)"
             [attr.aria-current]="active() === 3 ? 'page' : null"
             >{{ lang.t('pricing') }}</a
           >
@@ -141,9 +138,6 @@ export class Topbar {
   protected readonly langs: Lang[] = ['en', 'km'];
   /** Each language in its own words */
   protected readonly names: Record<Lang, string> = { en: 'English', km: 'ខ្មែរ' };
-  /** Guide pages: the menu (and its search box) is on the left; on a phone it opens from the menu button. */
-  protected readonly isDocs = computed(() => this.lang.path().startsWith('docs'));
-
   /** The open top menu: 0 Guide, 1 What's new, 2 Video guides, 3 Plans & Pricing, -1 none (home page). */
   protected readonly active = computed(() => {
     const p = this.lang.path();

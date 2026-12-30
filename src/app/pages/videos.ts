@@ -8,7 +8,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
 
 /**
  * VIDEO GUIDES: flat (no cards or shadows) and full screen, with the standard page padding. The video is as big as the
- * screen allows with its title in view; the list fills the rest (under it on a phone and a tablet). Only our own pictures
+ * screen allows with its title in view; the list fills the rest (under it on a phone and a tablet, beside it on a phone held sideways). Only our own pictures
  * load with the page: YouTube's player comes in when a video is played.
  * Motion: the panes fade in; the soft green highlight slides to the chosen video and its title swaps.
  */
@@ -16,7 +16,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
   selector: 'app-videos',
   imports: [RouterLink],
   template: `
-    <div class="page-in grid items-start gap-6 p-4 sm:px-6 lg:grid-cols-[minmax(0,max(34rem,calc((100dvh-10.25rem)*16/9)))_minmax(20rem,1fr)]">
+    <div class="page-in grid grid-cols-[minmax(0,1fr)] items-start gap-6 p-4 sm:px-6 [@media(max-height:500px)_and_(min-width:640px)_and_(max-width:1023px)]:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,max(34rem,calc((100dvh-10.25rem)*16/9)))_minmax(20rem,1fr)]">
       <!-- THE PLAYER -->
       <section class="animate-fade-in" [attr.aria-label]="current().title[lang.lang()]">
         <!-- the frame: a soft double border (a wide band, and a lighter one around it); each corner is rounder than the one inside -->
@@ -55,7 +55,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
               <p class="m-0 text-[0.8125rem] leading-5 text-pretty text-muted-color">{{ v.text[lang.lang()] }}</p>
             </div>
           }
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:*:flex-1 max-sm:*:justify-center max-sm:*:whitespace-nowrap">
             <a [href]="'https://youtu.be/' + current().id" (click)="stats.event('youtube-' + current().slug)" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm leading-6 font-medium text-color no-underline transition-colors duration-200 hover:bg-surface-100 dark:hover:bg-surface-800">
               <svg viewBox="0 0 28 20" class="h-5 w-7 shrink-0" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#f03" /><path d="M11.2 5.7v8.6l7.4-4.3z" fill="#fff" /></svg>{{ lang.t('vdYoutube') }}
             </a>
@@ -67,7 +67,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
       </section>
 
       <!-- THE LIST: flat rows with 0.125rem of space between them (no lines), each as tall as its own text; the mark behind the chosen one slides to it -->
-      <aside class="animate-fade-in border-surface-200 [animation-delay:80ms] max-lg:border-t max-lg:pt-5 dark:border-surface-800">
+      <aside class="animate-fade-in border-surface-200 [animation-delay:80ms] max-lg:border-t max-lg:pt-5 [@media(max-height:500px)_and_(min-width:640px)_and_(max-width:1023px)]:border-t-0! [@media(max-height:500px)_and_(min-width:640px)_and_(max-width:1023px)]:pt-0! dark:border-surface-800">
         <!-- OUR CHANNEL, as YouTube shows it: picture, name, handle, Subscribe (YouTube asks to confirm) -->
         <div class="mb-4 flex items-center gap-3 border-b border-surface-200 pb-4 dark:border-surface-800">
           <a [href]="channel.url" (click)="stats.event('youtube-channel')" target="_blank" rel="noopener" class="group flex min-w-0 flex-1 items-center gap-3 text-color no-underline">
