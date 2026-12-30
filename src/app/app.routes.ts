@@ -23,7 +23,7 @@ const pages: Routes = [
   { path: 'pricing', component: Pricing },
   { path: 'videos', loadComponent: () => import('./pages/videos').then((m) => m.Videos) },
   // for the owner of the site; not linked anywhere
-  { path: 'manage-videos', loadComponent: () => import('./pages/manage-videos').then((m) => m.ManageVideos) },
+  { path: 'adminapp', loadComponent: () => import('./pages/manage-videos').then((m) => m.ManageVideos) },
   { path: 'whats-new/:slug', component: DocPage, resolve: { page: pageResolver } },
 ];
 

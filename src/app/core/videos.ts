@@ -5,7 +5,7 @@ import { OWN, YOUTUBE } from './youtube';
  * THE VIDEO GUIDES (YouTube): the videos of our playlist, in its order. A new video: add it to the playlist on YouTube, and
  * the next build shows it (every hour; here: `npm run youtube`). content/videos.json has our
  * own words for some videos, and the videos that are not in the playlist (keep): they come after it. The page
- * /manage-videos writes that file.
+ * /adminapp writes that file.
  */
 export interface Video {
   /** the picture's name, and the name in the visitor statistics */

@@ -10,7 +10,7 @@ const KEY = 'skb-github-key';
 export type StoreError = 'key' | 'rights' | 'other';
 
 /**
- * WHERE /manage-videos KEEPS ITS VIDEOS: content/videos.json in this project on GitHub, on the branch `release`, so each
+ * WHERE /adminapp KEEPS ITS VIDEOS: content/videos.json in this project on GitHub, on the branch `release`, so each
  * save publishes the site. The owner's GitHub key goes to api.github.com only. It is kept until the tab is closed, or in
  * this browser when "Remember" is on.
  */

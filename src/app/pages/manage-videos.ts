@@ -1,4 +1,4 @@
-import { Component, DestroyRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -25,7 +25,15 @@ const T = {
   add: { en: 'Add video', km: 'បន្ថែមវីដេអូ' },
   edit: { en: 'Edit video', km: 'កែវីដេអូ' },
   remove: { en: 'Remove video', km: 'ដកវីដេអូចេញ' },
-  removeText: { en: 'It leaves the Video guides page, unless it is in your playlist. It stays on YouTube.', km: 'វាចេញពីទំព័រវីដេអូណែនាំ លើកលែងតែវានៅក្នុង playlist របស់អ្នក។ វានៅតែមានលើ YouTube។' },
+  removeAsk: { en: 'Are you sure you want to remove this video?', km: 'តើអ្នកប្រាកដថាចង់ដកវីដេអូនេះចេញមែនទេ?' },
+  warning: { en: 'Warning:', km: 'ប្រយ័ត្ន៖' },
+  warnKeep: { en: 'It leaves the Video guides page, unless it is in your playlist. The title, descriptions and guide page you wrote for it are deleted. It stays on YouTube.', km: 'វាចេញពីទំព័រវីដេអូណែនាំ លើកលែងតែវានៅក្នុង playlist របស់អ្នក។ ចំណងជើង ការពិពណ៌នា និងទំព័រណែនាំដែលអ្នកបានសរសេរ នឹងត្រូវលុប។ វានៅតែមានលើ YouTube។' },
+  warnWords: { en: 'The title, descriptions and guide page you wrote for it are deleted. The video stays on the page while it is in your playlist.', km: 'ចំណងជើង ការពិពណ៌នា និងទំព័រណែនាំដែលអ្នកបានសរសេរ នឹងត្រូវលុប។ វីដេអូនៅលើទំព័រដដែល ពេលវានៅក្នុង playlist របស់អ្នក។' },
+  alwaysOn: { en: 'Always on the page', km: 'នៅលើទំព័រជានិច្ច' },
+  watch: { en: 'Watch', km: 'មើល' },
+  typeBefore: { en: 'To remove it, type', km: 'ដើម្បីដកចេញ សូមវាយ' },
+  typeAfter: { en: 'below', km: 'ខាងក្រោម' },
+  removeYes: { en: 'Yes, remove video', km: 'បាទ/ចាស ដកចេញ' },
   link: { en: 'YouTube link', km: 'តំណ YouTube' },
   linkBad: { en: 'This is not a YouTube video link.', km: 'នេះមិនមែនជាតំណវីដេអូ YouTube ទេ។' },
   linkTwice: { en: 'This video is in the list already.', km: 'វីដេអូនេះមានក្នុងបញ្ជីរួចហើយ។' },
@@ -36,15 +44,21 @@ const T = {
   secret: { en: 'Do not put a login or password here: everyone can read it.', km: 'កុំដាក់គណនី ឬលេខសម្ងាត់នៅទីនេះ៖ អ្នកគ្រប់គ្នាអាចអានបាន។' },
   guide: { en: 'Guide page', km: 'ទំព័រណែនាំ' },
   guideNone: { en: 'No guide button', km: 'គ្មានប៊ូតុងការណែនាំ' },
+  find: { en: 'Find a guide page', km: 'ស្វែងរកទំព័រណែនាំ' },
   length: { en: 'Length', km: 'រយៈពេល' },
   lengthBad: { en: 'Write it as 1:45.', km: 'សរសេរជា 1:45។' },
   optional: { en: 'optional', km: 'មិនចាំបាច់' },
   save: { en: 'Save', km: 'រក្សាទុក' },
   cancel: { en: 'Cancel', km: 'បោះបង់' },
   saved: { en: 'Saved. The Video guides page updates in about 2 minutes.', km: 'បានរក្សាទុក។ ទំព័រវីដេអូណែនាំនឹងធ្វើបច្ចុប្បន្នភាពក្នុងរយៈពេលប្រហែល 2 នាទី។' },
-  inPlaylist: { en: 'Only while it is in the playlist', km: 'តែពេលវានៅក្នុង playlist' },
+  inPlaylist: { en: 'While in the playlist', km: 'ពេលនៅក្នុង playlist' },
+  video: { en: 'Video', km: 'វីដេអូ' },
+  status: { en: 'Status', km: 'ស្ថានភាព' },
+  actions: { en: 'Actions', km: 'សកម្មភាព' },
   empty: { en: 'No videos yet.', km: 'មិនទាន់មានវីដេអូទេ។' },
   reload: { en: 'Try again', km: 'ព្យាយាមម្តងទៀត' },
+  errTitle: { en: 'Something went wrong', km: 'មានបញ្ហា' },
+  ok: { en: 'OK', km: 'យល់ព្រម' },
   errKey: { en: 'GitHub does not accept this key. It may be wrong or expired.', km: 'GitHub មិនទទួល key នេះទេ។ វាអាចខុស ឬផុតកំណត់។' },
   errRights: { en: 'This key may not change the site. It needs Contents: Read and write.', km: 'Key នេះមិនអាចកែគេហទំព័របានទេ។ វាត្រូវការ Contents: Read and write។' },
   errOther: { en: 'Could not reach GitHub. Nothing was changed. Try again.', km: 'មិនអាចភ្ជាប់ទៅ GitHub បានទេ។ គ្មានអ្វីត្រូវបានកែទេ។ សូមព្យាយាមម្តងទៀត។' },
@@ -60,16 +74,21 @@ function videoId(link: string): string | null {
 }
 
 /**
- * MANAGE VIDEOS (/manage-videos): for the owner of the site, not linked anywhere and not for search engines. With a
+ * MANAGE VIDEOS (/adminapp): for the owner of the site, not linked anywhere and not for search engines. With a
  * GitHub key, videos are added, changed and removed in a dialog; VideoStore keeps them in the project on GitHub.
  */
 @Component({
   selector: 'app-manage-videos',
   imports: [FormsModule, RouterLink, Button, Dialog, InputText, Select],
   template: `
-    <div class="page-in mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <div class="page-in mx-auto max-w-6xl px-4 py-6 sm:px-8">
       <div class="flex animate-fade-up flex-wrap items-center gap-3">
-        <h1 class="m-0 min-w-0 flex-1 text-2xl font-bold">{{ t('title') }}</h1>
+        <h1 class="m-0 flex min-w-0 flex-1 items-center gap-2 text-xl font-bold">
+          {{ t('title') }}
+          @if (videos(); as list) {
+            <span class="animate-pop rounded-full bg-surface-100 px-2 text-xs leading-5 font-medium text-muted-color dark:bg-surface-800">{{ list.length }}</span>
+          }
+        </h1>
         @if (ready() && store.key()) {
           <p-button [buttonProps]="{ autofocus: false }" size="small" severity="secondary" [text]="true" [label]="t('signOut')" (onClick)="signOut()" />
           @if (videos()) {
@@ -77,7 +96,7 @@ function videoId(link: string): string | null {
           }
         }
       </div>
-      <p class="mt-2 mb-6 animate-fade-up text-pretty text-muted-color">{{ t('text') }}</p>
+      <p class="mt-1 mb-5 animate-fade-up text-sm text-pretty text-muted-color">{{ t('text') }}</p>
 
       @if (done()) {
         <p class="mt-0 mb-4 flex animate-fade-up flex-wrap items-center gap-x-2 rounded-lg bg-primary-50 px-3 py-2 text-sm dark:bg-primary-500/10" role="status">
@@ -85,20 +104,12 @@ function videoId(link: string): string | null {
           <a [routerLink]="lang.link('videos')" class="font-medium text-primary">{{ lang.t('videos') }}</a>
         </p>
       }
-      @if (error() && !dialog()) {
-        <p class="mt-0 mb-4 flex animate-fade-up flex-wrap items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300" role="alert">
-          <i class="pi pi-exclamation-circle" aria-hidden="true"></i><span class="flex-1">{{ t(error()!) }}</span>
-          @if (store.key()) {
-            <p-button [buttonProps]="{ autofocus: false }" size="small" severity="secondary" [text]="true" [label]="t('reload')" [loading]="busy()" (onClick)="load()" />
-          }
-        </p>
-      }
 
       @if (ready() && !store.key()) {
         <!-- THE KEY -->
         <form class="grid max-w-md animate-fade-up gap-3" (ngSubmit)="signIn()">
           <label for="mv-key" class="text-sm font-medium">{{ t('key') }}</label>
-          <input pInputText id="mv-key" name="key" type="password" autocomplete="off" spellcheck="false" [(ngModel)]="keyText" />
+          <input pInputText class="h-10! py-0! md:text-sm!" id="mv-key" name="key" type="password" autocomplete="off" spellcheck="false" [(ngModel)]="keyText" />
           <p class="m-0 text-sm text-pretty text-muted-color">{{ t('keyText') }}</p>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember" class="size-4 accent-primary" [(ngModel)]="remember" />{{ t('remember') }}</label>
           <div><p-button [buttonProps]="{ autofocus: false }" type="submit" size="small" [label]="t('signIn')" [disabled]="!keyText().trim()" /></div>
@@ -107,24 +118,48 @@ function videoId(link: string): string | null {
           </p>
         </form>
       } @else if (videos(); as list) {
-        <!-- THE LIST -->
-        <ul class="m-0 grid list-none gap-1 p-0">
-          @for (v of list; track v.id; let i = $index) {
-            <li class="stagger flex animate-fade-up items-center gap-3 rounded-lg p-1.5 transition-colors duration-200 hover:bg-surface-50 dark:hover:bg-surface-800/60" [style.--i]="i">
-              <img [src]="'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'" alt="" width="96" height="54" class="aspect-video w-24 shrink-0 rounded-md bg-surface-200 object-cover dark:bg-surface-800" />
-              <span class="min-w-0 flex-1">
-                <span class="line-clamp-2 text-sm leading-5 font-medium">{{ name(v) }}</span>
-                @if (!v.keep) {
-                  <span class="block text-xs leading-5 text-muted-color">{{ t('inPlaylist') }}</span>
-                }
-              </span>
-              <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-pencil" size="small" severity="secondary" [text]="true" [ariaLabel]="t('edit') + ': ' + name(v)" (onClick)="open(v)" />
-              <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-trash" size="small" severity="danger" [text]="true" [ariaLabel]="t('remove') + ': ' + name(v)" (onClick)="askRemove(v)" />
-            </li>
-          } @empty {
-            <li class="text-muted-color">{{ t('empty') }}</li>
-          }
-        </ul>
+        <!-- THE LIST: a table; on phones the video, its status and the two buttons -->
+        <div class="animate-fade-up overflow-hidden rounded-xl border border-surface-200 dark:border-surface-800">
+          <table class="w-full table-fixed border-collapse text-left text-sm" [attr.aria-label]="t('title')">
+            <thead class="bg-primary-50 text-muted-color dark:bg-primary-500/10">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 font-medium">{{ t('video') }}</th>
+                <th scope="col" class="w-56 px-3 py-2.5 font-medium max-lg:hidden">{{ t('guide') }}</th>
+                <th scope="col" class="w-20 px-3 py-2.5 text-right font-medium max-md:hidden">{{ t('length') }}</th>
+                <th scope="col" class="w-48 px-3 py-2.5 font-medium max-md:hidden">{{ t('status') }}</th>
+                <th scope="col" class="w-24 px-3 py-2.5"><span class="sr-only">{{ t('actions') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of list; track v.id; let i = $index) {
+                <tr class="stagger animate-fade-up transition-colors duration-200 hover:bg-surface-50 dark:hover:bg-surface-800/60" [style.--i]="i">
+                  <td class="px-3 py-2 max-md:h-19">
+                    <span class="flex items-center gap-3">
+                      <img [src]="'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'" alt="" width="80" height="45" class="aspect-video w-20 shrink-0 rounded-md bg-surface-200 object-cover dark:bg-surface-800" />
+                      <span class="min-w-0 flex-1">
+                        <span class="line-clamp-2 leading-5 font-medium" [title]="name(v)">{{ name(v) }}</span>
+                        <span class="block truncate text-xs leading-5 text-muted-color md:hidden">{{ t(v.keep ? 'alwaysOn' : 'inPlaylist') }}</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="truncate px-3 py-2 text-muted-color max-lg:hidden" [title]="guideName(v)">{{ guideName(v) || '-' }}</td>
+                  <td class="px-3 py-2 text-right text-muted-color tabular-nums max-md:hidden">{{ v.length || lengthOf(v) || '-' }}</td>
+                  <td class="px-3 py-2 max-md:hidden">
+                    <span class="flex items-center gap-2 text-muted-color"><span class="size-2 shrink-0 rounded-full" [class]="v.keep ? 'bg-primary' : 'bg-surface-300 dark:bg-surface-600'" aria-hidden="true"></span><span class="truncate">{{ t(v.keep ? 'alwaysOn' : 'inPlaylist') }}</span></span>
+                  </td>
+                  <td class="px-2 py-2 text-right whitespace-nowrap">
+                    <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-pencil" size="small" severity="secondary" [text]="true" [ariaLabel]="t('edit') + ': ' + name(v)" (onClick)="open(v)" />
+                    <p-button [buttonProps]="{ autofocus: false }" icon="pi pi-trash" size="small" severity="danger" [text]="true" [ariaLabel]="t('remove') + ': ' + name(v)" (onClick)="askRemove(v)" />
+                  </td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5" class="px-3 py-8 text-center text-muted-color">{{ t('empty') }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else if (ready() && !busy()) {
+        <p-button [buttonProps]="{ autofocus: false }" size="small" severity="secondary" icon="pi pi-refresh" [label]="t('reload')" (onClick)="load()" />
       } @else if (busy()) {
         <div class="grid gap-3" aria-busy="true">
           @for (i of [0, 1, 2, 3]; track i) {
@@ -135,11 +170,12 @@ function videoId(link: string): string | null {
     </div>
 
     <!-- ADD / EDIT -->
-    <p-dialog [visible]="dialog() === 'form'" (visibleChange)="close()" [modal]="true" [draggable]="false" [resizable]="false" [closable]="!busy()" [closeOnEscape]="!busy()" [header]="t(editing() ? 'edit' : 'add')" [style]="{ width: '32rem', maxWidth: 'calc(100vw - 2rem)' }">
-      <form id="mv-form" class="grid gap-4" (ngSubmit)="save()">
+    <p-dialog [dt]="compact" [contentStyle]="fixedEnds" [closeButtonProps]="closeButton" [visible]="dialog() === 'form'" (visibleChange)="close()" [modal]="true" [draggable]="false" [resizable]="false" [closable]="!busy()" [closeOnEscape]="!busy()" [header]="t(editing() ? 'edit' : 'add')" [style]="{ width: '32rem', maxWidth: 'calc(100vw - 2rem)' }">
+      <form id="mv-form" class="flex min-h-0 flex-col" (ngSubmit)="save()">
+        <div class="grid min-h-0 grid-cols-1 gap-3 overflow-y-auto overscroll-contain px-3 pt-0.5 pb-1">
         <div class="grid gap-1.5">
           <label for="mv-link" class="text-sm font-medium">{{ t('link') }}</label>
-          <input pInputText id="mv-link" name="link" autocomplete="off" placeholder="https://youtu.be/..." [ngModel]="form().link" (ngModelChange)="set('link', $event)" [disabled]="!!editing()" [attr.aria-describedby]="linkError() ? 'mv-link-error' : null" />
+          <input pInputText class="h-10! py-0! md:text-sm!" id="mv-link" name="link" autocomplete="off" placeholder="https://youtu.be/..." [ngModel]="form().link" (ngModelChange)="set('link', $event)" [disabled]="!!editing()" [attr.aria-describedby]="linkError() ? 'mv-link-error' : null" />
           @if (linkError(); as e) {
             <small id="mv-link-error" class="text-red-600 dark:text-red-400">{{ t(e) }}</small>
           } @else if (id()) {
@@ -148,56 +184,93 @@ function videoId(link: string): string | null {
         </div>
         <div class="grid gap-1.5">
           <label for="mv-en" class="text-sm font-medium">{{ t('titleEn') }} <span class="font-normal text-muted-color">({{ t('optional') }})</span></label>
-          <input pInputText id="mv-en" name="en" maxlength="120" autocomplete="off" [ngModel]="form().en" (ngModelChange)="set('en', $event)" />
+          <input pInputText class="h-10! py-0! md:text-sm!" id="mv-en" name="en" maxlength="120" autocomplete="off" [ngModel]="form().en" (ngModelChange)="set('en', $event)" />
           <small class="text-muted-color">{{ t('titleHint') }}</small>
         </div>
         <div class="grid gap-1.5">
           <label for="mv-text-en" class="text-sm font-medium">{{ t('textEn') }} <span class="font-normal text-muted-color">({{ t('optional') }})</span></label>
-          <input pInputText id="mv-text-en" name="textEn" maxlength="200" autocomplete="off" [ngModel]="form().textEn" (ngModelChange)="set('textEn', $event)" />
+          <input pInputText class="h-10! py-0! md:text-sm!" id="mv-text-en" name="textEn" maxlength="200" autocomplete="off" [ngModel]="form().textEn" (ngModelChange)="set('textEn', $event)" />
         </div>
         <div class="grid gap-1.5">
           <label for="mv-text-km" class="text-sm font-medium">{{ t('textKm') }} <span class="font-normal text-muted-color">({{ t('optional') }})</span></label>
-          <input pInputText id="mv-text-km" name="textKm" lang="km" maxlength="200" autocomplete="off" [ngModel]="form().textKm" (ngModelChange)="set('textKm', $event)" />
+          <input pInputText class="h-10! py-0! md:text-sm!" id="mv-text-km" name="textKm" lang="km" maxlength="200" autocomplete="off" [ngModel]="form().textKm" (ngModelChange)="set('textKm', $event)" />
           @if (secret()) {
             <small class="text-red-600 dark:text-red-400" role="alert">{{ t('secret') }}</small>
           }
         </div>
-        <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_7rem]">
+        <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_7rem]">
           <div class="grid gap-1.5">
             <label for="mv-guide" class="text-sm font-medium">{{ t('guide') }}</label>
-            <p-select inputId="mv-guide" name="guide" [options]="guides()" optionLabel="label" optionValue="value" [filter]="true" appendTo="body" styleClass="w-full" [ngModel]="form().guide" (ngModelChange)="set('guide', $event)" />
+            <p-select [dt]="listSizes" scrollHeight="14rem" [filterPlaceholder]="t('find')" panelStyleClass="w-0 min-w-full overflow-hidden md:text-sm [&_.p-select-filter]:h-10! [&_.p-select-filter]:py-0! md:[&_.p-select-filter]:text-sm! [&_.p-select-option]:block! [&_.p-select-option]:truncate! [&_.p-select-option]:leading-5!" inputId="mv-guide" name="guide" [options]="guides()" optionLabel="label" optionValue="value" [filter]="true" appendTo="body" styleClass="h-10 w-full items-center md:[&_.p-select-label]:text-sm!" [ngModel]="form().guide" (ngModelChange)="set('guide', $event)" />
           </div>
           <div class="grid content-start gap-1.5">
             <label for="mv-length" class="text-sm font-medium">{{ t('length') }}</label>
-            <input pInputText id="mv-length" name="length" inputmode="numeric" placeholder="1:45" autocomplete="off" class="w-full" [ngModel]="form().length" (ngModelChange)="set('length', $event)" />
+            <input pInputText id="mv-length" name="length" inputmode="numeric" placeholder="1:45" autocomplete="off" class="w-full h-10! py-0! md:text-sm!" [ngModel]="form().length" (ngModelChange)="set('length', $event)" />
             @if (lengthBad()) {
               <small class="text-red-600 dark:text-red-400">{{ t('lengthBad') }}</small>
             }
           </div>
         </div>
-        @if (error(); as e) {
-          <p class="m-0 text-sm text-red-600 dark:text-red-400" role="alert">{{ t(e) }}</p>
-        }
-        <div class="flex justify-end gap-2">
-          <p-button [buttonProps]="{ autofocus: false }" type="button" size="small" severity="secondary" [text]="true" [label]="t('cancel')" [disabled]="busy()" (onClick)="close()" />
+        </div>
+        <div class="flex shrink-0 justify-end gap-2 p-3">
+          <p-button [buttonProps]="{ autofocus: false }" type="button" size="small" severity="secondary" [text]="true" icon="pi pi-times" [label]="t('cancel')" [disabled]="busy()" (onClick)="close()" />
           <p-button [buttonProps]="{ autofocus: false }" type="submit" size="small" icon="pi pi-check" [label]="t('save')" [loading]="busy()" [disabled]="!valid()" />
         </div>
       </form>
     </p-dialog>
 
     <!-- REMOVE -->
-    <p-dialog [visible]="dialog() === 'remove'" (visibleChange)="close()" [modal]="true" [draggable]="false" [resizable]="false" [closable]="!busy()" [closeOnEscape]="!busy()" [header]="t('remove')" [style]="{ width: '26rem', maxWidth: 'calc(100vw - 2rem)' }">
+    <p-dialog [dt]="compact" [contentStyle]="fixedEnds" [closeButtonProps]="closeButton" [visible]="dialog() === 'remove'" (visibleChange)="close()" [modal]="true" [draggable]="false" [resizable]="false" [closable]="!busy()" [closeOnEscape]="!busy()" [header]="t('remove')" [style]="{ width: '26rem', maxWidth: 'calc(100vw - 2rem)' }">
       @if (editing(); as v) {
-        <p class="mt-0 mb-2 font-medium">{{ name(v) }}</p>
+        <form class="flex min-h-0 flex-col" (ngSubmit)="remove()">
+          <div class="grid min-h-0 grid-cols-1 gap-3 overflow-y-auto overscroll-contain px-3 pt-0.5 pb-1">
+          <p class="m-0 text-sm text-muted-color">{{ t('removeAsk') }}</p>
+          <div class="flex gap-3 rounded-xl border border-red-200 bg-red-50/60 p-3 dark:border-red-500/30 dark:bg-red-500/10">
+            <span class="w-0.5 shrink-0 rounded-full bg-red-500" aria-hidden="true"></span>
+            <p class="m-0 text-sm text-pretty text-muted-color"><strong class="font-semibold text-color">{{ t('warning') }}</strong> {{ t(v.keep ? 'warnKeep' : 'warnWords') }}</p>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-surface-200 p-2 dark:border-surface-700">
+            <img [src]="'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'" alt="" width="64" height="36" class="aspect-video w-16 shrink-0 rounded-md bg-surface-200 object-cover dark:bg-surface-800" />
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm leading-5 font-medium" [title]="name(v)">{{ name(v) }}</span>
+              <span class="block truncate text-xs leading-5 text-muted-color">{{ t(v.keep ? 'alwaysOn' : 'inPlaylist') }}</span>
+            </span>
+            <a [href]="'https://youtu.be/' + v.id" target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-200 px-2.5 py-1.5 text-sm font-medium text-color no-underline transition-colors duration-200 hover:bg-surface-50 dark:border-surface-700 dark:hover:bg-surface-800"><i class="pi pi-external-link text-xs!" aria-hidden="true"></i>{{ t('watch') }}</a>
+          </div>
+          <div class="grid gap-1.5">
+            <label for="mv-confirm" class="text-sm text-muted-color">{{ t('typeBefore') }} <strong class="font-semibold text-color">{{ word }}</strong> {{ t('typeAfter') }}</label>
+            <span class="relative block">
+              <i class="pi pi-trash pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm! text-red-500" aria-hidden="true"></i>
+              <input pInputText id="mv-confirm" name="confirm" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full pl-9! h-10! py-0! md:text-sm!" [placeholder]="word" [(ngModel)]="typed" />
+            </span>
+          </div>
+          </div>
+          <div class="flex shrink-0 justify-end gap-2 p-3">
+            <p-button [buttonProps]="{ autofocus: false }" type="button" size="small" severity="secondary" [text]="true" icon="pi pi-times" [label]="t('cancel')" [disabled]="busy()" (onClick)="close()" />
+            <p-button [buttonProps]="{ autofocus: false }" type="submit" size="small" severity="danger" icon="pi pi-trash" [label]="t('removeYes')" [disabled]="!confirmed()" [loading]="busy()" />
+          </div>
+        </form>
       }
-      <p class="mt-0 mb-4 text-sm text-pretty text-muted-color">{{ t('removeText') }}</p>
-      @if (error(); as e) {
-        <p class="mt-0 mb-4 text-sm text-red-600 dark:text-red-400" role="alert">{{ t(e) }}</p>
+    </p-dialog>
+
+    <!-- EVERY ERROR FROM GITHUB, over the page or over the open dialog -->
+    <p-dialog [dt]="compact" [contentStyle]="fixedEnds" [closeButtonProps]="closeButton" role="alertdialog" [visible]="!!error()" (visibleChange)="error.set(null)" [modal]="true" [draggable]="false" [resizable]="false" [header]="t('errTitle')" [style]="{ width: '24rem', maxWidth: 'calc(100vw - 2rem)' }">
+      @if (lastError(); as e) {
+        <div class="grid grid-cols-1 overflow-y-auto px-3 pt-0.5 pb-1">
+          <div class="flex gap-3 rounded-xl border border-red-200 bg-red-50/60 p-3 dark:border-red-500/30 dark:bg-red-500/10">
+            <span class="w-0.5 shrink-0 rounded-full bg-red-500" aria-hidden="true"></span>
+            <p id="mv-error" class="m-0 text-sm text-pretty text-muted-color">{{ t(e) }}</p>
+          </div>
+        </div>
+        <div class="flex shrink-0 justify-end gap-2 p-3">
+          @if (!dialog() && store.key()) {
+            <p-button [buttonProps]="{ autofocus: false }" size="small" severity="secondary" [text]="true" icon="pi pi-times" [label]="t('cancel')" (onClick)="error.set(null)" />
+            <p-button [buttonProps]="{ autofocus: false }" size="small" icon="pi pi-refresh" [label]="t('reload')" (onClick)="load()" />
+          } @else {
+            <p-button [buttonProps]="{ autofocus: false }" size="small" icon="pi pi-check" [label]="t('ok')" (onClick)="error.set(null)" />
+          }
+        </div>
       }
-      <div class="flex justify-end gap-2">
-        <p-button [buttonProps]="{ autofocus: false }" size="small" severity="secondary" [text]="true" [label]="t('cancel')" [disabled]="busy()" (onClick)="close()" />
-        <p-button [buttonProps]="{ autofocus: false }" size="small" severity="danger" icon="pi pi-trash" [label]="t('remove')" [loading]="busy()" (onClick)="remove()" />
-      </div>
     </p-dialog>
   `,
 })
@@ -206,17 +279,32 @@ export class ManageVideos {
   protected readonly store = inject(VideoStore);
   private readonly content = inject(ContentService);
 
+  /** both dialogs: one small space on every side */
+  protected readonly compact = { header: { padding: '0.5rem 0.5rem 0.5rem 0.75rem' }, title: { fontSize: '1rem' }, content: { padding: '0' } };
+  /** the open list of guide pages: the same 0.5rem on every side, and text in line with the search box */
+  protected readonly listSizes = { list: { padding: '0 0.5rem 0.5rem', gap: '0.125rem', header: { padding: '0.5rem' } }, option: { padding: '0.5rem 0.75rem' } };
+  /** the title and the buttons stay in place, only the fields between them scroll */
+  protected readonly fixedEnds = { display: 'flex', flexDirection: 'column', overflow: 'hidden' };
+  protected readonly closeButton = { severity: 'secondary' as const, text: true, rounded: true, size: 'small' as const };
+
   /** in the browser: the saved page does not know if there is a key */
   protected readonly ready = signal(false);
   protected readonly videos = signal<OwnVideo[] | null>(null);
   protected readonly busy = signal(false);
   protected readonly done = signal(false);
   protected readonly error = signal<'errKey' | 'errRights' | 'errOther' | null>(null);
+  /** the words stay while the error dialog fades out */
+  protected readonly lastError = linkedSignal<'errKey' | 'errRights' | 'errOther' | null, 'errKey' | 'errRights' | 'errOther' | null>({ source: this.error, computation: (e, before) => e ?? before?.value ?? null });
   protected readonly dialog = signal<'form' | 'remove' | null>(null);
   protected readonly editing = signal<OwnVideo | null>(null);
   protected readonly form = signal({ ...EMPTY });
   protected readonly keyText = signal('');
   protected readonly remember = signal(false);
+
+  /** typed by hand before a video is removed */
+  protected readonly word = 'remove';
+  protected readonly typed = signal('');
+  protected readonly confirmed = computed(() => this.typed().trim().toLowerCase() === this.word);
 
   protected readonly id = computed(() => videoId(this.form().link));
   protected readonly linkError = computed(() => {
@@ -254,6 +342,15 @@ export class ManageVideos {
     return (this.lang.lang() === 'km' ? YOUTUBE[v.id]?.title : v.en) || YOUTUBE[v.id]?.title || v.en || v.id;
   }
 
+  protected guideName(v: OwnVideo): string {
+    const guide = v.guide || YOUTUBE[v.id]?.guide;
+    return (guide && this.guides().find((g) => g.value === guide)?.label) || '';
+  }
+
+  protected lengthOf(v: OwnVideo): string | undefined {
+    return YOUTUBE[v.id]?.length;
+  }
+
   protected set(field: keyof typeof EMPTY, value: string | null): void {
     this.form.update((f) => ({ ...f, [field]: value ?? '' }));
   }
@@ -285,6 +382,7 @@ export class ManageVideos {
 
   protected askRemove(v: OwnVideo): void {
     this.editing.set(v);
+    this.typed.set('');
     this.show('remove');
   }
 
@@ -309,7 +407,7 @@ export class ManageVideos {
 
   protected remove(): Promise<void> | void {
     const id = this.editing()?.id;
-    if (id && !this.busy()) return this.write((list) => list.filter((v) => v.id !== id), `Video guides: remove ${id}`);
+    if (id && this.confirmed() && !this.busy()) return this.write((list) => list.filter((v) => v.id !== id), `Video guides: remove ${id}`);
   }
 
   private write(change: (list: OwnVideo[]) => OwnVideo[], message: string): Promise<void> {
