@@ -90,7 +90,7 @@ export const FEATURE_GROUPS: { title: FeatureGroup; features: Feature[] }[] = [
       { from: 0, name: { en: 'Multi-Branch', km: 'ច្រើនសាខា (Multi-Branch)' } },
       { from: 0, name: { en: 'Closing Transactions: lock the months you filed', km: 'បិទប្រតិបត្តិការ៖ ចាក់សោខែដែលបានប្រកាសរួច' } },
       { from: 0, tableOnly: true, name: { en: 'Users, roles and a Read Only role', km: 'អ្នកប្រើប្រាស់ តួនាទី និងតួនាទី Read Only' } },
-      { from: 2, tableOnly: true, name: { en: 'Audit Trail', km: 'តាមដានការប្រើប្រាស់ប្រព័ន្ធ (Audit Trail)' } },
+      { from: 0, tableOnly: true, name: { en: 'Audit Trail', km: 'តាមដានការប្រើប្រាស់ប្រព័ន្ធ (Audit Trail)' } },
     ],
   },
 ];
