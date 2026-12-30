@@ -20,6 +20,8 @@ export class VideoStore {
   readonly key = signal(this.browser ? (sessionStorage.getItem(KEY) ?? localStorage.getItem(KEY) ?? '') : '');
 
   signIn(key: string, remember: boolean): void {
+    // one place only, so an older key is never used by mistake
+    this.signOut();
     (remember ? localStorage : sessionStorage).setItem(KEY, key);
     this.key.set(key);
   }

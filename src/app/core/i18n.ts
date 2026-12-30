@@ -69,7 +69,8 @@ const T = {
   vdPlay: { en: 'Play', km: 'ចាក់វីដេអូ' },
   vdNow: { en: 'Now playing', km: 'កំពុងចាក់' },
   vdGuide: { en: 'Read the guide', km: 'អានការណែនាំ' },
-  vdSubscribe: { en: 'Subscribe', km: 'ជាវ' },
+  // YouTube's own word, the same in both languages
+  vdSubscribe: { en: 'Subscribe', km: 'Subscribe' },
   vdYoutube: { en: 'Watch on YouTube', km: 'មើលលើ YouTube' },
   // the screenshot viewer
   screenshot: { en: 'Screenshot', km: 'រូបថតអេក្រង់' },

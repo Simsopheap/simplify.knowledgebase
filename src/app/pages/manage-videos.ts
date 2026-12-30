@@ -99,9 +99,10 @@ function videoId(link: string): string | null {
   imports: [FormsModule, RouterLink, Button, Dialog, InputText, Select],
   template: `
     <!-- The page scrolls, not the table: the title, its text and the table's header stay at the top, as in the plan comparison.
+         Each starts where it sticks (no space above the title, its own padding instead), so nothing moves when the page scrolls.
          Phones: only the title with its buttons; held sideways, nothing, to leave room for the rows. -->
-    <div class="page-in mx-auto max-w-6xl px-4 pt-3 pb-6 sm:px-8">
-      <div class="z-20 flex h-14 animate-fade-up items-center gap-3 bg-surface-0 [@media(min-height:500px)]:sticky [@media(min-height:500px)]:top-0 dark:bg-surface-900">
+    <div class="page-in mx-auto max-w-6xl px-4 pb-6 sm:px-8">
+      <div class="z-20 flex h-17 animate-fade-up items-center gap-3 bg-surface-0 pt-3 [@media(min-height:500px)]:sticky [@media(min-height:500px)]:top-0 dark:bg-surface-900">
         <h1 class="m-0 flex min-w-0 flex-1 items-center gap-2 text-xl font-bold">
           {{ t('title') }}
           @if (videos(); as list) {
@@ -115,7 +116,7 @@ function videoId(link: string): string | null {
           }
         }
       </div>
-      <p class="m-0 mb-4 animate-fade-up bg-surface-0 text-sm text-pretty text-muted-color md:mb-0 md:h-9 md:truncate md:[@media(min-height:500px)]:sticky md:[@media(min-height:500px)]:top-14 md:[@media(min-height:500px)]:z-20 dark:bg-surface-900">{{ t('text') }}</p>
+      <p class="m-0 mb-4 animate-fade-up bg-surface-0 text-sm text-pretty text-muted-color md:-mb-px md:h-[calc(2.25rem+1px)] md:truncate md:[@media(min-height:500px)]:sticky md:[@media(min-height:500px)]:top-17 md:[@media(min-height:500px)]:z-20 dark:bg-surface-900">{{ t('text') }}</p>
 
       @if (done()) {
         <p class="mt-0 mb-4 flex animate-fade-up flex-wrap items-center gap-x-2 rounded-lg bg-primary-50 px-3 py-2 text-sm dark:bg-primary-500/10" role="status">
@@ -152,7 +153,7 @@ function videoId(link: string): string | null {
         <!-- THE LIST: a table; on phones the video, its status and the two buttons -->
         <div class="animate-fade-up">
           <table class="w-full table-fixed border-separate border-spacing-0 text-left text-sm" [attr.aria-label]="t('title')">
-            <thead class="z-10 md:[@media(min-height:500px)]:sticky md:[@media(min-height:500px)]:top-[calc(5.75rem-1px)]">
+            <thead class="z-10 md:[@media(min-height:500px)]:sticky md:[@media(min-height:500px)]:top-26">
               <tr>
                 <th scope="col" [class]="th">{{ t('video') }}</th>
                 <th scope="col" [class]="th + ' w-56 max-lg:hidden'">{{ t('guide') }}</th>
@@ -310,9 +311,9 @@ export class ManageVideos {
   protected readonly store = inject(VideoStore);
   private readonly content = inject(ContentService);
 
-  /** the bar of the plan comparison: its green is a layer on the page's colour, so no row shows behind the round corners */
+  /** the bar of the plan comparison: its green is a layer on the page's colour, so no row shows behind the round corners; the 0.5rem under it stays free of rows too */
   protected readonly th =
-    'relative isolate bg-surface-0 px-3 py-3 font-semibold before:absolute before:inset-x-0 before:top-0.5 before:bottom-0 before:-z-10 before:border-y-4 before:border-double before:border-primary-200 before:bg-primary-50 first:before:rounded-l-xl first:before:border-l-4 last:before:rounded-r-xl last:before:border-r-4 dark:bg-surface-900 dark:before:border-primary-500/35 dark:before:bg-primary-500/10';
+    'relative isolate bg-surface-0 px-3 pt-3 pb-5 font-semibold before:absolute before:inset-x-0 before:top-0.5 before:bottom-2 before:-z-10 before:border-y-4 before:border-double before:border-primary-200 before:bg-primary-50 first:before:rounded-l-xl first:before:border-l-4 last:before:rounded-r-xl last:before:border-r-4 dark:bg-surface-900 dark:before:border-primary-500/35 dark:before:bg-primary-500/10';
 
   protected readonly newKey = NEW_KEY;
   protected readonly steps = computed(() => STEPS[this.lang.lang()]);
@@ -337,7 +338,7 @@ export class ManageVideos {
   protected readonly editing = signal<OwnVideo | null>(null);
   protected readonly form = signal({ ...EMPTY });
   protected readonly keyText = signal('');
-  protected readonly remember = signal(false);
+  protected readonly remember = signal(true);
 
   /** typed by hand before a video is removed */
   protected readonly word = 'remove';
