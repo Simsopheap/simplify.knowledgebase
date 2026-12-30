@@ -19,7 +19,7 @@ export interface Video {
   guide: string;
 }
 
-/** Our YouTube channel; its picture is public/img/videos/channel.jpg */
+/** Our YouTube channel; its picture, public/img/videos/channel.jpg, comes from YouTube with every build (scripts/youtube-channel.mjs) */
 export const CHANNEL = {
   name: 'Simplify Insights',
   handle: '@simplifyinsightz',
