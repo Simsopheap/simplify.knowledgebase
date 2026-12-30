@@ -1,9 +1,9 @@
 import { Lang } from './i18n';
-import { VIDEO_TITLES } from './video-titles';
+import { YOUTUBE } from './youtube';
 
 /**
  * THE VIDEO GUIDES (YouTube), in the order they are shown. A new video: add it here and run `npm run youtube`. That gets
- * its title and its thumbnail (public/img/videos/<slug>.jpg; a 4:3 one has black bars above and below: they are cut off)
+ * its title, its description and its thumbnail (public/img/videos/<slug>.jpg; a 4:3 one has black bars above and below: they are cut off)
  * from YouTube, as every build does.
  */
 export interface Video {
@@ -15,7 +15,7 @@ export interface Video {
   length: string;
   /** from YouTube: km = the title there; en = its part after " | ", or `en` below when it has none */
   title: Record<Lang, string>;
-  /** one short sentence from the video's description on YouTube (our own words for the first two: theirs is about the company) */
+  /** from the description on YouTube: the sentence "This video shows ..." / "វីដេអូនេះបង្ហាញ..."; the text below when it has none */
   text: Record<Lang, string>;
   /** the guide page about the same work */
   guide: string;
@@ -81,7 +81,8 @@ const LIST: (Omit<Video, 'title'> & { en: string })[] = [
 ];
 
 export const VIDEOS: Video[] = LIST.map(({ en, ...video }) => {
-  const km = VIDEO_TITLES[video.id] ?? en;
+  const youtube = YOUTUBE[video.id];
+  const km = youtube?.title ?? en;
   const english = km.split(' | ').slice(1).find((part) => !/[\u1780-\u17ff]/.test(part));
-  return { ...video, title: { en: english ?? en, km } };
+  return { ...video, title: { en: english ?? en, km }, text: { en: youtube?.en ?? video.text.en, km: youtube?.km ?? video.text.km } };
 });

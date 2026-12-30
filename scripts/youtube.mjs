@@ -1,12 +1,12 @@
 /**
  * What the Video guides page shows from YouTube, as it is there now: the channel's picture, and each video's thumbnail
- * (public/img/videos/) and title (src/app/core/video-titles.ts). Runs before every build (the site is also built once a
- * day, see .github/workflows). What cannot be read stays as it is, and the build goes on.
+ * (public/img/videos/), title and description (src/app/core/youtube.ts). Runs before every build (the site is also built every
+ * hour, see .github/workflows). What cannot be read stays as it is, and the build goes on.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const at = (path) => new URL('../' + path, import.meta.url);
-const TITLES = at('src/app/core/video-titles.ts');
+const DATA = at('src/app/core/youtube.ts');
 const source = readFileSync(at('src/app/core/videos.ts'), 'utf8');
 const videos = [...source.matchAll(/slug: '([\w-]+)',\s+id: '([\w-]{11})'/g)].map(([, slug, id]) => ({ slug, id }));
 const changed = [];
@@ -42,6 +42,8 @@ async function channelPicture() {
   const page = await (await get(channel)).text();
   const address = page.match(/<meta property="og:image" content="(https:\/\/yt3\.(?:googleusercontent|ggpht)\.com\/[^"]+)"/)?.[1];
   if (!address) throw new Error('no picture on the channel page');
+  // /ytc/: the letter YouTube draws for a channel without a picture of its own; the last real one is better
+  if (address.includes('/ytc/')) throw new Error('the channel has no picture of its own');
   // 176px: sharp at the 44px it is shown in, on every screen
   savePicture('channel', await read(address.replace(/=s\d+/, '=s176')));
 }
@@ -58,29 +60,51 @@ async function thumbnail({ slug, id }) {
   throw new Error('no thumbnail');
 }
 
-const titles = Object.fromEntries([...(existsSync(TITLES) ? readFileSync(TITLES, 'utf8') : '').matchAll(/^ {2}("[\w-]{11}"): (".*"),$/gm)].map(([, id, title]) => [JSON.parse(id), JSON.parse(title)]));
-const before = JSON.stringify(titles);
+/** by video id: { title, en, km }; en and km are the description's sentence, when it has one */
+const data = existsSync(DATA) ? JSON.parse(readFileSync(DATA, 'utf8').match(/ = (\{[\s\S]*\});\s*$/)?.[1] ?? '{}') : {};
+const before = JSON.stringify(data);
+for (const { id } of videos) data[id] ??= {};
 
 async function title({ id }) {
   const { title } = await (await get(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${id}`)).json();
   if (typeof title !== 'string' || !title.trim()) throw new Error('no title');
   // "Synce": a typing mistake in one title
-  titles[id] = title.trim().replace(/\bSynce\b/g, 'Sync');
+  data[id].title = title.trim().replace(/\bSynce\b/g, 'Sync');
+}
+
+/**
+ * Only the sentence "This video shows ..." / "វីដេអូនេះបង្ហាញ...", without those words. The rest of a description never
+ * comes in: it is long, and it may hold links or a login.
+ */
+async function description({ id }) {
+  const page = await (await get(`https://www.youtube.com/watch?v=${id}`)).text();
+  const found = page.match(/"shortDescription":("(?:[^"\\]|\\.)*")/)?.[1];
+  if (found === undefined) throw new Error('no description on the page');
+  const text = JSON.parse(found);
+  const sentence = {
+    en: text.match(/(?:^|[.!?]\s+)This video shows (?:you )?([^\n]{10,220}?[.!])(?=\s|$)/m)?.[1],
+    km: text.match(/(?:^|[?!។]\s*)វីដេអូនេះបង្ហាញ(?:អំពី|ពី)?\s*([^\n។]{10,220}។)/m)?.[1],
+  };
+  for (const lang of ['en', 'km']) {
+    const found = sentence[lang];
+    if (found && !/https?:|www\.|@|password|\bPW\b|លេខសម្ងាត់/i.test(found)) data[id][lang] = found[0].toUpperCase() + found.slice(1);
+    else delete data[id][lang];
+  }
 }
 
 await Promise.all([
   attempt('channel picture', channelPicture),
-  ...videos.flatMap((v) => [attempt(`${v.slug} thumbnail`, () => thumbnail(v)), attempt(`${v.slug} title`, () => title(v))]),
+  ...videos.flatMap((v) => [attempt(`${v.slug} thumbnail`, () => thumbnail(v)), attempt(`${v.slug} title`, () => title(v)), attempt(`${v.slug} description`, () => description(v))]),
 ]);
 
-const kept = videos.filter((v) => titles[v.id]);
-if (JSON.stringify(titles) !== before || !existsSync(TITLES)) {
-  const lines = kept.map((v) => `  ${JSON.stringify(v.id)}: ${JSON.stringify(titles[v.id])},\n`).join('');
-  writeFileSync(TITLES, `/** The videos' titles on YouTube, by video id. Written by scripts/youtube.mjs before every build: do not edit. */\nexport const VIDEO_TITLES: Record<string, string> = {\n${lines}};\n`);
-  changed.push('titles');
+// in the order of the list, without the videos that are no longer in it
+const next = Object.fromEntries(videos.filter((v) => data[v.id].title).map(({ id }) => [id, { title: data[id].title, en: data[id].en, km: data[id].km }]));
+if (JSON.stringify(next) !== before) {
+  writeFileSync(DATA, `/** The videos on YouTube, by video id. Written by scripts/youtube.mjs before every build: do not edit. */\nexport const YOUTUBE: Record<string, { title: string; en?: string; km?: string }> = ${JSON.stringify(next, null, 2)};\n`);
+  changed.push('titles or descriptions');
 }
 
-const done = 1 + 2 * videos.length - failed.length;
-const summary = `read ${done} of ${1 + 2 * videos.length} from YouTube; ${changed.length ? 'new: ' + changed.join(', ') : 'nothing new'}${failed.length ? '; kept what we have for ' + failed.join(', ') : ''}`;
+const total = 1 + 3 * videos.length;
+const summary = `read ${total - failed.length} of ${total} from YouTube; ${changed.length ? 'new: ' + changed.join(', ') : 'nothing new'}${failed.length ? '; kept what we have for ' + failed.join(', ') : ''}`;
 // on GitHub also a note on the build's page
 console.log(process.env.GITHUB_ACTIONS ? `::${failed.length ? 'warning' : 'notice'} title=YouTube::${summary}` : `youtube: ${summary}`);

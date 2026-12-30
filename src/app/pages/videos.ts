@@ -50,7 +50,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
         <!-- one slim row, 3.5rem with its space above: the video's height leaves room for it -->
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-3">
           @for (v of [current()]; track v.id) {
-            <div class="min-w-0 animate-swap" aria-live="polite">
+            <div class="min-w-0 flex-1 basis-72 animate-swap" aria-live="polite">
               <h2 class="m-0 text-sm leading-6 font-semibold">{{ v.title[lang.lang()] }}</h2>
               <p class="m-0 text-[0.8125rem] leading-5 text-pretty text-muted-color">{{ v.text[lang.lang()] }}</p>
             </div>
@@ -66,7 +66,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
         </div>
       </section>
 
-      <!-- THE LIST: flat rows with 0.125rem of space between them (no lines), each as tall as its own text; the mark behind the chosen one slides to it -->
+      <!-- THE LIST: flat rows with 0.125rem of space between them (no lines), all of one size: 2 lines of title and 1 of description, then "…" (in full under the player and on hover); the mark behind the chosen one slides to it -->
       <aside class="animate-fade-in border-surface-200 [animation-delay:80ms] max-lg:border-t max-lg:pt-5 [@media(max-height:500px)_and_(min-width:640px)_and_(max-width:1023px)]:border-t-0! [@media(max-height:500px)_and_(min-width:640px)_and_(max-width:1023px)]:pt-0! dark:border-surface-800">
         <!-- OUR CHANNEL, as YouTube shows it: picture, name, handle, Subscribe (YouTube asks to confirm) -->
         <div class="mb-4 flex items-center gap-3 border-b border-surface-200 pb-4 dark:border-surface-800">
@@ -94,7 +94,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
           <ul #list class="m-0 grid list-none gap-0.5 p-0">
             @for (v of videos; track v.id; let i = $index) {
               <li class="animate-fade-up stagger" [style.--i]="i">
-                <button type="button" class="group flex h-full w-full cursor-pointer items-center gap-3 rounded-lg border-0 bg-transparent p-1.5 pl-3 text-left text-color transition-colors duration-200 not-aria-[current=true]:hover:bg-surface-50 dark:not-aria-[current=true]:hover:bg-surface-800/60" [attr.aria-current]="i === index()" [attr.aria-label]="lang.t('vdPlay') + ': ' + v.title[lang.lang()]" (click)="play(v)">
+                <button type="button" class="group flex h-full w-full cursor-pointer items-center gap-3 rounded-lg border-0 bg-transparent p-1.5 pl-3 text-left text-color transition-colors duration-200 not-aria-[current=true]:hover:bg-surface-50 dark:not-aria-[current=true]:hover:bg-surface-800/60" [attr.aria-current]="i === index()" [title]="v.title[lang.lang()] + '\n' + v.text[lang.lang()]" [attr.aria-label]="lang.t('vdPlay') + ': ' + v.title[lang.lang()]" (click)="play(v)">
                   <span class="relative aspect-video w-32 shrink-0 overflow-hidden rounded-md bg-surface-200 after:absolute after:inset-0 after:rounded-md after:border after:border-black/10 dark:bg-surface-800 dark:after:border-white/10">
                     <img [src]="picture(v)" alt="" width="128" height="72" class="size-full object-cover" />
                     @if (i === index() && playing()) {
@@ -107,8 +107,8 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
                     }
                   </span>
                   <span class="min-w-0">
-                    <span [class]="'block text-sm leading-5 font-medium text-pretty transition-colors duration-200 group-hover:text-primary ' + (i === index() ? 'text-primary-700 dark:text-primary-400' : '')">{{ v.title[lang.lang()] }}</span>
-                    <span class="mt-0.5 block text-xs leading-5 text-pretty text-muted-color">{{ v.text[lang.lang()] }}</span>
+                    <span [class]="'line-clamp-2 text-sm leading-5 font-medium transition-colors duration-200 group-hover:text-primary ' + (i === index() ? 'text-primary-700 dark:text-primary-400' : '')">{{ v.title[lang.lang()] }}</span>
+                    <span class="mt-0.5 line-clamp-1 text-xs leading-5 text-muted-color">{{ v.text[lang.lang()] }}</span>
                   </span>
                 </button>
               </li>

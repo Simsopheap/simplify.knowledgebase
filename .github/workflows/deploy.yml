@@ -6,9 +6,9 @@ on:
   pull_request:
     branches: [release]
   workflow_dispatch:
-  # once a day (00:17 in Cambodia): the build takes the videos' titles and thumbnails and the channel's picture from YouTube
+  # every hour, at 17 minutes past (GitHub may start late): the build takes the videos' titles, descriptions and thumbnails and the channel's picture from YouTube
   schedule:
-    - cron: '17 17 * * *'
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
