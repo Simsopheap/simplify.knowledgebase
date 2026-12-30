@@ -30,7 +30,12 @@ export class VideoStore {
     this.key.set('');
   }
 
+  /**
+   * Any key can read this public project, so the right to save is asked first: GitHub stores one empty blob, which is in
+   * no commit and changes nothing.
+   */
   async load(): Promise<OwnVideo[]> {
+    this.check(await this.ask('/git/blobs', 'POST', { content: '', encoding: 'utf-8' }));
     return (await this.read()).videos;
   }
 
@@ -81,7 +86,7 @@ export class VideoStore {
   private check(res: Response): Response {
     if (res.ok) return res;
     // GitHub answers 404 on a write the key has no right to
-    throw (res.status === 401 ? 'key' : res.status === 403 || (res.status === 404 && res.url.endsWith(FILE)) ? 'rights' : 'other') satisfies StoreError;
+    throw (res.status === 401 ? 'key' : res.status === 403 || res.status === 404 ? 'rights' : 'other') satisfies StoreError;
   }
 }
 

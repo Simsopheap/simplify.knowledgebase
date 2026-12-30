@@ -60,7 +60,7 @@ const T = {
   errTitle: { en: 'Something went wrong', km: 'មានបញ្ហា' },
   ok: { en: 'OK', km: 'យល់ព្រម' },
   errKey: { en: 'GitHub does not accept this key. It may be wrong or expired.', km: 'GitHub មិនទទួល key នេះទេ។ វាអាចខុស ឬផុតកំណត់។' },
-  errRights: { en: 'This key may not change the site. It needs Contents: Read and write.', km: 'Key នេះមិនអាចកែគេហទំព័របានទេ។ វាត្រូវការ Contents: Read and write។' },
+  errRights: { en: 'This key can only read, not save. On GitHub, give it access to simplify.knowledgebase with Contents: Read and write.', km: 'Key នេះអាចអានបាន តែមិនអាចរក្សាទុកបានទេ។ នៅលើ GitHub សូមឲ្យវាចូលប្រើ simplify.knowledgebase ជាមួយ Contents: Read and write។' },
   errOther: { en: 'Could not reach GitHub. Nothing was changed. Try again.', km: 'មិនអាចភ្ជាប់ទៅ GitHub បានទេ។ គ្មានអ្វីត្រូវបានកែទេ។ សូមព្យាយាមម្តងទៀត។' },
 } as const;
 
@@ -435,8 +435,8 @@ export class ManageVideos {
     } catch (e) {
       const error = e as StoreError;
       this.error.set(error === 'key' ? 'errKey' : error === 'rights' ? 'errRights' : 'errOther');
-      // a wrong key is asked again
-      if (error === 'key' && !this.dialog()) this.store.signOut();
+      // a key that is wrong, or may not save, does not open the page
+      if ((error === 'key' || error === 'rights') && !this.dialog()) this.store.signOut();
     } finally {
       this.busy.set(false);
     }
