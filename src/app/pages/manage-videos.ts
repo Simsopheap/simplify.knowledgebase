@@ -109,12 +109,15 @@ function videoId(link: string): string | null {
         <!-- THE KEY -->
         <form class="grid max-w-md animate-fade-up gap-3" (ngSubmit)="signIn()">
           <label for="mv-key" class="text-sm font-medium">{{ t('key') }}</label>
-          <input pInputText class="h-10! py-0! md:text-sm!" id="mv-key" name="key" type="password" autocomplete="off" spellcheck="false" [(ngModel)]="keyText" />
+          <span class="relative block">
+            <i class="pi pi-key pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm! text-primary" aria-hidden="true"></i>
+            <input pInputText placeholder="github_pat_..." class="w-full pl-9! h-10! py-0! md:text-sm!" id="mv-key" name="key" type="password" autocomplete="off" spellcheck="false" [(ngModel)]="keyText" />
+          </span>
           <p class="m-0 text-sm text-pretty text-muted-color">{{ t('keyText') }}</p>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember" class="size-4 accent-primary" [(ngModel)]="remember" />{{ t('remember') }}</label>
-          <div><p-button [buttonProps]="{ autofocus: false }" type="submit" size="small" [label]="t('signIn')" [disabled]="!keyText().trim()" /></div>
+          <div><p-button [buttonProps]="{ autofocus: false }" type="submit" size="small" icon="pi pi-arrow-right" iconPos="right" [label]="t('signIn')" [disabled]="!keyText().trim()" /></div>
           <p class="mt-3 mb-0 border-t border-surface-200 pt-4 text-sm text-pretty text-muted-color dark:border-surface-800">
-            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="font-medium text-primary">{{ t('getKey') }}</a><br />{{ t('keyHow') }}
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="mb-1 inline-flex items-center gap-1.5 font-medium text-primary"><i class="pi pi-github" aria-hidden="true"></i>{{ t('getKey') }}</a><br />{{ t('keyHow') }}
           </p>
         </form>
       } @else if (videos(); as list) {
