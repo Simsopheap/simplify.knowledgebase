@@ -12,6 +12,8 @@ export interface Plan {
   annually: number;
   transactions: number;
   popular?: boolean;
+  /** the icon of the note under the plan's name */
+  icon: string;
   text: Record<Lang, string>;
   /** its best features, named on the next plan's card under "Everything in ..." */
   top?: Record<Lang, string>;
@@ -19,7 +21,7 @@ export interface Plan {
 
 export const PLANS: Plan[] = [
   {
-    name: 'Starter', monthly: 11, annually: 8.8, transactions: 100,
+    name: 'Starter', monthly: 11, annually: 8.8, transactions: 100, icon: 'pi-shop',
     text: { en: 'Monthly tax for a small business.', km: 'ពន្ធប្រចាំខែ សម្រាប់អាជីវកម្មខ្នាតតូច។' },
     top: {
       en: 'Multi-Branch, Closing Transactions, Excel import and Bulk Update, LocalizeBook sync, E-Filing reports',
@@ -27,7 +29,7 @@ export const PLANS: Plan[] = [
     },
   },
   {
-    name: 'Professional', monthly: 22, annually: 17.6, transactions: 1000, popular: true,
+    name: 'Professional', monthly: 22, annually: 17.6, transactions: 1000, popular: true, icon: 'pi-star',
     text: { en: 'Monthly tax with more tax types.', km: 'ពន្ធប្រចាំខែ ជាមួយប្រភេទពន្ធច្រើនជាងមុន។' },
     top: {
       en: 'All monthly tax types, Multi-Branch, Closing Transactions, Excel import and Bulk Update, LocalizeBook sync',
@@ -35,8 +37,8 @@ export const PLANS: Plan[] = [
     },
   },
   {
-    name: 'Premium', monthly: 33, annually: 26.4, transactions: 4000,
-    text: { en: 'For accounting firms and tax agents.', km: 'សម្រាប់ក្រុមហ៊ុនគណនេយ្យ និងភ្នាក់ងារពន្ធដារ។' },
+    name: 'Premium', monthly: 33, annually: 26.4, transactions: 4000, icon: 'pi-briefcase',
+    text: { en: 'For accounting firms or tax agents.', km: 'សម្រាប់ក្រុមហ៊ុនគណនេយ្យ ឬ ភ្នាក់ងារប្រកាសពន្ធ។' },
   },
 ];
 
@@ -88,7 +90,7 @@ export const FEATURE_GROUPS: { title: FeatureGroup; features: Feature[] }[] = [
     title: 'prGroupControl',
     features: [
       { from: 0, name: { en: 'Multi-Branch', km: 'ច្រើនសាខា (Multi-Branch)' } },
-      { from: 0, name: { en: 'Closing Transactions: lock the months you filed', km: 'បិទប្រតិបត្តិការ៖ ចាក់សោខែដែលបានប្រកាសរួច' } },
+      { from: 0, name: { en: 'Closing Transactions: lock filed months', km: 'បិទប្រតិបត្តិការ៖ ចាក់សោខែដែលបានប្រកាសរួច' } },
       { from: 0, tableOnly: true, name: { en: 'Users, roles and a Read Only role', km: 'អ្នកប្រើប្រាស់ តួនាទី និងតួនាទី Read Only' } },
       { from: 0, tableOnly: true, name: { en: 'Audit Trail', km: 'តាមដានការប្រើប្រាស់ប្រព័ន្ធ (Audit Trail)' } },
     ],

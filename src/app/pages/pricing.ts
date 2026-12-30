@@ -32,7 +32,7 @@ import { StatsService } from '../core/stats.service';
 
         <!-- THE PLANS: one panel, the popular plan raised out of it in green. The four rows (price, name, list, button)
              are shared by the three plans (subgrid), so they line up. On a phone: one card under the other. -->
-        <div class="mx-auto mt-8 grid max-w-5xl animate-fade-up gap-5 [animation-delay:160ms] md:mt-20 md:mb-16 md:grid-cols-3 md:grid-rows-[auto_auto_1fr_auto] md:gap-0 md:rounded-3xl md:bg-surface-0 md:shadow-[0_20px_50px_-30px_rgb(15_23_42/0.35)] md:dark:bg-surface-900">
+        <div class="mx-auto mt-8 grid max-w-6xl animate-fade-up gap-5 [animation-delay:160ms] md:mt-20 md:mb-16 md:grid-cols-3 md:grid-rows-[auto_auto_1fr_auto] md:gap-0 md:rounded-3xl md:bg-surface-0 md:shadow-[0_20px_50px_-30px_rgb(15_23_42/0.35)] md:dark:bg-surface-900">
           @for (p of plans; track p.name; let i = $index) {
             <section [class]="cardClass(p)" [style.--i]="i" [attr.aria-labelledby]="'plan-' + i">
               @if (p.popular) {
@@ -60,7 +60,9 @@ import { StatsService } from '../core/stats.service';
               </div>
               <div class="mt-5">
                 <h2 [id]="'plan-' + i" class="m-0 text-2xl font-bold">{{ p.name }}</h2>
-                <p [class]="'mt-1 mb-0 text-sm ' + softClass(p)">{{ p.text[lang.lang()] }}</p>
+                <p [class]="'mt-1.5 mb-0 flex items-start gap-2 leading-5 font-semibold text-balance ' + (lang.lang() === 'km' ? 'text-[0.8125rem] xl:text-sm ' : 'text-sm ') + (p.popular ? 'text-amber-100' : 'text-amber-700 dark:text-amber-400')">
+                  <i [class]="'pi ' + p.icon + ' text-base leading-5!' + (p.popular ? ' text-amber-300' : '')" aria-hidden="true"></i>{{ p.text[lang.lang()] }}
+                </p>
               </div>
               <ul class="mt-5 mb-7 flex list-none flex-col gap-2.5 p-0 text-sm">
                 @for (x of included(i); track x.text; let first = $first, n = $index) {
@@ -68,10 +70,10 @@ import { StatsService } from '../core/stats.service';
                     <span [style.--i]="n" [class]="'animate-pop stagger mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ' + (p.popular ? 'bg-white/25' : 'bg-primary-100 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300')" aria-hidden="true">
                       <i class="pi pi-check text-[0.6rem]"></i>
                     </span>
-                    <span [class]="first || x.top ? 'font-semibold' : ''"
-                      >{{ x.text }}
+                    <span [class]="'text-pretty ' + (first || x.top ? 'font-semibold' : '')"
+                      >{{ keep(x.text) }}
                       @if (x.top) {
-                        <span [class]="'mt-1 block text-[0.8125rem] leading-5 font-normal ' + softClass(p)">{{ x.top }}</span>
+                        <span [class]="'mt-1 block text-[0.8125rem] leading-5 font-normal ' + softClass(p)">{{ keep(x.top) }}</span>
                       }
                     </span>
                   </li>
@@ -95,7 +97,7 @@ import { StatsService } from '../core/stats.service';
         </p>
       </div>
 
-      <div class="mx-auto max-w-5xl px-4 pb-10 sm:px-8">
+      <div class="mx-auto max-w-6xl px-4 pb-10 sm:px-8">
       <!-- Soft look: no box; a rounded bar with a double border for the plan names (its green is a layer on the page's colour, so no row shows
            behind its round corners), light lines between the rows, the group names in green.
            The page scrolls, not the table: the title and the plan names stay at the top while the rows are read, until the
@@ -207,6 +209,10 @@ export class Pricing {
   }
   protected count(n: number): string {
     return n.toLocaleString('en-US');
+  }
+  /** "E-Filing" never breaks after its hyphen: a non-breaking one (U+2011) */
+  protected keep(s: string): string {
+    return s.replaceAll('E-Filing', 'E\u2011Filing');
   }
   /** The list on a card: the transactions, the plan before it with its best features, then what this plan adds. */
   protected included(i: number): { text: string; top?: string }[] {
