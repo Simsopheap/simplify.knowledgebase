@@ -10,6 +10,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
  * VIDEO GUIDES: flat (no cards or shadows) and full screen, with the standard page padding. The video is as big as the
  * screen allows with its title in view; the list fills the rest (under it on a phone and a tablet, beside it on a phone held sideways). Only our own pictures
  * load with the page: YouTube's player comes in when a video is played.
+ * A long list scrolls with the page, and on a computer the player stays in view.
  * Motion: the panes fade in; the soft green highlight slides to the chosen video and its title swaps.
  */
 @Component({
@@ -18,7 +19,7 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
   template: `
     <div class="page-in grid grid-cols-[minmax(0,1fr)] items-start gap-6 p-4 sm:px-6 [@media(max-height:500px)_and_(min-width:640px)_and_(max-width:1023px)]:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,max(34rem,calc((100dvh-10.25rem)*16/9)))_minmax(20rem,1fr)]">
       <!-- THE PLAYER -->
-      <section class="animate-fade-in" [attr.aria-label]="current().title[lang.lang()]">
+      <section class="animate-fade-in lg:sticky lg:top-4" [attr.aria-label]="current().title[lang.lang()]">
         <!-- the frame: a soft double border (a wide band, and a lighter one around it); each corner is rounder than the one inside -->
         <div class="rounded-[1.25rem] border border-surface-0 bg-surface-200/70 p-2 ring-6 ring-surface-100 dark:border-surface-700 dark:bg-surface-800 dark:ring-surface-800/50">
           <div #player class="relative aspect-video scroll-mt-6 overflow-hidden rounded-xl bg-surface-100 dark:bg-surface-900">
@@ -59,9 +60,11 @@ import { CHANNEL, VIDEOS, Video } from '../core/videos';
             <a [href]="'https://youtu.be/' + current().id" (click)="stats.event('youtube-' + current().slug)" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm leading-6 font-medium text-color no-underline transition-colors duration-200 hover:bg-surface-100 dark:hover:bg-surface-800">
               <svg viewBox="0 0 28 20" class="h-5 w-7 shrink-0" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#f03" /><path d="M11.2 5.7v8.6l7.4-4.3z" fill="#fff" /></svg>{{ lang.t('vdYoutube') }}
             </a>
-            <a [routerLink]="lang.link(current().guide)" class="btn-shine inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5 text-sm leading-6 font-medium text-primary-contrast no-underline transition-colors duration-200 hover:bg-primary-emphasis">
-              <i class="pi pi-book" aria-hidden="true"></i>{{ lang.t('vdGuide') }}
-            </a>
+            @if (current().guide; as guide) {
+              <a [routerLink]="lang.link(guide)" class="btn-shine inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5 text-sm leading-6 font-medium text-primary-contrast no-underline transition-colors duration-200 hover:bg-primary-emphasis">
+                <i class="pi pi-book" aria-hidden="true"></i>{{ lang.t('vdGuide') }}
+              </a>
+            }
           </div>
         </div>
       </section>
